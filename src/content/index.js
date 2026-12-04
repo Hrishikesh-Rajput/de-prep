@@ -1,0 +1,61 @@
+import { topics as pyTopics } from '../data/pyspark';
+import { questions as pyQuestions, flashcards as pyCards } from '../data/pysparkQuiz';
+import * as sql from './modules/sql';
+
+const PY_LEVEL = {
+  'transformations-actions': 'Easy',
+  'shuffle-partitioning': 'Medium',
+  'joins-broadcast': 'Medium',
+  'aqe-tuning': 'Hard',
+};
+
+// Register a module by id.
+// Shape: { topics, questions, flashcards, plan?, complete? }
+//   plan     = full lesson list (shows "coming soon" rows for lessons not written yet)
+//   complete = false until every lesson exists (module quiz will not auto-complete the module)
+const registry = {
+  2: {
+    topics: sql.topics,
+    questions: sql.questions,
+    flashcards: sql.flashcards,
+    plan: sql.plan,
+    complete: false,
+  },
+  6: {
+    topics: pyTopics.map((t) => ({ ...t, level: PY_LEVEL[t.id] || 'Medium', mins: 5 })),
+    questions: pyQuestions,
+    flashcards: pyCards,
+  },
+};
+
+const ids = Object.keys(registry).map(Number).sort((a, b) => a - b);
+
+export const contentModuleIds = ids;
+export const FIRST_MODULE = ids[0];
+export const hasContent = (id) => !!registry[id];
+export const isModuleComplete = (id) => registry[id]?.complete !== false;
+export const moduleContent = (id) => registry[id] || { topics: [], questions: [], flashcards: [] };
+
+export const allTopics = ids.flatMap((id) => registry[id].topics.map((t) => ({ ...t, moduleId: id })));
+const topicLevel = Object.fromEntries(allTopics.map((t) => [t.id, t.level]));
+
+export const allQuestions = ids.flatMap((id) =>
+  registry[id].questions.map((q) => ({ ...q, moduleId: id, level: topicLevel[q.topic] || 'Medium' }))
+);
+export const allFlashcards = ids.flatMap((id) => registry[id].flashcards.map((f) => ({ ...f, moduleId: id })));
+
+const topicMap = Object.fromEntries(allTopics.map((t) => [t.id, t]));
+const questionMap = Object.fromEntries(allQuestions.map((q) => [q.id, q]));
+
+export const getTopic = (id) => topicMap[id];
+export const getQuestion = (id) => questionMap[id];
+export const moduleOfTopic = (id) => topicMap[id]?.moduleId;
+
+export const shuffle = (a) => {
+  const r = [...a];
+  for (let i = r.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+};
