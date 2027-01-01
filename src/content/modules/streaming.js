@@ -7,6 +7,7 @@ import { note as note_stm05, questions as q_stm05, flashcards as f_stm05 } from 
 import { note as note_stm06, questions as q_stm06, flashcards as f_stm06 } from './stm_l06';
 import { note as note_stm07, questions as q_stm07, flashcards as f_stm07 } from './stm_l07';
 import { note as note_stm08, questions as q_stm08, flashcards as f_stm08 } from './stm_l08';
+import { note as note_stm09, questions as q_stm09, flashcards as f_stm09 } from './stm_l09';
 
 export const topics = [
   { id: 'stm-l01', title: "Kafka topics and partitions", level: 'Easy', mins: 8, note: note_stm01 },
@@ -17,7 +18,8 @@ export const topics = [
   { id: 'stm-l06', title: "Producers in depth", level: 'Medium', mins: 7, note: note_stm06 },
   { id: 'stm-l07', title: "Replication and durability", level: 'Hard', mins: 8, note: note_stm07 },
   { id: 'stm-l08', title: "Schema registry and evolution", level: 'Medium', mins: 7, note: note_stm08 },
+  { id: 'stm-l09', title: "Kafka Connect and Debezium", level: 'Medium', mins: 8, note: note_stm09 },
 ];
 
-export const questions = [...q_stm06, ...q_stm07, ...q_stm08, ...q_stm01, ...q_stm02, ...q_stm03, ...q_stm04, ...q_stm05];
-export const flashcards = [...f_stm06, ...f_stm07, ...f_stm08, ...f_stm01, ...f_stm02, ...f_stm03, ...f_stm04, ...f_stm05];
+export const questions = [...q_stm06, ...q_stm07, ...q_stm08, ...q_stm09, ...q_stm01, ...q_stm02, ...q_stm03, ...q_stm04, ...q_stm05];
+export const flashcards = [...f_stm06, ...f_stm07, ...f_stm08, ...f_stm09, ...f_stm01, ...f_stm02, ...f_stm03, ...f_stm04, ...f_stm05];
