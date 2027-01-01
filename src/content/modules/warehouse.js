@@ -4,6 +4,7 @@ import { note as note_whs02, questions as q_whs02, flashcards as f_whs02 } from 
 import { note as note_whs03, questions as q_whs03, flashcards as f_whs03 } from './whs_l03';
 import { note as note_whs04, questions as q_whs04, flashcards as f_whs04 } from './whs_l04';
 import { note as note_whs05, questions as q_whs05, flashcards as f_whs05 } from './whs_l05';
+import { note as note_whs06, questions as q_whs06, flashcards as f_whs06 } from './whs_l06';
 
 export const topics = [
   { id: 'whs-l01', title: "How a cloud warehouse works", level: 'Easy', mins: 6, note: note_whs01 },
@@ -11,7 +12,8 @@ export const topics = [
   { id: 'whs-l03', title: "Massively parallel processing", level: 'Medium', mins: 6, note: note_whs03 },
   { id: 'whs-l04', title: "Partitioning, clustering and sort keys", level: 'Medium', mins: 6, note: note_whs04 },
   { id: 'whs-l05', title: "The life of a query", level: 'Medium', mins: 6, note: note_whs05 },
+  { id: 'whs-l06', title: "Bulk loading", level: 'Medium', mins: 6, note: note_whs06 },
 ];
 
-export const questions = [...q_whs01, ...q_whs02, ...q_whs03, ...q_whs04, ...q_whs05];
-export const flashcards = [...f_whs01, ...f_whs02, ...f_whs03, ...f_whs04, ...f_whs05];
+export const questions = [...q_whs01, ...q_whs02, ...q_whs03, ...q_whs04, ...q_whs05, ...q_whs06];
+export const flashcards = [...f_whs01, ...f_whs02, ...f_whs03, ...f_whs04, ...f_whs05, ...f_whs06];
