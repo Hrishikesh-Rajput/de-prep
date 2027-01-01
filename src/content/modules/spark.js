@@ -1,13 +1,15 @@
 // Module 6. All lessons use the ChaiKart shop.
 import { note as note_spk01, questions as q_spk01, flashcards as f_spk01 } from './spk_l01';
+import { note as note_spk02, questions as q_spk02, flashcards as f_spk02 } from './spk_l02';
 
 // Basics come before the four original PySpark topics, the rest after them.
 export const topicsBefore = [
   { id: 'spk-l01', title: "Spark driver and executors", level: 'Easy', mins: 7, note: note_spk01 },
+  { id: 'spk-l02', title: "Jobs, stages and tasks", level: 'Medium', mins: 7, note: note_spk02 },
 ];
 
 export const topicsAfter = [
 ];
 
-export const questions = [...q_spk01];
-export const flashcards = [...f_spk01];
+export const questions = [...q_spk01, ...q_spk02];
+export const flashcards = [...f_spk01, ...f_spk02];
