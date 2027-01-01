@@ -10,6 +10,7 @@ import { note as note_sys08, questions as q_sys08, flashcards as f_sys08 } from 
 import { note as note_sys09, questions as q_sys09, flashcards as f_sys09 } from './sys_l09';
 import { note as note_sys10, questions as q_sys10, flashcards as f_sys10 } from './sys_l10';
 import { note as note_sys11, questions as q_sys11, flashcards as f_sys11 } from './sys_l11';
+import { note as note_sys12, questions as q_sys12, flashcards as f_sys12 } from './sys_l12';
 
 export const topics = [
   { id: 'sys-l01', title: "Designing a data system", level: 'Medium', mins: 8, note: note_sys01 },
@@ -23,7 +24,8 @@ export const topics = [
   { id: 'sys-l09', title: "Real-time analytics design", level: 'Hard', mins: 7, note: note_sys09 },
   { id: 'sys-l10', title: "A data platform for a growing company", level: 'Hard', mins: 7, note: note_sys10 },
   { id: 'sys-l11', title: "A recommendation feature pipeline", level: 'Hard', mins: 7, note: note_sys11 },
+  { id: 'sys-l12', title: "Designing for failure", level: 'Hard', mins: 7, note: note_sys12 },
 ];
 
-export const questions = [...q_sys05, ...q_sys06, ...q_sys07, ...q_sys08, ...q_sys09, ...q_sys10, ...q_sys11, ...q_sys01, ...q_sys02, ...q_sys03, ...q_sys04];
-export const flashcards = [...f_sys05, ...f_sys06, ...f_sys07, ...f_sys08, ...f_sys09, ...f_sys10, ...f_sys11, ...f_sys01, ...f_sys02, ...f_sys03, ...f_sys04];
+export const questions = [...q_sys05, ...q_sys06, ...q_sys07, ...q_sys08, ...q_sys09, ...q_sys10, ...q_sys11, ...q_sys12, ...q_sys01, ...q_sys02, ...q_sys03, ...q_sys04];
+export const flashcards = [...f_sys05, ...f_sys06, ...f_sys07, ...f_sys08, ...f_sys09, ...f_sys10, ...f_sys11, ...f_sys12, ...f_sys01, ...f_sys02, ...f_sys03, ...f_sys04];
