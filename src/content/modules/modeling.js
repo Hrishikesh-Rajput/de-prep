@@ -4,6 +4,7 @@ import { note as note02, questions as q02, flashcards as f02 } from './dm_l02';
 import { note as note03, questions as q03, flashcards as f03 } from './dm_l03';
 import { note as note04, questions as q04, flashcards as f04 } from './dm_l04';
 import { note as note05, questions as q05, flashcards as f05 } from './dm_l05';
+import { note as note06, questions as q06, flashcards as f06 } from './dm_l06';
 
 export const topics = [
   { id: 'dm-l01', title: "Conceptual, logical and physical models", level: 'Easy', mins: 11, note: note01 },
@@ -11,7 +12,8 @@ export const topics = [
   { id: 'dm-l03', title: "Natural and surrogate keys", level: 'Medium', mins: 12, note: note03 },
   { id: 'dm-l04', title: "Grain: what one row means", level: 'Medium', mins: 12, note: note04 },
   { id: 'dm-l05', title: "Facts and fact table types", level: 'Medium', mins: 13, note: note05 },
+  { id: 'dm-l06', title: "Dimensions in detail", level: 'Medium', mins: 13, note: note06 },
 ];
 
-export const questions = [...q01, ...q02, ...q03, ...q04, ...q05];
-export const flashcards = [...f01, ...f02, ...f03, ...f04, ...f05];
+export const questions = [...q01, ...q02, ...q03, ...q04, ...q05, ...q06];
+export const flashcards = [...f01, ...f02, ...f03, ...f04, ...f05, ...f06];
