@@ -12,6 +12,7 @@ import BcnfExplorer from '../components/diagrams/BcnfExplorer';
 import ErExplorer from '../components/diagrams/ErExplorer';
 import ViewExplorer from '../components/diagrams/ViewExplorer';
 import TempExplorer from '../components/diagrams/TempExplorer';
+import ProcExplorer from '../components/diagrams/ProcExplorer';
 
 // Inline diagrams, placed where the note has a {{diagram:id}} marker
 const inline = {
@@ -22,6 +23,7 @@ const inline = {
   'er-explorer': ErExplorer,
   'view-explorer': ViewExplorer,
   'temp-explorer': TempExplorer,
+  'proc-explorer': ProcExplorer,
 };
 
 export default function NoteScreen({ route, navigation }) {
