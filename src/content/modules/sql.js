@@ -24,6 +24,7 @@ import { note as note24, questions as q24, flashcards as f24 } from './sql_l24';
 import { note as note25, questions as q25, flashcards as f25 } from './sql_l25';
 import { note as note26, questions as q26, flashcards as f26 } from './sql_l26';
 import { note as note27, questions as q27, flashcards as f27 } from './sql_l27';
+import { note as note28, questions as q28, flashcards as f28 } from './sql_l28';
 
 const P1 = 'Phase 1 · Fundamentals';
 const P2 = 'Phase 2 · Core data engineering';
@@ -332,6 +333,7 @@ export const topics = [
   { id: 'sql-l25', title: 'Security', level: 'Hard', mins: 11, note: note25 },
   { id: 'sql-l26', title: 'Advanced modeling patterns', level: 'Hard', mins: 11, note: note26 },
   { id: 'sql-l27', title: 'Data warehouse architecture', level: 'Hard', mins: 11, note: note27 },
+  { id: 'sql-l28', title: 'Scalability and distributed design', level: 'Hard', mins: 11, note: note28 },
 ];
 
 export const questions = [
@@ -370,7 +372,7 @@ export const questions = [
     answer: 2,
     exp: 'You cannot point to a customer that does not exist. A blank (NULL) is fine because nothing is being pointed to.',
   },
-  ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12, ...q13, ...q14, ...q15, ...q16, ...q17, ...q18, ...q19, ...q20, ...q21, ...q22, ...q23, ...q24, ...q25, ...q26, ...q27,    
+  ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12, ...q13, ...q14, ...q15, ...q16, ...q17, ...q18, ...q19, ...q20, ...q21, ...q22, ...q23, ...q24, ...q25, ...q26, ...q27, ...q28,   
 ];
 
 export const flashcards = [
@@ -378,5 +380,5 @@ export const flashcards = [
   { id: 'sql-f2', topic: 'sql-l01', front: 'Primary key vs unique key?', back: 'Primary is the one official ID: only one per table, never blank. Unique can be used many times in a table, and SQL Server allows one blank. At ChaiKart: cust_id is the primary key, email is unique.' },
   { id: 'sql-f3', topic: 'sql-l01', front: 'Does a foreign key create an index?', back: 'Not in SQL Server or PostgreSQL. You add it yourself, or joins and parent deletes crawl. MySQL InnoDB does it automatically. At ChaiKart: index orders.cust_id yourself.' },
   { id: 'sql-f4', topic: 'sql-l01', front: 'Are PK and FK enforced in Snowflake, BigQuery and Databricks?', back: 'No. They are only labels there, so your pipeline must check for duplicates itself. At ChaiKart: your load job must stop a second Asha row.' },
-  ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11, ...f12, ...f13, ...f14, ...f15, ...f16, ...f17, ...f18, ...f19, ...f20, ...f21, ...f22, ...f23, ...f24, ...f25, ...f26, ...f27,    
+  ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11, ...f12, ...f13, ...f14, ...f15, ...f16, ...f17, ...f18, ...f19, ...f20, ...f21, ...f22, ...f23, ...f24, ...f25, ...f26, ...f27, ...f28,   
 ];
