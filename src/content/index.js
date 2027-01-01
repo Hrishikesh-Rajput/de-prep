@@ -4,6 +4,7 @@ import * as sql from './modules/sql';
 import * as foundations from './modules/foundations';
 import * as dbms from './modules/dbms';
 import * as modeling from './modules/modeling';
+import * as warehouse from './modules/warehouse';
 import * as python from './modules/python';
 import * as spark from './modules/spark';
 import * as databricks from './modules/databricks';
@@ -83,6 +84,11 @@ const registry = {
     topics: cloud.topics,
     questions: cloud.questions,
     flashcards: cloud.flashcards,
+  },
+  12: {
+    topics: warehouse.topics,
+    questions: warehouse.questions,
+    flashcards: warehouse.flashcards,
   },
 };
 
