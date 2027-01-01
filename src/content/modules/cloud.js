@@ -9,6 +9,7 @@ import { note as note_cld07, questions as q_cld07, flashcards as f_cld07 } from 
 import { note as note_cld08, questions as q_cld08, flashcards as f_cld08 } from './cld_l08';
 import { note as note_cld09, questions as q_cld09, flashcards as f_cld09 } from './cld_l09';
 import { note as note_cld10, questions as q_cld10, flashcards as f_cld10 } from './cld_l10';
+import { note as note_cld11, questions as q_cld11, flashcards as f_cld11 } from './cld_l11';
 
 export const topics = [
   { id: 'cld-l01', title: "Azure building blocks", level: 'Easy', mins: 8, note: note_cld01 },
@@ -21,7 +22,8 @@ export const topics = [
   { id: 'cld-l08', title: "Event-driven pipelines with functions", level: 'Medium', mins: 7, note: note_cld08 },
   { id: 'cld-l09', title: "Key Vault and secrets", level: 'Easy', mins: 7, note: note_cld09 },
   { id: 'cld-l10', title: "Infrastructure as code with Terraform", level: 'Medium', mins: 7, note: note_cld10 },
+  { id: 'cld-l11', title: "Azure Monitor", level: 'Medium', mins: 7, note: note_cld11 },
 ];
 
-export const questions = [...q_cld06, ...q_cld07, ...q_cld08, ...q_cld09, ...q_cld10, ...q_cld01, ...q_cld02, ...q_cld03, ...q_cld04, ...q_cld05];
-export const flashcards = [...f_cld06, ...f_cld07, ...f_cld08, ...f_cld09, ...f_cld10, ...f_cld01, ...f_cld02, ...f_cld03, ...f_cld04, ...f_cld05];
+export const questions = [...q_cld06, ...q_cld07, ...q_cld08, ...q_cld09, ...q_cld10, ...q_cld11, ...q_cld01, ...q_cld02, ...q_cld03, ...q_cld04, ...q_cld05];
+export const flashcards = [...f_cld06, ...f_cld07, ...f_cld08, ...f_cld09, ...f_cld10, ...f_cld11, ...f_cld01, ...f_cld02, ...f_cld03, ...f_cld04, ...f_cld05];
