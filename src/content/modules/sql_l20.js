@@ -96,6 +96,12 @@ FOR JSON PATH turns rows back into JSON. OPENJSON needs compatibility level 130 
 | Per-row subquery | APPLY | LATERAL | LATERAL | LATERAL |
 | Keep top window row | CTE filter | CTE filter | CTE filter | QUALIFY in Snowflake and Databricks |
 
+## 6. Going deeper: Window frames
+
+A window has an order and a **frame**, the rows included relative to the current one. With ORDER BY and no frame stated, many databases use a RANGE frame, which gives tied rows the same running total. State ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW when you mean row by row.
+
+Add a unique column to the ordering so the result is repeatable.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

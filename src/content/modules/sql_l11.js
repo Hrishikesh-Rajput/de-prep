@@ -135,6 +135,12 @@ END;
 | Cursors | T-SQL cursors | PL/pgSQL, plus FOR loops | inside procedures only | Snowflake and BigQuery scripting have loops; avoid them for data work |
 | Batched delete | DELETE TOP (n) | delete by a list of keys | DELETE ... LIMIT n | usually drop a partition |
 
+## 9. Going deeper: Thinking in sets
+
+A loop says how to visit rows one by one. A set statement says which rows should change and lets the engine choose the method, often using parallel work and one pass.
+
+To convert a cursor, first write down what decides each row's result. Values from the same row become an expression; values from earlier rows become a window function; values from another table become a join.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

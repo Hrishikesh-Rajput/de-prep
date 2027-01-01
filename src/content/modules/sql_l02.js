@@ -146,6 +146,12 @@ SET NULL needs a nullable column. SET DEFAULT needs a DEFAULT, and that value mu
 | FK actions | NO ACTION, CASCADE, SET NULL, SET DEFAULT | adds RESTRICT | adds RESTRICT, no SET DEFAULT | not enforced |
 | Cascade loops | Refused (multiple cascade paths) | Allowed | Allowed | n/a |
 
+## 8. Going deeper: Constraints are the last line of defence
+
+Application checks can be bypassed by a bulk load, a script or a second application. A constraint in the database applies to all of them.
+
+Constraints also inform the optimizer: when a foreign key is trusted, some joins can be simplified. Loading with checks disabled can leave a constraint untrusted in SQL Server until it is re-enabled with validation. Analytics engines often accept a key declaration without enforcing it, so test for duplicates there yourself.
+
 ## See every constraint in one picture
 
 Tap a constraint, or use Prev and Next.

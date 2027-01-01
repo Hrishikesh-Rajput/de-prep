@@ -85,6 +85,12 @@ Databricks advises against partitioning tables under about 1 TB and suggests liq
 | Index rebuild | OPTIMIZE |
 | Staging, clean, mart | bronze, silver, gold |
 
+## 7. Going deeper: When partitioning hurts
+
+Partitioning helps when queries filter on the partition column and when old data is removed in whole partitions. It does not replace indexing, and a query without that filter may be slower because it visits every partition.
+
+Many tiny partitions create management overhead and small files. For small tables, do not partition at all.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

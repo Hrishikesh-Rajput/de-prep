@@ -167,6 +167,12 @@ EVENTDATA() returns XML describing what happened, useful for a schema change log
 | Fires | per statement | per row or per statement | per row | use streams and tasks, or Delta change data feed |
 | Old and new rows | inserted, deleted | OLD, NEW | OLD, NEW | not applicable |
 
+## 10. Going deeper: Hidden work
+
+A trigger runs inside the statement that fired it, so a simple insert can become slow or fail for reasons the caller cannot see. Keep triggers short and set based, and document them next to the table.
+
+For moving changes into a pipeline, change tracking or change data capture is usually better than a trigger writing to another table, because it adds less work to the user's transaction.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

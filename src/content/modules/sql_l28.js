@@ -40,6 +40,12 @@ When the network between copies breaks, a system must choose: answer with possib
 
 Two-phase commit locks and waits. A **saga** runs local steps with compensating steps to undo them. Make each step idempotent.
 
+## 6. Going deeper: Choosing a shard key
+
+A good shard key spreads both data and traffic evenly and appears in most queries. Customer id often works; order date sends all new writes to one shard.
+
+Cross-shard joins and transactions become the application's problem, and changing the key later means moving data. Try indexes, caching, read replicas and a bigger machine first.
+
 ## Common mistakes
 
 - Sharding before tuning and indexing.

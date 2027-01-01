@@ -94,6 +94,12 @@ NOLOCK means READ UNCOMMITTED. You can read rolled-back data, miss rows or read 
 | Default | READ COMMITTED | READ COMMITTED | REPEATABLE READ | snapshot-style |
 | Versioning | optional | always (MVCC) | MVCC | Delta: optimistic concurrency |
 
+## 8. Going deeper: Keeping transactions short
+
+Locks are held while the transaction is open, so never wait for a person or a slow remote call inside one. Touch tables in the same order everywhere to reduce deadlocks, and index the columns used to find rows so fewer rows are locked.
+
+A deadlock victim is normal in a busy system. The application should retry the whole transaction, not just the failed statement.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

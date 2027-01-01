@@ -79,6 +79,12 @@ A backup you never restored is only a hope. RESTORE VERIFYONLY checks the file, 
 |---|---|---|---|---|
 | Point in time | log backups | WAL archiving | binary logs | time travel within retention; managed backups |
 
+## 8. Going deeper: The log must be managed
+
+In the full recovery model, log records stay until a log backup has taken them. Without log backups the log file keeps growing and can fill the disk, which stops all writes.
+
+A backup that has never been restored is only a hope. Restore to a separate server on a schedule, measure how long it takes, and compare that with the recovery time you promised.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

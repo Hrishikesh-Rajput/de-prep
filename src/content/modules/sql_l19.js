@@ -87,6 +87,12 @@ Never silently drop rows.
 
 A written agreement with the producer: columns, types, rules and freshness. A breaking change is agreed before it ships.
 
+## 8. Going deeper: Quality is agreed, not absolute
+
+Each rule needs an owner, a threshold and an action. "No NULL customer id" may block publishing, while "phone missing in more than 5 percent of rows" may only warn.
+
+Record the results of every run. A rate that slowly rises is a signal long before any single run fails, and the history shows when a source changed.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

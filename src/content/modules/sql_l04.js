@@ -172,6 +172,12 @@ Do the same for tax rate, address at shipping time, and any value that must stay
 | App databases | SQL Server, PostgreSQL, MySQL | Caches, search indexes |
 | Warehouses and lakehouse | Bronze and source layers mirror the app | Gold tables, star schemas, wide tables. Columnar storage (Snowflake, BigQuery, Synapse, Databricks) makes wide tables cheap to scan. BigQuery guidance favours nested columns over joins. |
 
+## 7. Going deeper: Denormalize with a plan
+
+Repeating data is acceptable when someone is responsible for keeping the copies right. Write down which table is the source, how the copy is refreshed and how a mismatch is detected.
+
+Derived copies that can be rebuilt, such as a daily summary, are low risk. Hand-maintained copies in a transaction table are high risk. Measure first: an index or a view often solves the speed problem without storing anything twice.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

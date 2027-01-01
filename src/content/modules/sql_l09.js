@@ -195,6 +195,12 @@ END;
 | APPLY | CROSS/OUTER APPLY | LATERAL | LATERAL (8.0.14+) | Snowflake: LATERAL |
 | Other languages | CLR (.NET) | Python and others | loadable C functions | Python, JavaScript (varies) |
 
+## 11. Going deeper: Deterministic functions
+
+A function is deterministic when the same input always gives the same output. Only deterministic expressions can be used in places such as persisted computed columns and indexed views. A function that reads the current time is not deterministic.
+
+Before writing a function, check whether a computed column, a CHECK constraint or a plain join says the same thing more visibly.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

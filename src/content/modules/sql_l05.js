@@ -217,6 +217,12 @@ A self-reference can also be many-to-many, like "bought together" products: a ju
 
 The diagram notation is the same everywhere. Tools: dbdiagram.io, draw.io, SSMS diagrams, pgModeler, MySQL Workbench, DBeaver.
 
+## 9. Going deeper: Testing a model with sentences
+
+Read each relationship aloud in both directions: "a customer places many orders" and "an order is placed by exactly one customer". If one sentence sounds wrong, the cardinality or the optionality is wrong.
+
+Then try awkward cases: a customer with no orders, an order with the same product twice, a product that is withdrawn. A good model can record each one without a trick such as a dummy row.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

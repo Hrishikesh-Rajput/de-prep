@@ -46,6 +46,12 @@ Dropping a column cannot be undone by a script. Prefer additive changes and fix 
 
 Apply migrations to a copy with realistic volume. A change instant on 100 rows may lock for minutes on 100 million.
 
+## 7. Going deeper: Expand and contract
+
+To rename a column without downtime, add the new column, write to both, copy old values, move readers across, then remove the old column in a later release. At every step the previous application version still works.
+
+Large data changes should run in batches so locks stay short and progress can resume after a failure.
+
 ## Common mistakes
 
 - Manual changes in production (schema drift).

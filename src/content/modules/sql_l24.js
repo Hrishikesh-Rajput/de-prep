@@ -55,6 +55,12 @@ A bad DELETE is copied to every replica within moments. You still need backups (
 
 Azure SQL offers zone redundancy for HA, and geo-replication or failover groups for DR. Check the service's stated RPO and RTO, and test a failover.
 
+## 8. Going deeper: Failover is also an application problem
+
+The database can move to another server in seconds while applications still hold broken connections. They should connect through a listener or stable name, retry with backoff and make writes safe to repeat.
+
+Rehearse the failover. Note who decides, how data loss is judged with asynchronous copies, and how the old primary returns without accepting writes.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

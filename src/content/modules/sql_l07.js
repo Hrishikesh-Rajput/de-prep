@@ -211,6 +211,12 @@ INSERT @big SELECT cust_id, SUM(amount) FROM orders GROUP BY cust_id;
 
 Notes: PostgreSQL offers ON COMMIT DROP and ON COMMIT DELETE ROWS. MySQL cannot read the same TEMPORARY table twice in one query. Oracle uses permanent "global temporary tables" whose rows (not the table) are temporary.
 
+## 9. Going deeper: Choosing by size and reuse
+
+A CTE is only a name for a query part inside one statement; it may be evaluated again each time it is referenced. A temp table stores rows once, can be indexed and has statistics, which helps when a large intermediate result is used several times. A table variable suits small sets.
+
+Temp tables live in tempdb in SQL Server, a shared resource, so very large or very frequent ones affect other users.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

@@ -67,6 +67,12 @@ A plan can be rebuilt after statistics or schema changes, or when you ask for it
 |---|---|---|---|---|
 | Refresh statistics | UPDATE STATISTICS | ANALYZE | ANALYZE TABLE | ANALYZE TABLE, often automatic |
 
+## 7. Going deeper: When estimates drift
+
+Statistics are samples taken at a point in time. After a large load, new dates may lie beyond the recorded range and be estimated as almost no rows. Updating statistics after big changes often fixes a plan that suddenly became bad.
+
+Parameterized queries reuse plans and save compilation, but one plan may not suit both a customer with 2 orders and one with 2 million.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

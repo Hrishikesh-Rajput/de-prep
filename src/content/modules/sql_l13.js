@@ -108,6 +108,12 @@ Find unused ones with sys.dm_db_index_usage_stats. Treat missing-index suggestio
 | Clustered | yes | no (CLUSTER is one-off) | primary key | no classic indexes |
 | Covering | INCLUDE | INCLUDE (11+) | composite key | pruning by partition or clustering |
 
+## 9. Going deeper: Sargable conditions
+
+An index can be searched when the condition compares the column itself with a value. Wrapping the column in a function, such as YEAR(order_date) = 2027, usually forces every row to be examined. Write a range instead: order_date from 1 January and below 1 January of the next year.
+
+Matching data types matters too; an implicit conversion on the column side can have the same effect.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

@@ -93,6 +93,12 @@ Old sales keep key 1 (Pune). New sales get key 7 (Mumbai).
 
 The idea is the same in SQL Server, Snowflake, BigQuery and Databricks. In lakehouses it usually forms the **gold** layer. Power BI works best with a star.
 
+## 8. Going deeper: Loading order
+
+Load dimensions before facts, so every fact can find its surrogate key. A fact that arrives before its dimension row can point to an unknown member and be corrected later.
+
+Decide how each measure may be summed and write it next to the column. Most arguments about "wrong totals" come from a different grain or from adding a value that should not be added.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

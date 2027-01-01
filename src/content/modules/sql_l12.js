@@ -88,6 +88,12 @@ A shop needs: customers, products, orders with several products, prices that mus
 | Monthly report | view, or indexed view if reads are heavy |
 | Nightly load | procedure with transaction, TRY/CATCH and a batch id |
 
+## 8. Going deeper: Putting the phase together
+
+Design a small shop in this order: entities and keys, constraints, a normalization check, then indexes and views for the queries people really run. Reach for procedures, functions and triggers only when a rule cannot be stated as a constraint.
+
+A useful self-test is to explain, for every object you create, which mistake it prevents or which question it answers. If there is none, leave it out.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

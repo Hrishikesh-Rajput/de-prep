@@ -47,6 +47,12 @@ UPDATE STATISTICS dbo.orders;
 
 Rebuilding every index every night often costs more than it helps.
 
+## 6. Going deeper: Baselines
+
+A number means little without knowing what is normal. Record typical reads, waits, file growth and job duration, so a change stands out.
+
+Alert on symptoms users feel, such as slow queries, failed jobs and low disk space. Keep lower-level counters for diagnosis. Review the most expensive queries regularly; a few usually account for most of the load.
+
 ## Common mistakes
 
 - Alerts nobody reads.

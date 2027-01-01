@@ -63,6 +63,12 @@ Always pass values as parameters (Lesson 8). Keep passwords out of code: use man
 
 {{diagram:sec-layers}}
 
+## 7. Going deeper: Auditing and review
+
+Access that was right last year may be wrong today. Review who can read personal data, remove unused accounts and prefer groups to individual grants.
+
+Log sign-ins, permission changes and large exports, and keep those logs where the people being audited cannot edit them. Test environments deserve the same care when they hold real data, or better, should not hold it.
+
 ## Common mistakes
 
 - Giving applications db_owner.

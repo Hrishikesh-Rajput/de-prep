@@ -94,6 +94,12 @@ A rerun must give the same result: match on a key, never blindly append, and mov
 |---|---|---|---|---|
 | Upsert | MERGE | INSERT ON CONFLICT, MERGE (15+) | INSERT ON DUPLICATE KEY UPDATE | MERGE INTO |
 
+## 7. Going deeper: Watermarks that do not lose rows
+
+Rows can commit later than their timestamp suggests. Reading strictly after the last maximum can miss them. Re-read a small overlap and let MERGE remove the duplicates.
+
+Save the new watermark only after the load succeeds, ideally in the same transaction. Keep a periodic full comparison as a safety net, because incremental logic drifts silently.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

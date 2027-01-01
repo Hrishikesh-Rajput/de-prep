@@ -63,6 +63,12 @@ It is built for auditing and many sources. Reports usually read a star built on 
 - **Entity attribute value:** one table of name and value pairs. Hard to type, constrain and query.
 - One column pointing to different tables: no foreign key can protect it.
 
+## 7. Going deeper: Pick the pattern from the question
+
+Each pattern answers a specific difficulty: bridges for several values per fact, role-playing for one dimension used twice, temporal tables for "what did it look like then".
+
+A temporal table records when the database knew a value. A type 2 dimension often records when the business considered it true. These can differ, for example when a move is entered a week late.
+
 ## Common mistakes
 
 - Using Data Vault for a small project.

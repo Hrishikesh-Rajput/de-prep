@@ -267,6 +267,12 @@ Common practice: a surrogate primary key, plus a \`UNIQUE\` constraint on the na
 | MySQL | \`AUTO_INCREMENT\` |
 | SQLite | \`INTEGER PRIMARY KEY AUTOINCREMENT\` |
 
+## 9. Going deeper: Keys in real systems
+
+A primary key is usually backed by a unique index, so key choice affects speed as well as correctness. Short, stable and ever-increasing keys keep that index compact; long text keys are copied into every foreign key and index that refers to them.
+
+A surrogate key does not replace the business rule. Give orders a generated number, and still declare the real identifier, such as the customer's email, unique.
+
 ## See all the keys in one picture
 
 Tap a key, or use Prev and Next.
@@ -309,37 +315,37 @@ Tap a key, or use Prev and Next.
 `;
 
 export const topics = [
-  { id: 'sql-l01', title: 'Keys', level: 'Easy', mins: 8, note: keysNote },
-  { id: 'sql-l02', title: 'Constraints', level: 'Easy', mins: 9, note: note02 },
-  { id: 'sql-l03', title: 'Normalization A: 1NF, 2NF, 3NF', level: 'Medium', mins: 10, note: note03 },
-  { id: 'sql-l04', title: 'Normalization B: BCNF and denormalization', level: 'Medium', mins: 11, note: note04 },
-  { id: 'sql-l05', title: 'ER modeling, cardinality, junction tables', level: 'Medium', mins: 12, note: note05 },
-  { id: 'sql-l06', title: 'Views and materialized (indexed) views', level: 'Medium', mins: 12, note: note06 },
-  { id: 'sql-l07', title: 'Temp tables and table variables', level: 'Medium', mins: 11, note: note07 },
-  { id: 'sql-l08', title: 'Stored procedures', level: 'Medium', mins: 13, note: note08 },
-  { id: 'sql-l09', title: 'User-defined functions', level: 'Medium', mins: 11, note: note09 },
-  { id: 'sql-l10', title: 'Triggers', level: 'Medium', mins: 11, note: note10 },
-  { id: 'sql-l11', title: 'Cursors and set-based alternatives', level: 'Medium', mins: 10, note: note11 },
-  { id: 'sql-l12', title: 'Phase 1 review', level: 'Medium', mins: 9, note: note12 },
-  { id: 'sql-l13', title: 'Indexing', level: 'Hard', mins: 12, note: note13 },
-  { id: 'sql-l14', title: 'Execution plans and query tuning', level: 'Hard', mins: 12, note: note14 },
-  { id: 'sql-l15', title: 'Transactions, isolation and locking', level: 'Hard', mins: 12, note: note15 },
-  { id: 'sql-l16', title: 'Dimensional modeling', level: 'Hard', mins: 12, note: note16 },
-  { id: 'sql-l17', title: 'MERGE and incremental loads', level: 'Hard', mins: 11, note: note17 },
-  { id: 'sql-l18', title: 'Partitioning and Delta/Databricks mapping', level: 'Hard', mins: 11, note: note18 },
-  { id: 'sql-l19', title: 'Data quality', level: 'Hard', mins: 10, note: note19 },
-  { id: 'sql-l20', title: 'Advanced SQL: windows, recursive CTEs, APPLY, PIVOT, JSON', level: 'Hard', mins: 11, note: note20 },
-  { id: 'sql-l21', title: 'Storage engine internals', level: 'Hard', mins: 11, note: note21 },
-  { id: 'sql-l22', title: 'Statistics, optimizer and plan cache', level: 'Hard', mins: 11, note: note22 },
-  { id: 'sql-l23', title: 'Logging, recovery and backups', level: 'Hard', mins: 11, note: note23 },
-  { id: 'sql-l24', title: 'High availability and disaster recovery', level: 'Hard', mins: 11, note: note24 },
-  { id: 'sql-l25', title: 'Security', level: 'Hard', mins: 11, note: note25 },
-  { id: 'sql-l26', title: 'Advanced modeling patterns', level: 'Hard', mins: 11, note: note26 },
-  { id: 'sql-l27', title: 'Data warehouse architecture', level: 'Hard', mins: 11, note: note27 },
-  { id: 'sql-l28', title: 'Scalability and distributed design', level: 'Hard', mins: 11, note: note28 },
-  { id: 'sql-l29', title: 'Database DevOps and schema change', level: 'Hard', mins: 11, note: note29 },
-  { id: 'sql-l30', title: 'Monitoring and maintenance', level: 'Hard', mins: 11, note: note30 },
-  { id: 'sql-l31', title: 'Cloud RDBMS and portability', level: 'Hard', mins: 11, note: note31 },
+  { id: 'sql-l01', title: 'Keys', level: 'Easy', mins: 9, note: keysNote },
+  { id: 'sql-l02', title: 'Constraints', level: 'Easy', mins: 10, note: note02 },
+  { id: 'sql-l03', title: 'Normalization A: 1NF, 2NF, 3NF', level: 'Medium', mins: 11, note: note03 },
+  { id: 'sql-l04', title: 'Normalization B: BCNF and denormalization', level: 'Medium', mins: 12, note: note04 },
+  { id: 'sql-l05', title: 'ER modeling, cardinality, junction tables', level: 'Medium', mins: 13, note: note05 },
+  { id: 'sql-l06', title: 'Views and materialized (indexed) views', level: 'Medium', mins: 13, note: note06 },
+  { id: 'sql-l07', title: 'Temp tables and table variables', level: 'Medium', mins: 12, note: note07 },
+  { id: 'sql-l08', title: 'Stored procedures', level: 'Medium', mins: 14, note: note08 },
+  { id: 'sql-l09', title: 'User-defined functions', level: 'Medium', mins: 12, note: note09 },
+  { id: 'sql-l10', title: 'Triggers', level: 'Medium', mins: 12, note: note10 },
+  { id: 'sql-l11', title: 'Cursors and set-based alternatives', level: 'Medium', mins: 11, note: note11 },
+  { id: 'sql-l12', title: 'Phase 1 review', level: 'Medium', mins: 10, note: note12 },
+  { id: 'sql-l13', title: 'Indexing', level: 'Hard', mins: 13, note: note13 },
+  { id: 'sql-l14', title: 'Execution plans and query tuning', level: 'Hard', mins: 13, note: note14 },
+  { id: 'sql-l15', title: 'Transactions, isolation and locking', level: 'Hard', mins: 13, note: note15 },
+  { id: 'sql-l16', title: 'Dimensional modeling', level: 'Hard', mins: 13, note: note16 },
+  { id: 'sql-l17', title: 'MERGE and incremental loads', level: 'Hard', mins: 12, note: note17 },
+  { id: 'sql-l18', title: 'Partitioning and Delta/Databricks mapping', level: 'Hard', mins: 12, note: note18 },
+  { id: 'sql-l19', title: 'Data quality', level: 'Hard', mins: 11, note: note19 },
+  { id: 'sql-l20', title: 'Advanced SQL: windows, recursive CTEs, APPLY, PIVOT, JSON', level: 'Hard', mins: 12, note: note20 },
+  { id: 'sql-l21', title: 'Storage engine internals', level: 'Hard', mins: 12, note: note21 },
+  { id: 'sql-l22', title: 'Statistics, optimizer and plan cache', level: 'Hard', mins: 12, note: note22 },
+  { id: 'sql-l23', title: 'Logging, recovery and backups', level: 'Hard', mins: 12, note: note23 },
+  { id: 'sql-l24', title: 'High availability and disaster recovery', level: 'Hard', mins: 12, note: note24 },
+  { id: 'sql-l25', title: 'Security', level: 'Hard', mins: 12, note: note25 },
+  { id: 'sql-l26', title: 'Advanced modeling patterns', level: 'Hard', mins: 12, note: note26 },
+  { id: 'sql-l27', title: 'Data warehouse architecture', level: 'Hard', mins: 12, note: note27 },
+  { id: 'sql-l28', title: 'Scalability and distributed design', level: 'Hard', mins: 12, note: note28 },
+  { id: 'sql-l29', title: 'Database DevOps and schema change', level: 'Hard', mins: 12, note: note29 },
+  { id: 'sql-l30', title: 'Monitoring and maintenance', level: 'Hard', mins: 12, note: note30 },
+  { id: 'sql-l31', title: 'Cloud RDBMS and portability', level: 'Hard', mins: 12, note: note31 },
 ];
 
 export const questions = [

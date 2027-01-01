@@ -42,6 +42,12 @@ COALESCE and CASE work everywhere.
 
 Check data egress charges, backup retention, the stated SLA and what happens in a region outage. Retry transient errors.
 
+## 6. Going deeper: Portability is a spectrum
+
+Standard SQL for joins and aggregation moves easily. Procedures, data types, date functions and locking behaviour often do not. Moving a database means testing behaviour, not only converting syntax.
+
+Managed services remove patching and much backup work, but you still own the schema, the queries, access control and the bill.
+
 ## Common mistakes
 
 - Assuming PaaS needs no backup planning.

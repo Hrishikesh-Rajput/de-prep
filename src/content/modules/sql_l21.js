@@ -69,6 +69,12 @@ Compression saves I/O and memory and costs some CPU.
 | Page size | 8 KB | 8 KB (default) | 16 KB (default) | large compressed files or micro-partitions |
 | Log | transaction log | WAL | redo log | managed |
 
+## 8. Going deeper: Why sequential beats random
+
+Reading neighbouring pages is much cheaper than jumping around, which is why a scan can beat thousands of individual lookups. Page splits scatter related rows and leave pages partly empty, increasing the pages needed for the same data.
+
+Row size matters as well: wider rows mean fewer rows per page, more reads and less useful memory. Choose the smallest suitable data types.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

@@ -101,6 +101,12 @@ Whether the mismatch blocks a seek depends on the collation, but matching types 
 |---|---|---|---|---|
 | See the plan | SSMS actual plan | EXPLAIN ANALYZE | EXPLAIN (ANALYZE in 8.0.18+) | Query Profile, Spark UI, EXPLAIN |
 
+## 8. Going deeper: Reading estimates
+
+A plan is chosen from estimated row counts. Compare estimated and actual rows at each operator; a large gap near the start usually explains poor choices later, such as a nested loop run millions of times.
+
+Change one thing at a time and measure logical reads as well as time, because time varies with caching and other users while reads show how much work the query did.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

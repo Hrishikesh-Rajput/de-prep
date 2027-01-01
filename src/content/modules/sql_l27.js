@@ -53,6 +53,12 @@ WITH (DISTRIBUTION = HASH(customer_key), CLUSTERED COLUMNSTORE INDEX);
 
 Modern cloud warehouses separate them, so compute can be scaled or paused without moving data.
 
+## 8. Going deeper: Rebuildability
+
+Each layer should be rebuildable from the one below with code in Git. Then a wrong rule is fixed by changing the code and running again, not by editing rows.
+
+Agree what each layer promises: raw keeps everything as received, the cleaned layer promises types and unique keys, and the reporting layer promises business meanings. Readers should use the highest layer that answers their question.
+
 ## Common mistakes
 
 - Reporting directly on the live database.

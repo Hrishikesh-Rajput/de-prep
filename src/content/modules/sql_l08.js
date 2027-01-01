@@ -326,6 +326,12 @@ The full story is in Lesson 22 (plan cache).
 | Transactions inside | BEGIN TRAN | COMMIT and ROLLBACK allowed | START TRANSACTION | Snowflake and BigQuery: yes |
 | Language | T-SQL | PL/pgSQL and others | SQL | Snowflake: SQL, JavaScript, Python. BigQuery: SQL scripting |
 
+## 12. Going deeper: Procedures as an interface
+
+A procedure can be the only door to a table: grant execute on the procedure and deny direct writes. Validation, transaction handling and auditing then happen in one place.
+
+The cost is that business logic in the database is harder to version and test than application code. Keep procedures in Git, return clear errors, and avoid one giant procedure with many unrelated modes.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.

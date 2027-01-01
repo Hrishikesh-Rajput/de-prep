@@ -138,6 +138,12 @@ This uses keys (Lesson 1) and constraints (Lesson 2). Now Asha moves to Delhi: u
 | Databases | SQL Server, PostgreSQL, MySQL (OLTP apps) | PostgreSQL JSONB and arrays |
 | Warehouses and lakehouse | Source and bronze layers mirror it | Snowflake VARIANT, BigQuery ARRAY and STRUCT, star schemas (Lessons 4 and 16) |
 
+## 6. Going deeper: Reading anomalies from a table
+
+Before normalizing, ask three questions. Can I add a new product without inventing an order? Can I delete an order without losing the product's price? Can I change a city in one place?
+
+A "no" shows which anomaly exists and therefore which fact is stored in the wrong table. Normal forms are a way of finding that fact and giving it a home with its own key.
+
 ## See every step in one picture
 
 Tap a view, or use Prev and Next.

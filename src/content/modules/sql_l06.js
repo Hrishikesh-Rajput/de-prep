@@ -175,6 +175,12 @@ REFRESH MATERIALIZED VIEW mv_sales_by_city;                -- or add a schedule
 | WITH CHECK OPTION | yes | yes | yes | no |
 | Stored result | indexed view | MATERIALIZED VIEW, manual refresh | none: use a summary table | Snowflake MV (Enterprise, single table), BigQuery MV (auto refresh, limited SQL), Databricks MV |
 
+## 8. Going deeper: What a view does not do
+
+An ordinary view stores no data; its query is merged into yours when you run it. So a slow query does not become fast by wrapping it in a view, and views built on views can hide very large joins.
+
+A view is a contract for its readers. Name the columns explicitly rather than using SELECT *, so that a change to the base table does not silently change what they receive.
+
 ## See it all in one picture
 
 Tap a view, or use Prev and Next.
