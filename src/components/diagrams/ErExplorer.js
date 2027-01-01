@@ -98,23 +98,23 @@ function LinkView({ leftTitle, leftCols, left, leftKey, leftLabel, rightTitle, r
 }
 
 /* ---------- data ---------- */
-const STUDENTS = [
-  { student_id: 1, name: 'Asha' },
-  { student_id: 2, name: 'Ravi' },
-  { student_id: 3, name: 'Meera' },
+const CUSTOMERS = [
+  { cust_id: 1, name: 'Asha' },
+  { cust_id: 2, name: 'Ravi' },
+  { cust_id: 3, name: 'Meera' },
 ];
 const COURSES = [
-  { course_id: 101, title: 'SQL' },
-  { course_id: 102, title: 'Spark' },
+  { prod_id: 10, title: 'Pen' },
+  { prod_id: 11, title: 'Bag' },
 ];
 
 /* ---------- 1. Entities and attributes ---------- */
 const ATTRS = [
-  { k: 'student_id', kind: 'Key attribute', tone: 'ok', text: 'student_id identifies the student. It becomes the PRIMARY KEY.' },
+  { k: 'cust_id', kind: 'Key attribute', tone: 'ok', text: 'cust_id identifies the customer. It becomes the PRIMARY KEY.' },
   { k: 'name', kind: 'Simple', tone: 'ok', text: 'name is a plain value. One column: name.' },
   { k: 'email', kind: 'Simple, unique', tone: 'ok', text: 'email is a plain value that must be unique. One column with a UNIQUE constraint (an alternate key).' },
   { k: 'address', kind: 'Composite', tone: 'warn', text: 'address has parts (street, city, pin). Store the parts as separate columns so you can filter by city.' },
-  { k: 'phones', kind: 'Multi-valued', tone: 'bad', text: 'A student can have many phone numbers. Do not store "999, 888" in one cell (breaks 1NF). Make a table student_phones(student_id, phone).' },
+  { k: 'phones', kind: 'Multi-valued', tone: 'bad', text: 'A customer can have many phone numbers. Do not store "999, 888" in one cell (breaks 1NF). Make a table customer_phones(cust_id, phone).' },
   { k: 'age', kind: 'Derived', tone: 'warn', text: 'age can be calculated from birth_date. Store birth_date, not age. A stored age goes stale every year.' },
 ];
 
@@ -123,7 +123,7 @@ function EntityView() {
   const a = ATTRS.find((x) => x.k === sel);
   return (
     <View>
-      <Title t="Entity: Student. Tap an attribute." />
+      <Title t="Entity: Customer. Tap an attribute." />
       <View style={k.row}>
         {ATTRS.map((x) => (
           <Pressable key={x.k} style={[p.chip, sel === x.k && p.chipOn]} onPress={() => setSel(x.k)}>
@@ -136,9 +136,9 @@ function EntityView() {
       <Box
         title="Becomes these tables"
         lines={[
-          'students(student_id PK, name, email UNIQUE,',
+          'customers(cust_id PK, name, email UNIQUE,',
           '         street, city, pin, birth_date)',
-          'student_phones(student_id FK, phone)',
+          'customer_phones(cust_id FK, phone)',
         ]}
       />
     </View>
@@ -147,8 +147,8 @@ function EntityView() {
 
 /* ---------- 2. One to one ---------- */
 const PASS0 = [
-  { passport_no: 'P-111', student_id: 1 },
-  { passport_no: 'P-222', student_id: 2 },
+  { card_no: 'P-111', cust_id: 1 },
+  { card_no: 'P-222', cust_id: 2 },
 ];
 
 function OneToOneView() {
@@ -162,11 +162,11 @@ function OneToOneView() {
     setMsg(null);
   };
   const addSecond = () => {
-    if (uniq && pass.some((x) => x.student_id === 1)) {
-      setMsg({ tone: 'bad', text: 'Rejected: Asha already has a passport. UNIQUE on student_id allows only one row per student.' });
+    if (uniq && pass.some((x) => x.cust_id === 1)) {
+      setMsg({ tone: 'bad', text: 'Rejected: Asha already has a loyalty card. UNIQUE on cust_id allows only one row per customer.' });
     } else {
-      setPass([...pass, { passport_no: `P-${300 + pass.length + 1}`, student_id: 1 }]);
-      setMsg({ tone: 'warn', text: 'Accepted: without UNIQUE, Asha now has 2 passports. This is really a 1:N relationship.' });
+      setPass([...pass, { card_no: `P-${300 + pass.length + 1}`, cust_id: 1 }]);
+      setMsg({ tone: 'warn', text: 'Accepted: without UNIQUE, Asha now has 2 loyalty_cards. This is really a 1:N relationship.' });
     }
   };
 
@@ -177,40 +177,40 @@ function OneToOneView() {
         <Btn t="UNIQUE off" on={!uniq} onPress={() => pickMode(false)} />
       </View>
       <View style={k.rule}>
-        <Text style={p.mono}>{uniq ? 'passports.student_id  NOT NULL UNIQUE  → students' : 'passports.student_id  NOT NULL  → students'}</Text>
+        <Text style={p.mono}>{uniq ? 'loyalty_cards.cust_id  NOT NULL UNIQUE  → customers' : 'loyalty_cards.cust_id  NOT NULL  → customers'}</Text>
       </View>
       <LinkView
-        leftTitle="students"
-        leftCols={['student_id', 'name']}
-        left={STUDENTS}
-        leftKey="student_id"
+        leftTitle="customers"
+        leftCols={['cust_id', 'name']}
+        left={CUSTOMERS}
+        leftKey="cust_id"
         leftLabel="name"
-        rightTitle="passports"
-        rightCols={['passport_no', 'student_id']}
+        rightTitle="loyalty_cards"
+        rightCols={['card_no', 'cust_id']}
         right={pass}
-        fkCol="student_id"
-        nounLeft="student"
-        nounRight="passport"
+        fkCol="cust_id"
+        nounLeft="customer"
+        nounRight="loyalty card"
       />
       <View style={[k.row, { marginTop: 10 }]}>
-        <Btn t="Give Asha a 2nd passport" onPress={addSecond} />
+        <Btn t="Give Asha a 2nd loyalty card" onPress={addSecond} />
         <Btn t="Reset" onPress={() => pickMode(uniq)} />
       </View>
-      {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>Meera has no passport. That is allowed: the link is optional.</Text>}
+      {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>Meera has no loyalty card. That is allowed: the link is optional.</Text>}
     </View>
   );
 }
 
 /* ---------- 3. One to many ---------- */
 const DEPTS = [
-  { dept_id: 1, name: 'Data' },
-  { dept_id: 2, name: 'Engineering' },
-  { dept_id: 3, name: 'HR' },
+  { store_id: 1, name: 'Pune' },
+  { store_id: 2, name: 'Mumbai' },
+  { store_id: 3, name: 'Delhi' },
 ];
 const KIDS0 = [
-  { student_id: 1, name: 'Asha', dept_id: 1 },
-  { student_id: 2, name: 'Ravi', dept_id: 1 },
-  { student_id: 3, name: 'Meera', dept_id: 2 },
+  { cust_id: 1, name: 'Asha', store_id: 1 },
+  { cust_id: 2, name: 'Ravi', store_id: 1 },
+  { cust_id: 3, name: 'Meera', store_id: 2 },
 ];
 
 function OneToManyView() {
@@ -219,38 +219,38 @@ function OneToManyView() {
 
   const add = () => {
     const n = kids.length + 1;
-    setKids([...kids, { student_id: n, name: `New${n}`, dept_id: 1 }]);
-    setMsg({ tone: 'ok', text: 'Accepted: the Data department simply gets one more student. The parent row does not change.' });
+    setKids([...kids, { cust_id: n, name: `New${n}`, store_id: 1 }]);
+    setMsg({ tone: 'ok', text: 'Accepted: the Pune store simply gets one more customer. The parent row does not change.' });
   };
   const move = () => {
-    setKids(kids.map((x) => (x.name === 'Meera' ? { ...x, dept_id: 1 } : x)));
-    setMsg({ tone: 'ok', text: 'Meera switched to Data. A child can change parent: just update its dept_id.' });
+    setKids(kids.map((x) => (x.name === 'Meera' ? { ...x, store_id: 1 } : x)));
+    setMsg({ tone: 'ok', text: 'Meera switched to Pune. A child can change parent: just update its store_id.' });
   };
   const two = () =>
-    setMsg({ tone: 'bad', text: 'Impossible: a student row has one dept_id cell, so it holds one department. The "one" side is protected by the design.' });
+    setMsg({ tone: 'bad', text: 'Impossible: a customer row has one store_id cell, so it holds one store. The "one" side is protected by the design.' });
 
   return (
     <View>
       <View style={k.rule}>
-        <Text style={p.mono}>students.dept_id → departments.dept_id{'\n'}(the FK lives on the MANY side)</Text>
+        <Text style={p.mono}>customers.store_id → stores.store_id{'\n'}(the FK lives on the MANY side)</Text>
       </View>
       <LinkView
-        leftTitle="departments (one)"
-        leftCols={['dept_id', 'name']}
+        leftTitle="stores (one)"
+        leftCols={['store_id', 'name']}
         left={DEPTS}
-        leftKey="dept_id"
+        leftKey="store_id"
         leftLabel="name"
-        rightTitle="students (many)"
-        rightCols={['student_id', 'name', 'dept_id']}
+        rightTitle="customers (many)"
+        rightCols={['cust_id', 'name', 'store_id']}
         right={kids}
-        fkCol="dept_id"
-        nounLeft="department"
-        nounRight="student"
+        fkCol="store_id"
+        nounLeft="store"
+        nounRight="customer"
       />
       <View style={[k.row, { marginTop: 10 }]}>
-        <Btn t="Add a student to Data" onPress={add} />
-        <Btn t="Move Meera to Data" onPress={move} />
-        <Btn t="Put Asha in 2 departments" onPress={two} />
+        <Btn t="Add a customer to Pune" onPress={add} />
+        <Btn t="Move Meera to Pune" onPress={move} />
+        <Btn t="Put Asha in 2 stores" onPress={two} />
         <Btn
           t="Reset"
           onPress={() => {
@@ -259,16 +259,16 @@ function OneToManyView() {
           }}
         />
       </View>
-      {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>HR has no students yet. That is fine.</Text>}
+      {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>The Delhi store has no customers yet. That is fine.</Text>}
     </View>
   );
 }
 
 /* ---------- 4. Many to many ---------- */
 const ENR0 = [
-  { student_id: 1, course_id: 101 },
-  { student_id: 1, course_id: 102 },
-  { student_id: 2, course_id: 101 },
+  { cust_id: 1, prod_id: 10 },
+  { cust_id: 1, prod_id: 11 },
+  { cust_id: 2, prod_id: 10 },
 ];
 
 function ManyToManyView() {
@@ -282,59 +282,59 @@ function ManyToManyView() {
   let text = null;
 
   if (sel && sel.side === 'S') {
-    const id = STUDENTS[sel.i].student_id;
-    eIdx = enr.map((e, i) => (e.student_id === id ? i : -1)).filter((i) => i >= 0);
-    cIdx = COURSES.map((c, i) => (eIdx.some((j) => enr[j].course_id === c.course_id) ? i : -1)).filter((i) => i >= 0);
-    text = `${STUDENTS[sel.i].name} takes ${plural(cIdx.length, 'course')}.`;
+    const id = CUSTOMERS[sel.i].cust_id;
+    eIdx = enr.map((e, i) => (e.cust_id === id ? i : -1)).filter((i) => i >= 0);
+    cIdx = COURSES.map((c, i) => (eIdx.some((j) => enr[j].prod_id === c.prod_id) ? i : -1)).filter((i) => i >= 0);
+    text = `${CUSTOMERS[sel.i].name} takes ${plural(cIdx.length, 'product')}.`;
   } else if (sel && sel.side === 'C') {
-    const id = COURSES[sel.i].course_id;
-    eIdx = enr.map((e, i) => (e.course_id === id ? i : -1)).filter((i) => i >= 0);
-    sIdx = STUDENTS.map((s, i) => (eIdx.some((j) => enr[j].student_id === s.student_id) ? i : -1)).filter((i) => i >= 0);
-    text = `${COURSES[sel.i].title} has ${plural(sIdx.length, 'student')}.`;
+    const id = COURSES[sel.i].prod_id;
+    eIdx = enr.map((e, i) => (e.prod_id === id ? i : -1)).filter((i) => i >= 0);
+    sIdx = CUSTOMERS.map((s, i) => (eIdx.some((j) => enr[j].cust_id === s.cust_id) ? i : -1)).filter((i) => i >= 0);
+    text = `${COURSES[sel.i].title} has ${plural(sIdx.length, 'customer')}.`;
   }
 
-  const enroll = (s, c) => {
-    if (enr.some((e) => e.student_id === s && e.course_id === c)) {
-      setMsg({ tone: 'bad', text: `Rejected: the pair (${s}, ${c}) already exists (Violation of PRIMARY KEY constraint). Same student, same course, only once.` });
+  const buy = (s, c) => {
+    if (enr.some((e) => e.cust_id === s && e.prod_id === c)) {
+      setMsg({ tone: 'bad', text: `Rejected: the pair (${s}, ${c}) already exists (Violation of PRIMARY KEY constraint). Same customer, same product, only once.` });
     } else {
-      setEnr([...enr, { student_id: s, course_id: c }]);
-      setMsg({ tone: 'ok', text: `Accepted: new pair (${s}, ${c}). Both the student and the course stay as they were.` });
+      setEnr([...enr, { cust_id: s, prod_id: c }]);
+      setMsg({ tone: 'ok', text: `Accepted: new pair (${s}, ${c}). Both the customer and the product stay as they were.` });
     }
   };
   const remove = () => {
-    setEnr(enr.filter((e) => !(e.student_id === 2 && e.course_id === 101)));
-    setMsg({ tone: 'ok', text: 'Removed: only the link row is deleted. Ravi and the SQL course both stay.' });
+    setEnr(enr.filter((e) => !(e.cust_id === 2 && e.prod_id === 10)));
+    setMsg({ tone: 'ok', text: 'Removed: only the link row is deleted. Ravi and the Pen product both stay.' });
   };
 
   return (
     <View>
       <Legend items={[[C.primary, 'tapped row'], [C.green, 'linked rows']]} />
-      <Title t="students" />
+      <Title t="customers" />
       <PickGrid
-        cols={['student_id', 'name']}
-        rows={STUDENTS}
-        colors={{ student_id: C.primary }}
+        cols={['cust_id', 'name']}
+        rows={CUSTOMERS}
+        colors={{ cust_id: C.primary }}
         picked={sel && sel.side === 'S' ? sel.i : null}
         linked={sIdx}
         onPick={(i) => setSel({ side: 'S', i })}
       />
-      <Title t="enrollments (junction: key = student_id + course_id)" />
-      <PickGrid cols={['student_id', 'course_id']} rows={enr} colors={{ student_id: C.orange, course_id: C.orange }} linked={eIdx} />
-      <Title t="courses" />
+      <Title t="order_items (junction: key = cust_id + prod_id)" />
+      <PickGrid cols={['cust_id', 'prod_id']} rows={enr} colors={{ cust_id: C.orange, prod_id: C.orange }} linked={eIdx} />
+      <Title t="products" />
       <PickGrid
-        cols={['course_id', 'title']}
+        cols={['prod_id', 'title']}
         rows={COURSES}
-        colors={{ course_id: C.primary }}
+        colors={{ prod_id: C.primary }}
         picked={sel && sel.side === 'C' ? sel.i : null}
         linked={cIdx}
         onPick={(i) => setSel({ side: 'C', i })}
       />
-      {text ? <Msg tone="ok" text={text} /> : <Text style={k.hint}>Tap a student or a course to follow the links through the junction table.</Text>}
+      {text ? <Msg tone="ok" text={text} /> : <Text style={k.hint}>Tap a customer or a product to follow the links through the junction table.</Text>}
 
       <View style={[k.row, { marginTop: 10 }]}>
-        <Btn t="Enroll Meera in Spark" onPress={() => enroll(3, 102)} />
-        <Btn t="Enroll Asha in SQL again" onPress={() => enroll(1, 101)} />
-        <Btn t="Remove Ravi from SQL" onPress={remove} />
+        <Btn t="Sell Meera a Bag" onPress={() => buy(3, 11)} />
+        <Btn t="Sell Asha a Pen again" onPress={() => buy(1, 10)} />
+        <Btn t="Remove Ravi's Pen" onPress={remove} />
         <Btn
           t="Reset"
           onPress={() => {
@@ -344,15 +344,15 @@ function ManyToManyView() {
           }}
         />
       </View>
-      {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>Without a junction table a student row would need "SQL, Spark" in one cell. That breaks 1NF.</Text>}
+      {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>Without a junction table a customer row would need "Pen, Bag" in one cell. That breaks 1NF.</Text>}
     </View>
   );
 }
 
 /* ---------- 5. Participation ---------- */
 const PK0 = [
-  { student_id: 1, name: 'Asha', dept_id: 1 },
-  { student_id: 2, name: 'Ravi', dept_id: 1 },
+  { cust_id: 1, name: 'Asha', store_id: 1 },
+  { cust_id: 2, name: 'Ravi', store_id: 1 },
 ];
 
 function ParticipationView() {
@@ -370,18 +370,18 @@ function ParticipationView() {
   const noDept = () => {
     if (mand) {
       setFresh([]);
-      setMsg({ tone: 'bad', text: 'Rejected: dept_id is NOT NULL, so every student must belong to a department.' });
+      setMsg({ tone: 'bad', text: 'Rejected: store_id is NOT NULL, so every customer must belong to a store.' });
     } else {
       setFresh([kids.length]);
-      setKids([...kids, { student_id: kids.length + 1, name: `New${kids.length + 1}`, dept_id: null }]);
-      setMsg({ tone: 'ok', text: 'Accepted: dept_id may be NULL, so a student may have no department.' });
+      setKids([...kids, { cust_id: kids.length + 1, name: `New${kids.length + 1}`, store_id: null }]);
+      setMsg({ tone: 'ok', text: 'Accepted: store_id may be NULL, so a customer may have no store.' });
     }
   };
   const emptyDept = () => {
     setFresh([]);
     setMsg({
       tone: 'warn',
-      text: 'Accepted: a department with no students is fine. A plain foreign key cannot force "every department must have at least one student". That needs a trigger, a deferred check or app logic.',
+      text: 'Accepted: a store with no customers is fine. A plain foreign key cannot force "every store must have at least one customer". That needs a trigger, a deferred check or app logic.',
     });
   };
 
@@ -392,14 +392,14 @@ function ParticipationView() {
         <Btn t="Optional (NULL allowed)" on={!mand} onPress={() => pick(false)} />
       </View>
       <Box
-        title={mand ? 'Crow\'s foot: every student has exactly one department' : 'Crow\'s foot: a student has zero or one department'}
-        lines={[mand ? 'departments ||──o< students' : 'departments o|──o< students', '|| exactly one · o| zero or one · o< zero or many · |< one or many']}
+        title={mand ? 'Crow\'s foot: every customer has exactly one store' : 'Crow\'s foot: a customer has zero or one store'}
+        lines={[mand ? 'stores ||──o< customers' : 'stores o|──o< customers', '|| exactly one · o| zero or one · o< zero or many · |< one or many']}
       />
       <Gap />
-      <Grid cols={['student_id', 'name', 'dept_id']} rows={kids} colors={{ dept_id: C.orange }} good={fresh} />
+      <Grid cols={['cust_id', 'name', 'store_id']} rows={kids} colors={{ store_id: C.orange }} good={fresh} />
       <View style={[k.row, { marginTop: 10 }]}>
-        <Btn t="Add student with no department" onPress={noDept} />
-        <Btn t="Add department with no students" onPress={emptyDept} />
+        <Btn t="Add customer with no store" onPress={noDept} />
+        <Btn t="Add store with no customers" onPress={emptyDept} />
         <Btn t="Reset" onPress={() => pick(mand)} />
       </View>
       {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>Try both actions in both modes.</Text>}
@@ -409,10 +409,10 @@ function ParticipationView() {
 
 /* ---------- 6. Self reference ---------- */
 const EMP0 = [
-  { emp_id: 1, name: 'Kabir', manager_id: null },
-  { emp_id: 2, name: 'Asha', manager_id: 1 },
-  { emp_id: 3, name: 'Ravi', manager_id: 1 },
-  { emp_id: 4, name: 'Meera', manager_id: 2 },
+  { staff_id: 1, name: 'Kabir', manager_id: null },
+  { staff_id: 2, name: 'Asha', manager_id: 1 },
+  { staff_id: 3, name: 'Ravi', manager_id: 1 },
+  { staff_id: 4, name: 'Meera', manager_id: 2 },
 ];
 
 const buildTree = (emps) => {
@@ -422,14 +422,14 @@ const buildTree = (emps) => {
     emps
       .filter((e) => e.manager_id === id)
       .forEach((e) => {
-        if (seen.has(e.emp_id)) return;
-        seen.add(e.emp_id);
+        if (seen.has(e.staff_id)) return;
+        seen.add(e.staff_id);
         lines.push(`${'    '.repeat(depth)}${depth ? '└ ' : ''}${e.name}`);
-        walk(e.emp_id, depth + 1);
+        walk(e.staff_id, depth + 1);
       });
   };
   walk(null, 0);
-  const lost = emps.filter((e) => !seen.has(e.emp_id)).map((e) => e.name);
+  const lost = emps.filter((e) => !seen.has(e.staff_id)).map((e) => e.name);
   return { lines, lost };
 };
 
@@ -439,20 +439,20 @@ function SelfRefView() {
   const [msg, setMsg] = useState(null);
 
   const e = sel !== null ? emps[sel] : null;
-  const mgrIdx = e && e.manager_id !== null ? emps.findIndex((x) => x.emp_id === e.manager_id) : -1;
-  const repIdx = e ? emps.map((x, i) => (x.manager_id === e.emp_id ? i : -1)).filter((i) => i >= 0) : [];
+  const mgrIdx = e && e.manager_id !== null ? emps.findIndex((x) => x.staff_id === e.manager_id) : -1;
+  const repIdx = e ? emps.map((x, i) => (x.manager_id === e.staff_id ? i : -1)).filter((i) => i >= 0) : [];
   const linked = [...(mgrIdx >= 0 ? [mgrIdx] : []), ...repIdx];
   const { lines, lost } = buildTree(emps);
 
   const addIntern = () => {
-    const id = Math.max(...emps.map((x) => x.emp_id)) + 1;
-    setEmps([...emps, { emp_id: id, name: `Intern${id}`, manager_id: 4 }]);
+    const id = Math.max(...emps.map((x) => x.staff_id)) + 1;
+    setEmps([...emps, { staff_id: id, name: `Intern${id}`, manager_id: 4 }]);
     setMsg({ tone: 'ok', text: 'Accepted: manager 4 (Meera) exists.' });
   };
   const badMgr = () =>
     setMsg({ tone: 'bad', text: 'Rejected: manager_id = 99 does not exist (INSERT conflicted with the FOREIGN KEY constraint).' });
   const makeLoop = () => {
-    setEmps(emps.map((x) => (x.emp_id === 1 ? { ...x, manager_id: 4 } : x)));
+    setEmps(emps.map((x) => (x.staff_id === 1 ? { ...x, manager_id: 4 } : x)));
     setMsg({
       tone: 'warn',
       text: 'Accepted by the database! Kabir → Meera → Asha → Kabir is now a loop. The FK only checks that the manager exists, not that the chain ends.',
@@ -461,9 +461,9 @@ function SelfRefView() {
   const delBoss = () => {
     const reports = emps.filter((x) => x.manager_id === 1).length;
     if (reports) {
-      setMsg({ tone: 'bad', text: `Blocked: ${reports} employees report to Kabir (NO ACTION, DELETE conflicted with the REFERENCE constraint).` });
+      setMsg({ tone: 'bad', text: `Blocked: ${reports} staff report to Kabir (NO ACTION, DELETE conflicted with the REFERENCE constraint).` });
     } else {
-      setEmps(emps.filter((x) => x.emp_id !== 1));
+      setEmps(emps.filter((x) => x.staff_id !== 1));
       setSel(null);
       setMsg({ tone: 'ok', text: 'Deleted: nobody reported to Kabir.' });
     }
@@ -472,13 +472,13 @@ function SelfRefView() {
   return (
     <View>
       <View style={k.rule}>
-        <Text style={p.mono}>employees.manager_id → employees.emp_id</Text>
+        <Text style={p.mono}>staff.manager_id → staff.staff_id</Text>
       </View>
       <Legend items={[[C.primary, 'tapped row'], [C.green, 'manager and direct reports']]} />
       <PickGrid
-        cols={['emp_id', 'name', 'manager_id']}
+        cols={['staff_id', 'name', 'manager_id']}
         rows={emps}
-        colors={{ emp_id: C.primary, manager_id: C.orange }}
+        colors={{ staff_id: C.primary, manager_id: C.orange }}
         picked={sel}
         linked={linked}
         onPick={setSel}
@@ -489,7 +489,7 @@ function SelfRefView() {
           text={`${e.name} reports to ${mgrIdx >= 0 ? emps[mgrIdx].name : 'nobody (top of the tree)'}. Direct reports: ${repIdx.length ? repIdx.map((i) => emps[i].name).join(', ') : 'none'}.`}
         />
       ) : (
-        <Text style={k.hint}>Tap an employee to see the manager and direct reports.</Text>
+        <Text style={k.hint}>Tap an staff member to see the manager and direct reports.</Text>
       )}
 
       <Title t="Org chart built from the table" />
@@ -501,7 +501,7 @@ function SelfRefView() {
 
       <View style={[k.row, { marginTop: 10 }]}>
         <Btn t="Add intern under Meera" onPress={addIntern} />
-        <Btn t="Add employee with manager 99" onPress={badMgr} />
+        <Btn t="Add staff member with manager 99" onPress={badMgr} />
         <Btn t="Make Kabir report to Meera" onPress={makeLoop} />
         <Btn t="Delete Kabir" onPress={delBoss} />
         <Btn
@@ -522,7 +522,7 @@ function SelfRefView() {
 const STEPS = [
   {
     label: '1 Entities',
-    box: ['Story: a library has members and books.', 'Nouns found: member, book.'],
+    box: ['Story: a shop has members and books.', 'Nouns found: member, book.'],
     lines: ['members(member_id PK, name)', 'books(book_id PK, title)'],
     tone: 'ok',
     text: 'Each noun becomes a table with a primary key.',

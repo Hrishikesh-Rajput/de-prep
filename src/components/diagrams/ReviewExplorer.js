@@ -6,7 +6,7 @@ import { Box } from './NormalizationExplorer';
 
 const DRILLS = {
   design: [
-    { q: 'Two students share a name. What should identify a student?', opts: ['name', 'student_id', 'dept_id'], a: 1, why: 'A key must be unique for every row.' },
+    { q: 'Two customers share a name. What should identify a customer?', opts: ['name', 'cust_id', 'store_id'], a: 1, why: 'A key must be unique for every row.' },
     { q: 'customer_city is stored on every order row. What is wrong?', opts: ['Nothing', 'Repeated fact: move it to customers', 'Add a trigger'], a: 1, why: 'It depends on the customer, not on the order.' },
     { q: 'An order can hold many products and a product many orders.', opts: ['Junction table', 'Comma list', 'Two primary keys'], a: 0, why: 'Many to many needs a junction table.' },
   ],

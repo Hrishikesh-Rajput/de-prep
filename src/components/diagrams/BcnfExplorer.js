@@ -6,23 +6,23 @@ import { Msg, Btn, k } from './parts';
 import { Grid, Title, Legend, Box } from './NormalizationExplorer';
 
 /* ---------- data ---------- */
-const TCOLS = ['student', 'subject', 'teacher'];
+const TCOLS = ['customer', 'category', 'agent'];
 const TEACH = [
-  { student: 'Asha', subject: 'Maths', teacher: 'Rao' },
-  { student: 'Asha', subject: 'Physics', teacher: 'Iyer' },
-  { student: 'Ravi', subject: 'Maths', teacher: 'Rao' },
-  { student: 'Meera', subject: 'Maths', teacher: 'Khan' },
+  { customer: 'Asha', category: 'Stationery', agent: 'Kiran' },
+  { customer: 'Asha', category: 'Travel', agent: 'Sana' },
+  { customer: 'Ravi', category: 'Stationery', agent: 'Kiran' },
+  { customer: 'Meera', category: 'Stationery', agent: 'Dev' },
 ];
 const TS0 = [
-  { teacher: 'Rao', subject: 'Maths' },
-  { teacher: 'Iyer', subject: 'Physics' },
-  { teacher: 'Khan', subject: 'Maths' },
+  { agent: 'Kiran', category: 'Stationery' },
+  { agent: 'Sana', category: 'Travel' },
+  { agent: 'Dev', category: 'Stationery' },
 ];
 const ST = [
-  { student: 'Asha', teacher: 'Rao' },
-  { student: 'Asha', teacher: 'Iyer' },
-  { student: 'Ravi', teacher: 'Rao' },
-  { student: 'Meera', teacher: 'Khan' },
+  { customer: 'Asha', agent: 'Kiran' },
+  { customer: 'Asha', agent: 'Sana' },
+  { customer: 'Ravi', agent: 'Kiran' },
+  { customer: 'Meera', agent: 'Dev' },
 ];
 const WIDE = [
   { order: 101, name: 'Asha', city: 'Pune', product: 'Pen', amount: 20 },
@@ -46,9 +46,9 @@ const dupRows = (rows, cols) => {
 };
 
 const FDS = [
-  { left: ['student', 'subject'], right: 'teacher' },
-  { left: ['student', 'teacher'], right: 'subject' },
-  { left: ['teacher'], right: 'subject' },
+  { left: ['customer', 'category'], right: 'agent' },
+  { left: ['customer', 'agent'], right: 'category' },
+  { left: ['agent'], right: 'category' },
 ];
 const fdLabel = (f) => `{${f.left.join(', ')}} → ${f.right}`;
 
@@ -65,7 +65,7 @@ function DeterminantView() {
 
   return (
     <View>
-      <Text style={k.label}>Rules: each teacher teaches one subject, and a student has one teacher per subject. Pick a dependency:</Text>
+      <Text style={k.label}>Rules: each agent delivers one category, and a customer has one agent per category. Pick a dependency:</Text>
       <View style={k.row}>
         {FDS.map((x, i) => (
           <Btn key={i} t={fdLabel(x)} on={n === i} onPress={() => setN(i)} />
@@ -107,26 +107,26 @@ function BcnfSplitView() {
     if (!after) {
       setBad([0, 2]);
       setGood([]);
-      setMsg({ tone: 'bad', text: '2 rows to change (Asha and Ravi, both with Rao). Miss one and Rao teaches two subjects at once.' });
+      setMsg({ tone: 'bad', text: '2 rows to change (Asha and Ravi, both with Kiran). Miss one and Kiran delivers two categories at once.' });
     } else {
-      setTs(ts.map((t) => (t.teacher === 'Rao' ? { ...t, subject: 'Physics' } : t)));
+      setTs(ts.map((t) => (t.agent === 'Kiran' ? { ...t, category: 'Travel' } : t)));
       setGood([0]);
       setBad([]);
-      setMsg({ tone: 'ok', text: '1 row changed in teacher_subject. Every student of Rao follows automatically.' });
+      setMsg({ tone: 'ok', text: '1 row changed in agent_category. Every customer of Kiran follows automatically.' });
     }
   };
   const addDas = () => {
     if (!after) {
       setBad([]);
       setGood([]);
-      setMsg({ tone: 'bad', text: 'Insert anomaly: you cannot record that Das teaches Chemistry until a student is assigned to him.' });
-    } else if (ts.some((t) => t.teacher === 'Das')) {
-      setMsg({ tone: 'warn', text: 'Das is already added.' });
+      setMsg({ tone: 'bad', text: 'Insert anomaly: you cannot record that Imran delivers Study until a customer is assigned to him.' });
+    } else if (ts.some((t) => t.agent === 'Imran')) {
+      setMsg({ tone: 'warn', text: 'Imran is already added.' });
     } else {
-      setTs([...ts, { teacher: 'Das', subject: 'Chemistry' }]);
+      setTs([...ts, { agent: 'Imran', category: 'Study' }]);
       setGood([ts.length]);
       setBad([]);
-      setMsg({ tone: 'ok', text: 'Added to teacher_subject. No student needed.' });
+      setMsg({ tone: 'ok', text: 'Added to agent_category. No customer needed.' });
     }
   };
   const join = () => {
@@ -135,9 +135,9 @@ function BcnfSplitView() {
   };
 
   const joinedRows = ST.map((s) => ({
-    student: s.student,
-    subject: ts.find((t) => t.teacher === s.teacher)?.subject,
-    teacher: s.teacher,
+    customer: s.customer,
+    category: ts.find((t) => t.agent === s.agent)?.category,
+    agent: s.agent,
   }));
 
   return (
@@ -148,13 +148,13 @@ function BcnfSplitView() {
       </View>
 
       {!after ? (
-        <Grid cols={TCOLS} rows={TEACH} colors={{ teacher: C.purple }} bad={bad} />
+        <Grid cols={TCOLS} rows={TEACH} colors={{ agent: C.purple }} bad={bad} />
       ) : (
         <View>
-          <Title t="teacher_subject (key: teacher)" />
-          <Grid cols={['teacher', 'subject']} rows={ts} colors={{ teacher: C.primary }} good={good} />
-          <Title t="student_teacher (key: student + teacher)" />
-          <Grid cols={['student', 'teacher']} rows={ST} colors={{ student: C.primary, teacher: C.primary }} />
+          <Title t="agent_category (key: agent)" />
+          <Grid cols={['agent', 'category']} rows={ts} colors={{ agent: C.primary }} good={good} />
+          <Title t="customer_agent (key: customer + agent)" />
+          <Grid cols={['customer', 'agent']} rows={ST} colors={{ customer: C.primary, agent: C.primary }} />
           {joined ? (
             <View>
               <Title t="Joined back" />
@@ -165,8 +165,8 @@ function BcnfSplitView() {
       )}
 
       <View style={[k.row, { marginTop: 10 }]}>
-        <Btn t="Rao now teaches Physics" onPress={raoPhysics} />
-        <Btn t="Add teacher Das (Chemistry)" onPress={addDas} />
+        <Btn t="Kiran now delivers Travel" onPress={raoPhysics} />
+        <Btn t="Add agent Imran (Study)" onPress={addDas} />
         {after ? <Btn t="Join back" onPress={join} /> : null}
         <Btn t="Reset" onPress={() => pick(after)} />
       </View>
@@ -181,8 +181,8 @@ function CompareView() {
   const is3 = t === '3nf';
   return (
     <View>
-      <Text style={k.label}>Dependency to test: teacher → subject</Text>
-      <Text style={k.hint}>{'Candidate keys: {student, subject} and {student, teacher}'}</Text>
+      <Text style={k.label}>Dependency to test: agent → category</Text>
+      <Text style={k.hint}>{'Candidate keys: {customer, category} and {customer, agent}'}</Text>
       <View style={[k.row, { marginTop: 10 }]}>
         <Btn t="3NF test" on={is3} onPress={() => setT('3nf')} />
         <Btn t="BCNF test" on={!is3} onPress={() => setT('bcnf')} />
@@ -196,20 +196,20 @@ function CompareView() {
         title="Apply it"
         lines={
           is3
-            ? ['X = teacher: not a key', 'Y = subject: part of the key {student, subject} ✔']
-            : ['X = teacher: not a key ✘']
+            ? ['X = agent: not a key', 'Y = category: part of the key {customer, category} ✔']
+            : ['X = agent: not a key ✘']
         }
       />
       <Msg
         tone={is3 ? 'ok' : 'bad'}
-        text={is3 ? 'Passes 3NF: the "part of a key" exception lets it through.' : 'Fails BCNF: teacher decides subject but is not a key.'}
+        text={is3 ? 'Passes 3NF: the "part of a key" exception lets it through.' : 'Fails BCNF: agent decides category but is not a key.'}
       />
       <Title t="Cost of splitting to BCNF" />
-      <Box title="Gained" lines={['✔ No update, insert or delete anomalies on teacher → subject']} />
+      <Box title="Gained" lines={['✔ No update, insert or delete anomalies on agent → category']} />
       <View style={{ height: 8 }} />
       <Box
         title="Lost"
-        lines={['✘ "A student has one teacher per subject" is no longer a key rule.', 'It needs a trigger or an application check.']}
+        lines={['✘ "A customer has one agent per category" is no longer a key rule.', 'It needs a trigger or an application check.']}
         bad
       />
     </View>

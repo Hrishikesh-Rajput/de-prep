@@ -15,6 +15,7 @@ import RoadmapScreen from './src/screens/RoadmapScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import TopicsScreen from './src/screens/TopicsScreen';
 import NoteScreen from './src/screens/NoteScreen';
+import WorkflowScreen from './src/screens/WorkflowScreen';
 import QuizScreen from './src/screens/QuizScreen';
 import MockScreen from './src/screens/MockScreen';
 import FlashcardsScreen from './src/screens/FlashcardsScreen';
@@ -78,6 +79,7 @@ export default function App() {
               component={NoteScreen}
               options={({ route }) => ({ title: route.params.topic.title })}
             />
+            <Stack.Screen name="Workflow" component={WorkflowScreen} options={{ title: 'Visual workflow' }} />
             <Stack.Screen name="Quiz" component={QuizScreen} options={{ title: 'Quiz' }} />
             <Stack.Screen name="Mock" component={MockScreen} options={{ title: 'Mock Test' }} />
             <Stack.Screen name="Flashcards" component={FlashcardsScreen} options={{ title: 'Flashcards' }} />

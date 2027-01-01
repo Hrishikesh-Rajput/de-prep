@@ -275,8 +275,8 @@ function TryCatchView() {
 
 /* ---------- 5. Transactions ---------- */
 const ACC0 = [
-  { account_id: 1, owner: 'Asha', balance: 1000 },
-  { account_id: 2, owner: 'Ravi', balance: 500 },
+  { wallet_id: 1, owner: 'Asha', balance: 1000 },
+  { wallet_id: 2, owner: 'Ravi', balance: 500 },
 ];
 
 function TranView() {
@@ -304,8 +304,8 @@ function TranView() {
   };
 
   const code = tran
-    ? ['SET XACT_ABORT ON;', 'BEGIN TRY', '  BEGIN TRAN;', '    UPDATE accounts ... balance - @amount', '    UPDATE accounts ... balance + @amount', '  COMMIT;', 'END TRY', 'BEGIN CATCH', '  IF @@TRANCOUNT > 0 ROLLBACK;', '  THROW;', 'END CATCH']
-    : ['UPDATE accounts ... balance - @amount', 'UPDATE accounts ... balance + @amount', '-- no transaction, no TRY/CATCH'];
+    ? ['SET XACT_ABORT ON;', 'BEGIN TRY', '  BEGIN TRAN;', '    UPDATE wallets ... balance - @amount', '    UPDATE wallets ... balance + @amount', '  COMMIT;', 'END TRY', 'BEGIN CATCH', '  IF @@TRANCOUNT > 0 ROLLBACK;', '  THROW;', 'END CATCH']
+    : ['UPDATE wallets ... balance - @amount', 'UPDATE wallets ... balance + @amount', '-- no transaction, no TRY/CATCH'];
 
   return (
     <View>
@@ -315,8 +315,8 @@ function TranView() {
       </View>
       <Box title="usp_Transfer (Asha to Ravi)" lines={code} />
       <Gap />
-      <Title t="accounts" />
-      <Grid cols={['account_id', 'owner', 'balance']} rows={acc} colors={{ balance: C.primary }} bad={sum !== 1500 ? [0, 1] : []} />
+      <Title t="wallets" />
+      <Grid cols={['wallet_id', 'owner', 'balance']} rows={acc} colors={{ balance: C.primary }} bad={sum !== 1500 ? [0, 1] : []} />
       <Text style={[s.big, { color: sum === 1500 ? C.green : C.red }]}>Total in the bank: {sum} (should be 1500)</Text>
       <View style={k.row}>
         <Btn t="Transfer 300" onPress={() => transfer(300, false)} />

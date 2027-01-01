@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
-import { ScrollView, Text, Pressable, StyleSheet } from 'react-native';
+import { ScrollView, View, Text, Pressable, StyleSheet } from 'react-native';
 import Markdown from 'react-native-markdown-display';
 import { Ionicons } from '@expo/vector-icons';
 import { C } from '../theme';
 import { useProgress } from '../context/ProgressContext';
 import { diagramsByTopic } from '../components/Diagrams';
+import { workflows } from '../data/workflows';
 import KeyExplorer from '../components/diagrams/KeyExplorer';
 import ConstraintExplorer from '../components/diagrams/ConstraintExplorer';
 import NormalizationExplorer from '../components/diagrams/NormalizationExplorer';
@@ -17,9 +18,13 @@ import UdfExplorer from '../components/diagrams/UdfExplorer';
 import TriggerExplorer from '../components/diagrams/TriggerExplorer';
 import CursorExplorer from '../components/diagrams/CursorExplorer';
 import ReviewExplorer from '../components/diagrams/ReviewExplorer';
+import { IndexExplorer, PlanExplorer, TranExplorer, DimExplorer, MergeExplorer, PartitionExplorer, QualityExplorer } from '../components/diagrams/Phase2Explorers';
+import { AdvSqlExplorer, StorageExplorer, StatsExplorer, BackupExplorer, HaExplorer } from '../components/diagrams/Phase3Explorers';
+import { phase4Diagrams } from '../components/diagrams/Phase4Diagrams';
 
 // Inline diagrams, placed where the note has a {{diagram:id}} marker
 const inline = {
+  ...phase4Diagrams,
   'key-explorer': KeyExplorer,
   'constraint-explorer': ConstraintExplorer,
   'normalization-explorer': NormalizationExplorer,
@@ -32,6 +37,18 @@ const inline = {
   'trigger-explorer': TriggerExplorer,
   'cursor-explorer': CursorExplorer,
   'review-explorer': ReviewExplorer,
+  'index-explorer': IndexExplorer,
+  'plan-explorer': PlanExplorer,
+  'tran-explorer': TranExplorer,
+  'dim-explorer': DimExplorer,
+  'merge-explorer': MergeExplorer,
+  'partition-explorer': PartitionExplorer,
+  'quality-explorer': QualityExplorer,
+  'advsql-explorer': AdvSqlExplorer,
+  'storage-explorer': StorageExplorer,
+  'stats-explorer': StatsExplorer,
+  'backup-explorer': BackupExplorer,
+  'ha-explorer': HaExplorer,
 };
 
 export default function NoteScreen({ route, navigation }) {
@@ -73,8 +90,20 @@ export default function NoteScreen({ route, navigation }) {
     tr: { borderColor: '#475569' },
   };
 
+  const workflow = workflows[topic.id] ? (
+    <Pressable style={s.flow} onPress={() => navigation.navigate('Workflow', { topic })}>
+      <Ionicons name="git-network-outline" size={22} color={C.accent} />
+      <View style={{ flex: 1 }}>
+        <Text style={s.flowTitle}>Visual workflow</Text>
+        <Text style={s.flowSub}>See this lesson at work, in 3D</Text>
+      </View>
+      <Ionicons name="chevron-forward" size={20} color={C.sub} />
+    </Pressable>
+  ) : null;
+
   return (
     <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60 }}>
+      {workflow}
       {parts.map((p, i) => {
         if (i % 2 === 0) return p.trim() ? <Markdown key={i} style={md}>{p}</Markdown> : null;
         const D = inline[p];
@@ -86,6 +115,8 @@ export default function NoteScreen({ route, navigation }) {
         <D key={`t${i}`} />
       ))}
 
+      <View style={{ marginTop: 28 }}>{workflow}</View>
+
       <Pressable style={s.quiz} onPress={() => navigation.navigate('Quiz', { topicId: topic.id })}>
         <Ionicons name="help-circle-outline" size={20} color="#fff" />
         <Text style={s.quizText}>Take topic quiz</Text>
@@ -95,6 +126,9 @@ export default function NoteScreen({ route, navigation }) {
 }
 
 const s = StyleSheet.create({
+  flow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.card, borderRadius: 14, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: C.accent },
+  flowTitle: { color: C.text, fontWeight: '800', fontSize: 16 },
+  flowSub: { color: C.sub, fontSize: 12, marginTop: 2 },
   section: { color: C.text, fontSize: 20, fontWeight: '800', marginTop: 28 },
   quiz: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: C.primary, paddingVertical: 14, borderRadius: 12, marginTop: 28 },
   quizText: { color: '#fff', fontWeight: '700', fontSize: 16 },

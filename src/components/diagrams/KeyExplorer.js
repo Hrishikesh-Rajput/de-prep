@@ -4,11 +4,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { C } from '../../theme';
 import ConceptExplorer from '../ConceptExplorer';
 
-const COLS = ['student_id', 'email', 'name', 'dept_id'];
+const COLS = ['cust_id', 'email', 'name', 'store_id'];
 const ROWS = [
-  { student_id: 1, email: 'a@x.com', name: 'Asha', dept_id: 1 },
-  { student_id: 2, email: 'b@x.com', name: 'Ravi', dept_id: 1 },
-  { student_id: 3, email: 'c@x.com', name: 'Asha', dept_id: null },
+  { cust_id: 1, email: 'a@chai.in', name: 'Asha', store_id: 1 },
+  { cust_id: 2, email: 'b@chai.in', name: 'Ravi', store_id: 1 },
+  { cust_id: 3, email: 'c@chai.in', name: 'Asha', store_id: null },
 ];
 
 const collisions = (cols) => {
@@ -85,10 +85,10 @@ const Tries = ({ tries }) => {
 
 /* ---------- 1. Super key ---------- */
 function SuperView() {
-  const [sel, setSel] = useState(['student_id', 'name']);
+  const [sel, setSel] = useState(['cust_id', 'name']);
   const toggle = (c) => setSel((s) => (s.includes(c) ? s.filter((x) => x !== c) : [...s, c]));
   const bad = sel.length ? collisions(sel) : [];
-  const ids = bad.map((i) => ROWS[i].student_id).join(', ');
+  const ids = bad.map((i) => ROWS[i].cust_id).join(', ');
   return (
     <View>
       <Text style={k.label}>Tap columns to build a key</Text>
@@ -101,7 +101,7 @@ function SuperView() {
       {sel.length === 0 ? (
         <Text style={k.hint}>Pick at least one column.</Text>
       ) : bad.length ? (
-        <Msg tone="bad" text={`Not unique: students ${ids} look the same.`} />
+        <Msg tone="bad" text={`Not unique: customers ${ids} look the same.`} />
       ) : (
         <Msg tone="ok" text="Super key: every row is different. Extra columns are allowed." />
       )}
@@ -110,7 +110,7 @@ function SuperView() {
 }
 
 /* ---------- 2. Candidate key ---------- */
-const SETS = [['student_id', 'name'], ['email'], ['student_id'], ['name']];
+const SETS = [['cust_id', 'name'], ['email'], ['cust_id'], ['name']];
 function CandidateView() {
   const [n, setN] = useState(0);
   const cols = SETS[n];
@@ -159,8 +159,8 @@ function PrimaryView() {
   return (
     <View>
       <View style={k.idCard}>
-        <Text style={k.idTitle}>ID CARD · students</Text>
-        <Text style={k.idKey}>student_id = PRIMARY KEY</Text>
+        <Text style={k.idTitle}>ID CARD · customers</Text>
+        <Text style={k.idKey}>cust_id = PRIMARY KEY</Text>
         <Text style={k.idLine}>✔ unique   ✔ never blank   ✔ only one per table</Text>
       </View>
       <Tries
@@ -181,7 +181,7 @@ function AlternateView() {
       <View style={k.row}>
         <View style={[k.idCard, { flex: 1, marginBottom: 10 }]}>
           <Text style={k.idTitle}>PRIMARY</Text>
-          <Text style={k.idKey}>{'{student_id}'}</Text>
+          <Text style={k.idKey}>{'{cust_id}'}</Text>
           <Text style={k.idLine}>on the ID card</Text>
         </View>
         <View style={[k.idCard, { flex: 1, marginBottom: 10, borderColor: C.purple }]}>
@@ -192,8 +192,8 @@ function AlternateView() {
       </View>
       <Tries
         tries={[
-          { t: 'Insert email d@x.com', ok: true, m: 'Accepted: nobody has this email yet.' },
-          { t: 'Insert email a@x.com', ok: false, m: 'Rejected: a@x.com is taken (Violation of UNIQUE KEY constraint).' },
+          { t: 'Insert email d@chai.in', ok: true, m: 'Accepted: nobody has this email yet.' },
+          { t: 'Insert email a@chai.in', ok: false, m: 'Rejected: a@chai.in is taken (Violation of UNIQUE KEY constraint).' },
         ]}
       />
     </View>
@@ -202,32 +202,32 @@ function AlternateView() {
 
 /* ---------- 5. Composite key ---------- */
 function CompositeView() {
-  const [pairs, setPairs] = useState([[1, 101], [2, 101]]);
+  const [pairs, setPairs] = useState([[1, 10], [2, 10]]);
   const [msg, setMsg] = useState(null);
   const add = (s, c) => {
     if (pairs.some(([a, b]) => a === s && b === c)) {
       setMsg({ tone: 'bad', text: `Rejected: the pair (${s}, ${c}) already exists (Violation of PRIMARY KEY constraint).` });
     } else {
       setPairs([...pairs, [s, c]]);
-      setMsg({ tone: 'ok', text: `Accepted: (${s}, ${c}) is a new pair. Student ${s} may repeat with another course.` });
+      setMsg({ tone: 'ok', text: `Accepted: (${s}, ${c}) is a new pair. Customer ${s} may repeat with another product.` });
     }
   };
   const reset = () => {
-    setPairs([[1, 101], [2, 101]]);
+    setPairs([[1, 10], [2, 10]]);
     setMsg(null);
   };
   return (
     <View>
-      <Text style={k.label}>enrollments, primary key = (student_id, course_id)</Text>
+      <Text style={k.label}>order_items, primary key = (cust_id, prod_id)</Text>
       <Tbl
-        cols={['student_id', 'course_id']}
-        rows={pairs.map(([a, b]) => ({ student_id: a, course_id: b }))}
-        hi={['student_id', 'course_id']}
+        cols={['cust_id', 'prod_id']}
+        rows={pairs.map(([a, b]) => ({ cust_id: a, prod_id: b }))}
+        hi={['cust_id', 'prod_id']}
       />
       <View style={[k.row, { marginTop: 10 }]}>
-        <Btn t="Add (1, 102)" onPress={() => add(1, 102)} />
-        <Btn t="Add (3, 101)" onPress={() => add(3, 101)} />
-        <Btn t="Add (1, 101)" onPress={() => add(1, 101)} />
+        <Btn t="Add (1, 11)" onPress={() => add(1, 11)} />
+        <Btn t="Add (3, 10)" onPress={() => add(3, 10)} />
+        <Btn t="Add (1, 10)" onPress={() => add(1, 10)} />
         <Btn t="Reset" onPress={reset} />
       </View>
       {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>Theatre: Row C + Seat 5 = exactly one seat.</Text>}
@@ -238,25 +238,25 @@ function CompositeView() {
 /* ---------- 6. Foreign key ---------- */
 function ForeignView() {
   const [kids, setKids] = useState([1, 1, null]);
-  const [depts, setDepts] = useState([1, 2]);
+  const [stores, setDepts] = useState([1, 2]);
   const [msg, setMsg] = useState(null);
 
   const insert = (d) => {
-    if (d === null || depts.includes(d)) {
+    if (d === null || stores.includes(d)) {
       setKids([...kids, d]);
-      setMsg({ tone: 'ok', text: d === null ? 'Accepted: NULL means "no department yet". The link is optional.' : `Accepted: department ${d} exists.` });
+      setMsg({ tone: 'ok', text: d === null ? 'Accepted: NULL means "no store yet". The link is optional.' : `Accepted: store ${d} exists.` });
     } else {
-      setMsg({ tone: 'bad', text: `Rejected: department ${d} does not exist (INSERT conflicted with the FOREIGN KEY constraint).` });
+      setMsg({ tone: 'bad', text: `Rejected: store ${d} does not exist (INSERT conflicted with the FOREIGN KEY constraint).` });
     }
   };
   const del = (d) => {
-    if (!depts.includes(d)) {
-      setMsg({ tone: 'warn', text: `Department ${d} is already deleted.` });
+    if (!stores.includes(d)) {
+      setMsg({ tone: 'warn', text: `Store ${d} is already deleted.` });
     } else if (kids.includes(d)) {
-      setMsg({ tone: 'bad', text: `Blocked: ${kids.filter((x) => x === d).length} students still use department ${d} (DELETE conflicted with the REFERENCE constraint).` });
+      setMsg({ tone: 'bad', text: `Blocked: ${kids.filter((x) => x === d).length} customers still use store ${d} (DELETE conflicted with the REFERENCE constraint).` });
     } else {
-      setDepts(depts.filter((x) => x !== d));
-      setMsg({ tone: 'ok', text: `Deleted: nobody used department ${d}.` });
+      setDepts(stores.filter((x) => x !== d));
+      setMsg({ tone: 'ok', text: `Deleted: nobody used store ${d}.` });
     }
   };
   const reset = () => {
@@ -269,20 +269,20 @@ function ForeignView() {
     <View>
       <View style={k.row}>
         <View style={{ flex: 1 }}>
-          <Text style={k.label}>departments</Text>
-          <Tbl cols={['dept_id', 'name']} rows={depts.map((id) => ({ dept_id: id, name: id === 1 ? 'Data' : 'Eng' }))} hi={['dept_id']} />
+          <Text style={k.label}>stores</Text>
+          <Tbl cols={['store_id', 'name']} rows={stores.map((id) => ({ store_id: id, name: id === 1 ? 'Pune' : 'Eng' }))} hi={['store_id']} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={k.label}>students</Text>
-          <Tbl cols={['student_id', 'dept_id']} rows={kids.map((d, i) => ({ student_id: i + 1, dept_id: d }))} hi={['dept_id']} />
+          <Text style={k.label}>customers</Text>
+          <Tbl cols={['cust_id', 'store_id']} rows={kids.map((d, i) => ({ cust_id: i + 1, store_id: d }))} hi={['store_id']} />
         </View>
       </View>
       <View style={[k.row, { marginTop: 10 }]}>
-        <Btn t="Insert dept 2" onPress={() => insert(2)} />
+        <Btn t="Insert store 2" onPress={() => insert(2)} />
         <Btn t="Insert NULL" onPress={() => insert(null)} />
-        <Btn t="Insert dept 99" onPress={() => insert(99)} />
-        <Btn t="Delete dept 1" onPress={() => del(1)} />
-        <Btn t="Delete dept 2" onPress={() => del(2)} />
+        <Btn t="Insert store 99" onPress={() => insert(99)} />
+        <Btn t="Delete store 1" onPress={() => del(1)} />
+        <Btn t="Delete store 2" onPress={() => del(2)} />
         <Btn t="Reset" onPress={reset} />
       </View>
       {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>Tap an action to try it.</Text>}
@@ -291,10 +291,10 @@ function ForeignView() {
 }
 
 /* ---------- 7. Surrogate vs natural ---------- */
-const CHILD = [['students', 1], ['orders', 640], ['payments', 410], ['logs', 149]];
+const CHILD = [['customers', 1], ['orders', 640], ['payments', 410], ['logs', 149]];
 function SurrogateView() {
   const [natural, setNatural] = useState(true);
-  const rows = CHILD.map(([t, n]) => [t, natural || t === 'students' ? n : 0]);
+  const rows = CHILD.map(([t, n]) => [t, natural || t === 'customers' ? n : 0]);
   const total = rows.reduce((a, [, n]) => a + n, 0);
   return (
     <View>
@@ -318,7 +318,7 @@ function SurrogateView() {
       {natural ? (
         <Msg tone="bad" text="Miss one table and the link breaks." />
       ) : (
-        <Msg tone="ok" text="Only the students table changes. Every other table points to the id." />
+        <Msg tone="ok" text="Only the customers table changes. Every other table points to the id." />
       )}
     </View>
   );
@@ -345,24 +345,24 @@ function ProductionView() {
     <View>
       <View style={k.row}>
         <Btn t="Normal load" on={!dup} onPress={() => setDup(false)} />
-        <Btn t="Source sends C-101 twice" on={dup} onPress={() => setDup(true)} />
+        <Btn t="Source sends customer 1 twice" on={dup} onPress={() => setDup(true)} />
       </View>
-      <Box title="CRM source" lines={dup ? ['C-101 Asha', 'C-101 Asha (duplicate)'] : ['C-101 Asha']} bad={dup} />
+      <Box title="CRM source" lines={dup ? ['customer 1 Asha', 'customer 1 Asha (duplicate)'] : ['customer 1 Asha']} bad={dup} />
       <Arrow />
       <Box
-        title="Pipeline: MERGE on business key (customer_id)"
-        lines={dup ? ['No uniqueness check, so both rows load'] : ['One row per customer_id']}
+        title="Pipeline: MERGE on business key (cust_id)"
+        lines={dup ? ['No uniqueness check, so both rows load'] : ['One row per cust_id']}
       />
       <Arrow />
-      <Box title="dim_customer" lines={dup ? ['key 1001 | C-101', 'key 1002 | C-101'] : ['key 1001 | C-101']} bad={dup} />
+      <Box title="dim_customer" lines={dup ? ['key 1001 | customer 1', 'key 1002 | customer 1'] : ['key 1001 | customer 1']} bad={dup} />
       <Arrow />
       <Box
-        title="Dashboard: orders JOIN dim_customer ON customer_id"
+        title="Dashboard: orders JOIN dim_customer ON cust_id"
         lines={[`An order of 100 matches ${dup ? '2 rows' : '1 row'}`, `Revenue shown: ${dup ? 200 : 100}`]}
         bad={dup}
       />
       {dup ? (
-        <Msg tone="bad" text="Revenue doubled! A uniqueness check on customer_id would have stopped the load." />
+        <Msg tone="bad" text="Revenue doubled! A uniqueness check on cust_id would have stopped the load." />
       ) : (
         <Msg tone="ok" text="Correct: one customer row, one match." />
       )}

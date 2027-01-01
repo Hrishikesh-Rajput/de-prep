@@ -152,7 +152,7 @@ function SargView() {
 /* ---------- 5. Function or procedure ---------- */
 const TASKS = [
   { t: 'Add tax to a price inside SELECT', a: 'Function', why: 'A calculation used inside a query.' },
-  { t: 'Move money between two accounts', a: 'Procedure', why: 'It changes data and needs a transaction.' },
+  { t: 'Move money between two wallets', a: 'Procedure', why: 'It changes data and needs a transaction.' },
   { t: 'Orders for a given customer, used in FROM', a: 'Function', why: 'An inline table-valued function.' },
   { t: 'Load a file and log any errors', a: 'Procedure', why: 'It needs TRY/CATCH and DML.' },
 ];

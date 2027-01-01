@@ -25,7 +25,7 @@ const Rule = ({ text }) => (
 );
 
 /* ---------- 1. NOT NULL ---------- */
-const NN0 = [{ student_id: 1, name: 'Asha' }, { student_id: 2, name: 'Ravi' }, { student_id: 3, name: 'Meera' }];
+const NN0 = [{ cust_id: 1, name: 'Asha' }, { cust_id: 2, name: 'Ravi' }, { cust_id: 3, name: 'Meera' }];
 
 function NotNullView() {
   const [rows, setRows] = useState(NN0);
@@ -39,7 +39,7 @@ function NotNullView() {
       return;
     }
     setFresh([rows.length]);
-    setRows([...rows, { student_id: rows.length + 1, name }]);
+    setRows([...rows, { cust_id: rows.length + 1, name }]);
     setMsg(
       name === ''
         ? { tone: 'warn', text: "Accepted: empty text is not NULL. (In Oracle, '' counts as NULL.)" }
@@ -55,7 +55,7 @@ function NotNullView() {
   return (
     <View>
       <Rule text="name VARCHAR(100) NOT NULL" />
-      <Tbl cols={['student_id', 'name']} rows={rows} hi={['name']} good={fresh} />
+      <Tbl cols={['cust_id', 'name']} rows={rows} hi={['name']} good={fresh} />
       <View style={[k.row, { marginTop: 10 }]}>
         <Btn t='Save name "Zed"' onPress={() => save('Zed')} />
         <Btn t="Save with no name" onPress={() => save(null)} />
@@ -68,7 +68,7 @@ function NotNullView() {
 }
 
 /* ---------- 2. UNIQUE ---------- */
-const U0 = [{ student_id: 1, email: 'a@x.com' }, { student_id: 2, email: 'b@x.com' }, { student_id: 3, email: 'c@x.com' }];
+const U0 = [{ cust_id: 1, email: 'a@chai.in' }, { cust_id: 2, email: 'b@chai.in' }, { cust_id: 3, email: 'c@chai.in' }];
 
 function UniqueView() {
   const [db, setDb] = useState('sql');
@@ -78,7 +78,7 @@ function UniqueView() {
 
   const addRow = (email, ok) => {
     setFresh([rows.length]);
-    setRows([...rows, { student_id: rows.length + 1, email }]);
+    setRows([...rows, { cust_id: rows.length + 1, email }]);
     setMsg({ tone: 'ok', text: ok });
   };
   const add = (email) => {
@@ -107,11 +107,11 @@ function UniqueView() {
         <Btn t="SQL Server" on={db === 'sql'} onPress={() => pick('sql')} />
         <Btn t="PostgreSQL" on={db === 'pg'} onPress={() => pick('pg')} />
       </View>
-      <Rule text="CONSTRAINT UQ_students_email UNIQUE (email)" />
-      <Tbl cols={['student_id', 'email']} rows={rows} hi={['email']} good={fresh} />
+      <Rule text="CONSTRAINT UQ_customers_email UNIQUE (email)" />
+      <Tbl cols={['cust_id', 'email']} rows={rows} hi={['email']} good={fresh} />
       <View style={[k.row, { marginTop: 10 }]}>
-        <Btn t="Add d@x.com" onPress={() => add('d@x.com')} />
-        <Btn t="Add a@x.com" onPress={() => add('a@x.com')} />
+        <Btn t="Add d@chai.in" onPress={() => add('d@chai.in')} />
+        <Btn t="Add a@chai.in" onPress={() => add('a@chai.in')} />
         <Btn t="Add NULL" onPress={() => add(null)} />
         <Btn t="Reset" onPress={() => pick(db)} />
       </View>
@@ -121,7 +121,7 @@ function UniqueView() {
 }
 
 /* ---------- 3. CHECK ---------- */
-const AGES0 = [{ student_id: 1, age: 20 }, { student_id: 2, age: 22 }, { student_id: 3, age: 19 }];
+const AGES0 = [{ cust_id: 1, age: 20 }, { cust_id: 2, age: 22 }, { cust_id: 3, age: 19 }];
 
 function CheckView() {
   const [rows, setRows] = useState(AGES0);
@@ -131,7 +131,7 @@ function CheckView() {
 
   const accept = (age, tone, text) => {
     setFresh([rows.length]);
-    setRows([...rows, { student_id: rows.length + 1, age }]);
+    setRows([...rows, { cust_id: rows.length + 1, age }]);
     setMsg({ tone, text });
   };
   const reject = (text) => {
@@ -160,7 +160,7 @@ function CheckView() {
       <View style={k.row}>
         <Btn t={notNull ? 'NOT NULL: on' : 'NOT NULL: off'} on={notNull} onPress={() => setNotNull(!notNull)} />
       </View>
-      <Tbl cols={['student_id', 'age']} rows={rows} hi={['age']} good={fresh} />
+      <Tbl cols={['cust_id', 'age']} rows={rows} hi={['age']} good={fresh} />
       <View style={[k.row, { marginTop: 10 }]}>
         <Btn t="Age 12" onPress={() => tryAge(12)} />
         <Btn t="Age 25" onPress={() => tryAge(25)} />
@@ -174,7 +174,7 @@ function CheckView() {
 }
 
 /* ---------- 4. DEFAULT ---------- */
-const D0 = [{ student_id: 1, name: 'Asha', status: 'active' }, { student_id: 2, name: 'Ravi', status: 'inactive' }];
+const D0 = [{ cust_id: 1, name: 'Asha', status: 'active' }, { cust_id: 2, name: 'Ravi', status: 'inactive' }];
 
 function DefaultView() {
   const [rows, setRows] = useState(D0);
@@ -189,7 +189,7 @@ function DefaultView() {
     }
     const final = status === undefined ? 'active' : status;
     setFresh([rows.length]);
-    setRows([...rows, { student_id: rows.length + 1, name: `New${rows.length + 1}`, status: final }]);
+    setRows([...rows, { cust_id: rows.length + 1, name: `New${rows.length + 1}`, status: final }]);
     setMsg(
       status === undefined
         ? { tone: 'ok', text: "Filled in: status = 'active' (the DEFAULT) because the column was left out." }
@@ -205,7 +205,7 @@ function DefaultView() {
   return (
     <View>
       <Rule text="status VARCHAR(10) NOT NULL DEFAULT 'active'" />
-      <Tbl cols={['student_id', 'name', 'status']} rows={rows} hi={['status']} good={fresh} />
+      <Tbl cols={['cust_id', 'name', 'status']} rows={rows} hi={['status']} good={fresh} />
       <View style={[k.row, { marginTop: 10 }]}>
         <Btn t="Insert, leave status out" onPress={() => insert(undefined)} />
         <Btn t="Insert status inactive" onPress={() => insert('inactive')} />
@@ -218,17 +218,17 @@ function DefaultView() {
 }
 
 /* ---------- 5. FK actions ---------- */
-const DEPTS0 = [{ dept_id: 0, name: 'Unassigned' }, { dept_id: 1, name: 'Data' }, { dept_id: 2, name: 'Engineering' }];
+const DEPTS0 = [{ store_id: 0, name: 'Unassigned' }, { store_id: 1, name: 'Pune' }, { store_id: 2, name: 'Mumbai' }];
 const KIDS0 = [
-  { student_id: 1, name: 'Asha', dept_id: 1 },
-  { student_id: 2, name: 'Ravi', dept_id: 1 },
-  { student_id: 3, name: 'Meera', dept_id: 2 },
+  { cust_id: 1, name: 'Asha', store_id: 1 },
+  { cust_id: 2, name: 'Ravi', store_id: 1 },
+  { cust_id: 3, name: 'Meera', store_id: 2 },
 ];
 const ACTIONS = ['NO ACTION', 'CASCADE', 'SET NULL', 'SET DEFAULT'];
 
 function FkActionView() {
   const [action, setAction] = useState('NO ACTION');
-  const [depts, setDepts] = useState(DEPTS0);
+  const [stores, setDepts] = useState(DEPTS0);
   const [kids, setKids] = useState(KIDS0);
   const [done, setDone] = useState(false);
   const [blocked, setBlocked] = useState(false);
@@ -246,24 +246,24 @@ function FkActionView() {
   const del = () => {
     if (action === 'NO ACTION') {
       setBlocked(true);
-      setMsg({ tone: 'bad', text: 'Blocked: students 1 and 2 still use department 1 (DELETE conflicted with the REFERENCE constraint). Nothing changed.' });
+      setMsg({ tone: 'bad', text: 'Blocked: customers 1 and 2 still use store 1 (DELETE conflicted with the REFERENCE constraint). Nothing changed.' });
       return;
     }
-    setDepts(depts.filter((d) => d.dept_id !== 1));
+    setDepts(stores.filter((d) => d.store_id !== 1));
     setDone(true);
     if (action === 'CASCADE') {
-      setKids(kids.filter((x) => x.dept_id !== 1));
-      setMsg({ tone: 'warn', text: 'CASCADE: department 1 and students 1 and 2 are all gone.' });
+      setKids(kids.filter((x) => x.store_id !== 1));
+      setMsg({ tone: 'warn', text: 'CASCADE: store 1 and customers 1 and 2 are all gone.' });
     } else if (action === 'SET NULL') {
-      setKids(kids.map((x) => (x.dept_id === 1 ? { ...x, dept_id: null } : x)));
-      setMsg({ tone: 'ok', text: 'SET NULL: department deleted. Students 1 and 2 stay, with no department yet.' });
+      setKids(kids.map((x) => (x.store_id === 1 ? { ...x, store_id: null } : x)));
+      setMsg({ tone: 'ok', text: 'SET NULL: store deleted. Customers 1 and 2 stay, with no store yet.' });
     } else {
-      setKids(kids.map((x) => (x.dept_id === 1 ? { ...x, dept_id: 0 } : x)));
-      setMsg({ tone: 'ok', text: 'SET DEFAULT: department deleted. Students 1 and 2 moved to department 0 (Unassigned).' });
+      setKids(kids.map((x) => (x.store_id === 1 ? { ...x, store_id: 0 } : x)));
+      setMsg({ tone: 'ok', text: 'SET DEFAULT: store deleted. Customers 1 and 2 moved to store 0 (Unassigned).' });
     }
   };
 
-  const goodIdx = done && action !== 'CASCADE' ? kids.map((x, i) => (x.student_id <= 2 ? i : -1)).filter((i) => i >= 0) : [];
+  const goodIdx = done && action !== 'CASCADE' ? kids.map((x, i) => (x.cust_id <= 2 ? i : -1)).filter((i) => i >= 0) : [];
   const badIdx = blocked ? [0, 1] : [];
 
   return (
@@ -274,15 +274,15 @@ function FkActionView() {
           <Btn key={a} t={a} on={action === a} onPress={() => reset(a)} />
         ))}
       </View>
-      <Text style={k.label}>departments</Text>
-      <Tbl cols={['dept_id', 'name']} rows={depts} hi={['dept_id']} />
-      <Text style={[k.label, { marginTop: 10 }]}>students</Text>
-      <Tbl cols={['student_id', 'name', 'dept_id']} rows={kids} hi={['dept_id']} good={goodIdx} bad={badIdx} />
+      <Text style={k.label}>stores</Text>
+      <Tbl cols={['store_id', 'name']} rows={stores} hi={['store_id']} />
+      <Text style={[k.label, { marginTop: 10 }]}>customers</Text>
+      <Tbl cols={['cust_id', 'name', 'store_id']} rows={kids} hi={['store_id']} good={goodIdx} bad={badIdx} />
       <View style={[k.row, { marginTop: 10 }]}>
-        <Btn t="Delete department 1" disabled={done} onPress={del} />
+        <Btn t="Delete store 1" disabled={done} onPress={del} />
         <Btn t="Reset" onPress={() => reset(action)} />
       </View>
-      {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>Pick an action, then delete department 1.</Text>}
+      {msg ? <Msg tone={msg.tone} text={msg.text} /> : <Text style={k.hint}>Pick an action, then delete store 1.</Text>}
     </View>
   );
 }
@@ -299,10 +299,10 @@ function ProductionView() {
       <Box title="Who writes to the table" lines={['Web app (validated)', 'Mobile app (validated)', 'Bulk import script (skips app checks)']} />
       <Arrow />
       <Box
-        title="students table"
+        title="customers table"
         lines={
           on
-            ? ['Import stopped at row 1:', 'conflicted with CHECK constraint CK_students_age', 'Rows with bad data: 0']
+            ? ['Import stopped at row 1:', 'conflicted with CHECK constraint CK_customers_age', 'Rows with bad data: 0']
             : ['age -5, age 190, duplicate emails got in', 'Rows with bad data: 37']
         }
         bad={!on}
