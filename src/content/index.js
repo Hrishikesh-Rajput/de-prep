@@ -2,6 +2,7 @@ import { topics as pyTopics } from '../data/pyspark';
 import { questions as pyQuestions, flashcards as pyCards } from '../data/pysparkQuiz';
 import * as sql from './modules/sql';
 import * as foundations from './modules/foundations';
+import * as dbms from './modules/dbms';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -25,6 +26,11 @@ const registry = {
     questions: sql.questions,
     flashcards: sql.flashcards,
     plan: sql.plan,
+  },
+  3: {
+    topics: dbms.topics,
+    questions: dbms.questions,
+    flashcards: dbms.flashcards,
   },
   6: {
     topics: pyTopics.map((t) => ({ ...t, level: PY_LEVEL[t.id] || 'Medium', mins: 5 })),
