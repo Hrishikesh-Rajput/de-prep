@@ -5,7 +5,6 @@ import { note as note05, questions as q05, flashcards as f05 } from './sql_l05';
 import { note as note06, questions as q06, flashcards as f06 } from './sql_l06';
 import { note as note07, questions as q07, flashcards as f07 } from './sql_l07';
 
-
 const P1 = 'Phase 1 · Fundamentals';
 const P2 = 'Phase 2 · Core data engineering';
 const P3 = 'Phase 3 · Senior: internals and reliability';
@@ -321,6 +320,7 @@ export const questions = [
     answer: 2,
     exp: 'You cannot point to a customer that does not exist. A blank (NULL) is fine because nothing is being pointed to.',
   },
+  ...q02, ...q03, ...q04, ...q05, ...q06, ...q07,
 ];
 
 export const flashcards = [
@@ -328,4 +328,5 @@ export const flashcards = [
   { id: 'sql-f2', topic: 'sql-l01', front: 'Primary key vs unique key?', back: 'Primary is the one official ID: only one per table, never blank. Unique can be used many times in a table, and SQL Server allows one blank.' },
   { id: 'sql-f3', topic: 'sql-l01', front: 'Does a foreign key create an index?', back: 'Not in SQL Server or PostgreSQL. You add it yourself, or joins and parent deletes crawl. MySQL InnoDB does it automatically.' },
   { id: 'sql-f4', topic: 'sql-l01', front: 'Are PK and FK enforced in Snowflake, BigQuery and Databricks?', back: 'No. They are only labels there, so your pipeline must check for duplicates itself.' },
+  ...f02, ...f03, ...f04, ...f05, ...f06, ...f07,
 ];

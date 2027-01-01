@@ -37,7 +37,10 @@ export default function HomeScreen({ navigation }) {
   const P = useProgress();
 
   const resumeTopic = topics.find((t) => t.id === P.lastTopic) || topics[0];
-  const readPct = P.readTopics.length / topics.length;
+  const resumeModule = modules.find((m) => m.id === resumeTopic.moduleId);
+  const moduleTopics = topics.filter((t) => t.moduleId === resumeTopic.moduleId);
+  const moduleRead = moduleTopics.filter((t) => P.readTopics.includes(t.id)).length;
+  const readPct = moduleRead / moduleTopics.length;
 
   const cardsDue = flashcards.filter((f) => isDue(P.cards[f.id], P.today)).length;
   const qDone = P.todayStats.questions;
@@ -83,12 +86,12 @@ export default function HomeScreen({ navigation }) {
           <Text style={s.hello}>{greeting()},</Text>
           <Text style={s.name}>{user.name}</Text>
         </View>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                            <Pressable style={s.iconBtn} onPress={() => navigation.navigate('Search')}>
-                                   <Ionicons name="search-outline" size={20} color={C.accent} />
-                            </Pressable>
-            <Ionicons name="trophy-outline" size={20} color={C.orange} />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Pressable style={s.iconBtn} onPress={() => navigation.navigate('Search')}>
+            <Ionicons name="search-outline" size={20} color={C.accent} />
+          </Pressable>
           <Pressable style={s.iconBtn} onPress={() => navigation.navigate('Achievements')}>
+            <Ionicons name="trophy-outline" size={20} color={C.orange} />
           </Pressable>
           <View style={s.streakPill}>
             <Ionicons name="flame" size={20} color={P.streak > 0 ? C.orange : C.sub} />
@@ -110,12 +113,12 @@ export default function HomeScreen({ navigation }) {
       <LinearGradient colors={['#1d4ed8', '#7c3aed']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.hero}>
         <Text style={s.heroLabel}>{P.lastTopic ? 'CONTINUE LEARNING' : 'START LEARNING'}</Text>
         <Text style={s.heroTitle}>{resumeTopic.title}</Text>
-        <Text style={s.heroSub}>Module 6 · PySpark</Text>
+        <Text style={s.heroSub}>Module {resumeModule.id} · {resumeModule.title}</Text>
         <View style={s.barBg}>
           <View style={[s.barFill, { width: `${readPct * 100}%` }]} />
         </View>
         <View style={s.heroFoot}>
-          <Text style={s.heroPct}>{P.readTopics.length}/{topics.length} topics read</Text>
+          <Text style={s.heroPct}>{moduleRead}/{moduleTopics.length} topics read</Text>
           <Pressable style={s.resumeBtn} onPress={() => navigation.navigate('Note', { topic: resumeTopic })}>
             <Text style={s.resumeText}>{P.lastTopic ? 'Resume' : 'Start'}</Text>
             <Ionicons name="arrow-forward" size={16} color="#1d4ed8" />

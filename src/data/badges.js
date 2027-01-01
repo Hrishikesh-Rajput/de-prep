@@ -1,6 +1,8 @@
+import { topics as pySparkTopics } from './pyspark';
+
 export const BADGES = [
   { id: 'first_read', title: 'First Steps', desc: 'Read your first note', icon: 'book', color: '#3b82f6', check: (s) => s.readTopics.length >= 1 },
-  { id: 'all_notes', title: 'Bookworm', desc: 'Read every PySpark note', icon: 'library', color: '#06b6d4', check: (s) => s.readTopics.length >= 4 },
+  { id: 'all_notes', title: 'Bookworm', desc: 'Read every PySpark note', icon: 'library', color: '#06b6d4', check: (s) => pySparkTopics.every((t) => s.readTopics.includes(t.id)) },
   { id: 'q10', title: 'Warming Up', desc: 'Answer 10 quiz questions', icon: 'help-circle', color: '#22c55e', check: (s, c) => c.answered >= 10 },
   { id: 'q50', title: 'Quiz Machine', desc: 'Answer 50 quiz questions', icon: 'flash', color: '#f59e0b', check: (s, c) => c.answered >= 50 },
   { id: 'perfect', title: 'Flawless', desc: 'Score 100% on a module quiz', icon: 'star', color: '#eab308', check: (s) => Object.values(s.quizBest).some((p) => p >= 1) },
