@@ -9,6 +9,7 @@ import { note as note_dbt07, questions as q_dbt07, flashcards as f_dbt07 } from 
 import { note as note_dbt08, questions as q_dbt08, flashcards as f_dbt08 } from './dbt_l08';
 import { note as note_dbt09, questions as q_dbt09, flashcards as f_dbt09 } from './dbt_l09';
 import { note as note_dbt10, questions as q_dbt10, flashcards as f_dbt10 } from './dbt_l10';
+import { note as note_dbt11, questions as q_dbt11, flashcards as f_dbt11 } from './dbt_l11';
 
 export const topics = [
   { id: 'dbt-l05', title: "Pipeline design patterns", level: 'Medium', mins: 8, note: note_dbt05 },
@@ -17,11 +18,12 @@ export const topics = [
   { id: 'dbt-l08', title: "Cleaning and deduplication", level: 'Medium', mins: 8, note: note_dbt08 },
   { id: 'dbt-l09', title: "Ingestion tools", level: 'Easy', mins: 8, note: note_dbt09 },
   { id: 'dbt-l10', title: "Idempotent loads and backfills", level: 'Medium', mins: 7, note: note_dbt10 },
+  { id: 'dbt-l11', title: "Schema drift", level: 'Medium', mins: 8, note: note_dbt11 },
   { id: 'dbt-l01', title: "dbt models and ref", level: 'Easy', mins: 8, note: note_dbt01 },
   { id: 'dbt-l02', title: "dbt materializations and incremental models", level: 'Medium', mins: 8, note: note_dbt02 },
   { id: 'dbt-l03', title: "dbt tests and documentation", level: 'Easy', mins: 8, note: note_dbt03 },
   { id: 'dbt-l04', title: "dbt sources, seeds and snapshots", level: 'Medium', mins: 8, note: note_dbt04 },
 ];
 
-export const questions = [...q_dbt05, ...q_dbt06, ...q_dbt07, ...q_dbt08, ...q_dbt09, ...q_dbt10, ...q_dbt01, ...q_dbt02, ...q_dbt03, ...q_dbt04];
-export const flashcards = [...f_dbt05, ...f_dbt06, ...f_dbt07, ...f_dbt08, ...f_dbt09, ...f_dbt10, ...f_dbt01, ...f_dbt02, ...f_dbt03, ...f_dbt04];
+export const questions = [...q_dbt05, ...q_dbt06, ...q_dbt07, ...q_dbt08, ...q_dbt09, ...q_dbt10, ...q_dbt11, ...q_dbt01, ...q_dbt02, ...q_dbt03, ...q_dbt04];
+export const flashcards = [...f_dbt05, ...f_dbt06, ...f_dbt07, ...f_dbt08, ...f_dbt09, ...f_dbt10, ...f_dbt11, ...f_dbt01, ...f_dbt02, ...f_dbt03, ...f_dbt04];
