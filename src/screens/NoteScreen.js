@@ -14,6 +14,7 @@ import ViewExplorer from '../components/diagrams/ViewExplorer';
 import TempExplorer from '../components/diagrams/TempExplorer';
 import ProcExplorer from '../components/diagrams/ProcExplorer';
 import UdfExplorer from '../components/diagrams/UdfExplorer';
+import TriggerExplorer from '../components/diagrams/TriggerExplorer';
 
 // Inline diagrams, placed where the note has a {{diagram:id}} marker
 const inline = {
@@ -26,6 +27,7 @@ const inline = {
   'temp-explorer': TempExplorer,
   'proc-explorer': ProcExplorer,
   'udf-explorer': UdfExplorer,
+  'trigger-explorer': TriggerExplorer,
 };
 
 export default function NoteScreen({ route, navigation }) {
