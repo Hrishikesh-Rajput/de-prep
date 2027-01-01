@@ -5,6 +5,7 @@ import * as foundations from './modules/foundations';
 import * as dbms from './modules/dbms';
 import * as modeling from './modules/modeling';
 import * as python from './modules/python';
+import * as spark from './modules/spark';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -45,9 +46,13 @@ const registry = {
     flashcards: python.flashcards,
   },
   6: {
-    topics: pyTopics.map((t) => ({ ...t, level: PY_LEVEL[t.id] || 'Medium', mins: 5 })),
-    questions: pyQuestions,
-    flashcards: pyCards,
+    topics: [
+      ...spark.topicsBefore,
+      ...pyTopics.map((t) => ({ ...t, level: PY_LEVEL[t.id] || 'Medium', mins: 5 })),
+      ...spark.topicsAfter,
+    ],
+    questions: [...spark.questions, ...pyQuestions],
+    flashcards: [...spark.flashcards, ...pyCards],
   },
 };
 
