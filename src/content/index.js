@@ -1,6 +1,7 @@
 import { topics as pyTopics } from '../data/pyspark';
 import { questions as pyQuestions, flashcards as pyCards } from '../data/pysparkQuiz';
 import * as sql from './modules/sql';
+import * as foundations from './modules/foundations';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -14,6 +15,11 @@ const PY_LEVEL = {
 //   plan     = full lesson list (shows "coming soon" rows for lessons not written yet)
 //   complete = false until every lesson exists (module quiz will not auto-complete the module)
 const registry = {
+  1: {
+    topics: foundations.topics,
+    questions: foundations.questions,
+    flashcards: foundations.flashcards,
+  },
   2: {
     topics: sql.topics,
     questions: sql.questions,
