@@ -8,6 +8,7 @@ import { note as note06, questions as q06, flashcards as f06 } from './dbms_l06'
 import { note as note07, questions as q07, flashcards as f07 } from './dbms_l07';
 import { note as note08, questions as q08, flashcards as f08 } from './dbms_l08';
 import { note as note09, questions as q09, flashcards as f09 } from './dbms_l09';
+import { note as note10, questions as q10, flashcards as f10 } from './dbms_l10';
 
 export const topics = [
   { id: 'dbms-l01', title: "DBMS and why files are not enough", level: 'Easy', mins: 13, note: note01 },
@@ -19,7 +20,8 @@ export const topics = [
   { id: 'dbms-l07', title: "Functional dependencies and finding keys", level: 'Hard', mins: 15, note: note07 },
   { id: 'dbms-l08', title: "Fourth and fifth normal forms", level: 'Hard', mins: 14, note: note08 },
   { id: 'dbms-l09', title: "Schedules and serializability", level: 'Hard', mins: 15, note: note09 },
+  { id: 'dbms-l10', title: "Concurrency control protocols", level: 'Hard', mins: 15, note: note10 },
 ];
 
-export const questions = [...q01, ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09,   ];
-export const flashcards = [...f01, ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09,   ];
+export const questions = [...q01, ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10,  ];
+export const flashcards = [...f01, ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10,  ];
