@@ -18,6 +18,7 @@ import { note as note_py18, questions as q_py18, flashcards as f_py18 } from './
 import { note as note_py19, questions as q_py19, flashcards as f_py19 } from './py_l19';
 import { note as note_py07, questions as q_py07, flashcards as f_py07 } from './py_l07';
 import { note as note_py06, questions as q_py06, flashcards as f_py06 } from './py_l06';
+import { note as note_py20, questions as q_py20, flashcards as f_py20 } from './py_l20';
 
 export const topics = [
   { id: 'py-l08', title: "Variables, types and control flow", level: 'Easy', mins: 9, note: note_py08 },
@@ -39,7 +40,8 @@ export const topics = [
   { id: 'py-l19', title: "Concurrency: threads, processes and async", level: 'Hard', mins: 9, note: note_py19 },
   { id: 'py-l07', title: "Testing Python code", level: 'Medium', mins: 9, note: note_py07 },
   { id: 'py-l06', title: "Packaging and environments", level: 'Medium', mins: 9, note: note_py06 },
+  { id: 'py-l20', title: "Project: a small ETL script", level: 'Hard', mins: 9, note: note_py20 },
 ];
 
-export const questions = [...q_py08, ...q_py09, ...q_py01, ...q_py10, ...q_py11, ...q_py02, ...q_py12, ...q_py13, ...q_py14, ...q_py15, ...q_py16, ...q_py03, ...q_py04, ...q_py05, ...q_py17, ...q_py18, ...q_py19, ...q_py07, ...q_py06];
-export const flashcards = [...f_py08, ...f_py09, ...f_py01, ...f_py10, ...f_py11, ...f_py02, ...f_py12, ...f_py13, ...f_py14, ...f_py15, ...f_py16, ...f_py03, ...f_py04, ...f_py05, ...f_py17, ...f_py18, ...f_py19, ...f_py07, ...f_py06];
+export const questions = [...q_py08, ...q_py09, ...q_py01, ...q_py10, ...q_py11, ...q_py02, ...q_py12, ...q_py13, ...q_py14, ...q_py15, ...q_py16, ...q_py03, ...q_py04, ...q_py05, ...q_py17, ...q_py18, ...q_py19, ...q_py07, ...q_py06, ...q_py20];
+export const flashcards = [...f_py08, ...f_py09, ...f_py01, ...f_py10, ...f_py11, ...f_py02, ...f_py12, ...f_py13, ...f_py14, ...f_py15, ...f_py16, ...f_py03, ...f_py04, ...f_py05, ...f_py17, ...f_py18, ...f_py19, ...f_py07, ...f_py06, ...f_py20];
