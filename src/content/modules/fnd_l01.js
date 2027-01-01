@@ -34,6 +34,12 @@ ChaiKart is our small online shop. Every sale is saved by the app. The owner, Ka
 | Repeatable | a rerun gives the same result |
 | Observable | you know when it fails |
 
+## 4. Going deeper: Skills and how the role grows
+
+The daily work rests on SQL, one programming language, data modeling, and knowing how systems fail. Tools change often; these change slowly.
+
+A beginner usually fixes and extends existing pipelines. A mid-level engineer designs new ones and owns their quality. A senior engineer decides what should not be built, agrees contracts with other teams and reduces cost. At ChaiKart, the first win is a report that is right every morning; the later win is that nobody has to ask whether it is right.
+
 ## Common mistakes
 
 - Thinking the job is only writing SQL.

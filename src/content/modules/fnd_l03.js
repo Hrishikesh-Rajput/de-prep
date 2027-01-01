@@ -31,6 +31,12 @@ The list under "items" can be any length. A table needs one row per item, so pip
 | **Schema on write** | check the shape before saving | SQL table |
 | **Schema on read** | save anything, decide the shape when reading | files in a lake |
 
+## 4. Going deeper: What the shape costs you
+
+Structured data is cheap to query and strict to change. Semi-structured data accepts new fields easily but moves the work to the reader, who must handle missing and unexpected keys. Unstructured data, such as a photo of a damaged parcel, cannot be filtered until something extracts facts from it.
+
+A common pipeline keeps all three: the photo in object storage, the courier's JSON as received, and a table row that links the order id to both.
+
 ## Common mistakes
 
 - Calling JSON unstructured. It has keys, so it is semi-structured.

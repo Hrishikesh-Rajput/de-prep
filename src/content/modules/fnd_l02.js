@@ -28,6 +28,12 @@ Asha buys 5 pens and a book (order 101). The app creates the data, a job ingests
 
 Keep an untouched copy of what arrived. If a calculation was wrong, you can rebuild from the raw copy instead of asking the source again.
 
+## 4. Going deeper: Where things go wrong between stages
+
+Most faults live at the hand-offs. A source changes a column and ingestion breaks. A file arrives twice and storage holds duplicates. A transformation drops rows and serving shows a smaller total.
+
+Put one check at each hand-off: rows received, rows accepted, rows rejected and rows published. If ChaiKart received 4 orders and published 3, those counts point to the stage that lost one. Also decide how long each stage keeps its data, because raw data kept for 90 days allows a 90 day rebuild.
+
 ## Common mistakes
 
 - Overwriting raw data with cleaned data.

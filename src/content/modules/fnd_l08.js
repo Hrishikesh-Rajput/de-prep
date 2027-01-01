@@ -26,6 +26,12 @@ The raw feed has "pune ", "PUNE" and a duplicate order. ETL cleans it on the way
 
 Cloud warehouses have plenty of compute, so ELT is common. ETL still fits when sensitive data must be removed before it is stored.
 
+## 4. Going deeper: Where the logic lives
+
+In ETL the transformation runs before loading, so the warehouse only sees cleaned data, and changing a rule means re-extracting unless raw files were kept. In ELT the raw data is loaded first and transformed with SQL, so a rule can be changed and rebuilt at any time.
+
+ELT has a duty attached: raw tables may contain personal data, so restrict who can read them.
+
 ## Common mistakes
 
 - Transforming with no copy of the raw data.

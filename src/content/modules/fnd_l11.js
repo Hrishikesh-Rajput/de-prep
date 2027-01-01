@@ -42,6 +42,12 @@ chmod +x load.sh makes a script runnable. cron runs commands on a schedule:
 0 1 * * *  /opt/chaikart/load.sh    # every day at 01:00
 ~~~
 
+## 5. Going deeper: Exit codes and automation
+
+Every command returns an exit code: 0 for success, anything else for failure. Schedulers rely on it, so a script that fails but returns 0 will be reported as successful. In a shell script, "set -euo pipefail" stops on errors, on unset variables and on a failure inside a pipe.
+
+Redirect output and errors to a log file, and remember that a scheduled job runs with a smaller environment than your own terminal.
+
 ## Common mistakes
 
 - Running rm -r without checking the folder.

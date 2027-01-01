@@ -28,6 +28,12 @@ The sales report is batch: once a night. A "your order is on the way" message is
 
 Ask how quickly someone will act on the data. If the answer is "tomorrow morning", batch is enough.
 
+## 4. Going deeper: Latency has a price
+
+Ask what decision gets made with the data, and how soon. A manager reading a report at 9 a.m. is served by a nightly batch. Blocking a fraudulent payment needs an answer within seconds.
+
+Streaming runs all the time, needs state, and must handle late and repeated events. Micro-batches, running every few minutes, often give most of the benefit for much less effort. Measure freshness from when the event happened, not from when the job started.
+
 ## Common mistakes
 
 - Choosing streaming because it sounds modern.

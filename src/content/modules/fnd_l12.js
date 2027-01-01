@@ -37,6 +37,12 @@ Running the pipeline again for past dates, for example after fixing a bug.
 
 A promise such as "the report is ready by 07:00".
 
+## 6. Going deeper: Design for the rerun
+
+Assume every task will be run again: after a crash, during a backfill, or by a nervous colleague. A task is safe when it takes the period to process as input and replaces that period's output.
+
+Also separate **retry** from **recovery**. A retry repeats the same work soon. Recovery rebuilds after a fix, possibly for many past days, and needs the raw input to still exist.
+
 ## Common mistakes
 
 - Steps that cannot safely run twice.

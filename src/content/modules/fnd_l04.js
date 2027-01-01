@@ -35,6 +35,12 @@ ChaiKart exports millions of sales rows. A report needs only the amount column. 
 
 A name containing a comma splits into two columns unless quoted. "98220" may be read as a number and lose leading zeros.
 
+## 5. Going deeper: Compression and splitting
+
+Compression trades processor time for smaller storage and faster transfer. Snappy is quick with moderate size; gzip is smaller but slower; zstd often gives a good balance.
+
+Large files should be **splittable** so several workers can read parts at once. A single gzip CSV file must be read by one worker from start to finish. Parquet is divided into row groups and stays splittable even when compressed, which is one reason it is the usual choice for analytics.
+
 ## Common mistakes
 
 - Using CSV for large analytics tables.

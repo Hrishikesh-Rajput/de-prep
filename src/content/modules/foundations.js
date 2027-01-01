@@ -13,18 +13,18 @@ import { note as note11, questions as q11, flashcards as f11 } from './fnd_l11';
 import { note as note12, questions as q12, flashcards as f12 } from './fnd_l12';
 
 export const topics = [
-  { id: 'fnd-l01', title: "What is data engineering?", level: 'Easy', mins: 7, note: note01 },
-  { id: 'fnd-l02', title: "The data lifecycle", level: 'Easy', mins: 7, note: note02 },
-  { id: 'fnd-l03', title: "Structured, semi-structured and unstructured data", level: 'Easy', mins: 8, note: note03 },
-  { id: 'fnd-l04', title: "File formats: CSV, JSON, Parquet, Avro", level: 'Medium', mins: 9, note: note04 },
-  { id: 'fnd-l05', title: "OLTP and OLAP", level: 'Easy', mins: 8, note: note05 },
-  { id: 'fnd-l06', title: "Databases, warehouses, lakes and lakehouses", level: 'Medium', mins: 9, note: note06 },
-  { id: 'fnd-l07', title: "Batch and streaming", level: 'Medium', mins: 8, note: note07 },
-  { id: 'fnd-l08', title: "ETL and ELT", level: 'Easy', mins: 8, note: note08 },
-  { id: 'fnd-l09', title: "Data ingestion: files, APIs and change capture", level: 'Medium', mins: 9, note: note09 },
-  { id: 'fnd-l10', title: "Distributed systems basics", level: 'Medium', mins: 9, note: note10 },
-  { id: 'fnd-l11', title: "Linux and the command line", level: 'Easy', mins: 8, note: note11 },
-  { id: 'fnd-l12', title: "Reliable pipelines: orchestration, retries and idempotency", level: 'Medium', mins: 10, note: note12 },
+  { id: 'fnd-l01', title: "What is data engineering?", level: 'Easy', mins: 8, note: note01 },
+  { id: 'fnd-l02', title: "The data lifecycle", level: 'Easy', mins: 8, note: note02 },
+  { id: 'fnd-l03', title: "Structured, semi-structured and unstructured data", level: 'Easy', mins: 9, note: note03 },
+  { id: 'fnd-l04', title: "File formats: CSV, JSON, Parquet, Avro", level: 'Medium', mins: 10, note: note04 },
+  { id: 'fnd-l05', title: "OLTP and OLAP", level: 'Easy', mins: 9, note: note05 },
+  { id: 'fnd-l06', title: "Databases, warehouses, lakes and lakehouses", level: 'Medium', mins: 10, note: note06 },
+  { id: 'fnd-l07', title: "Batch and streaming", level: 'Medium', mins: 9, note: note07 },
+  { id: 'fnd-l08', title: "ETL and ELT", level: 'Easy', mins: 9, note: note08 },
+  { id: 'fnd-l09', title: "Data ingestion: files, APIs and change capture", level: 'Medium', mins: 10, note: note09 },
+  { id: 'fnd-l10', title: "Distributed systems basics", level: 'Medium', mins: 10, note: note10 },
+  { id: 'fnd-l11', title: "Linux and the command line", level: 'Easy', mins: 9, note: note11 },
+  { id: 'fnd-l12', title: "Reliable pipelines: orchestration, retries and idempotency", level: 'Medium', mins: 11, note: note12 },
 ];
 
 export const questions = [...q01, ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12];

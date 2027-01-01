@@ -33,6 +33,12 @@ During a network split, a system must choose between staying consistent and stay
 
 If one customer has far more rows than the rest, one machine does most of the work while others wait.
 
+## 6. Going deeper: Moving data is the expensive part
+
+Reading from memory is far faster than reading from disk, and sending data across a network is slower still. Distributed engines therefore try to run the computation where the data already is.
+
+When rows must be regrouped by a new key, they are **shuffled** between machines. Reducing data before that step, by filtering and choosing columns early, usually helps more than adding machines.
+
 ## Common mistakes
 
 - Treating replicas as backups. A delete is copied too.

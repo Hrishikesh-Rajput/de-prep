@@ -25,6 +25,12 @@ A heavy report competes for memory, disk and locks. So data is copied from the O
 
 A nightly batch, or change data capture that reads changes as they happen.
 
+## 4. Going deeper: Why the same query behaves differently
+
+A transaction system finds a few rows by an index and changes them, so it stores whole rows together. An analytics system reads a few columns from millions of rows, so it stores columns together.
+
+Running "total sales this year" on the checkout database reads every column of every order and competes with customers for memory and disk. That is why ChaiKart copies data out instead of reporting on the live system.
+
 ## Common mistakes
 
 - Running large reports on the production database.

@@ -27,6 +27,12 @@ Orders live in the app database. Photos and raw JSON go to a lake. Clean sales t
 
 A table format adds transactions, schema checks and time travel to plain files.
 
+## 4. Going deeper: Who owns the truth
+
+Having a lake, a warehouse and a database means the same fact exists in several places. Decide which one is the **system of record**. For an order it is the application database; the lake and warehouse are copies that must be rebuildable from it.
+
+Also separate zones in the lake: raw as received, cleaned, and ready to use. Without that discipline a lake becomes a pile of files nobody trusts, often called a data swamp.
+
 ## Common mistakes
 
 - Dumping files into a lake with no folders, owners or catalog, which becomes a data swamp.

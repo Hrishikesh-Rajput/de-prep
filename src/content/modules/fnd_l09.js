@@ -34,6 +34,12 @@ CDC reads the database log, so it also sees deletes, which a "modified date" que
 
 Read page by page, respect the rate limit, retry with a growing delay, and save where you stopped.
 
+## 5. Going deeper: Landing safely
+
+Treat ingestion as copying, not cleaning. Save what arrived, with the source name, load time and batch id. Then a bug in later steps never requires asking the source again.
+
+Sources disagree about deletes. An extract by "updated since yesterday" never sees a deleted row. Change data capture reads the database's log and reports inserts, updates and deletes, at the price of more setup and permissions.
+
 ## Common mistakes
 
 - Reloading huge tables in full every hour.
