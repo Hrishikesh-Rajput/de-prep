@@ -14,6 +14,7 @@ import * as streaming from './modules/streaming';
 import * as cloud from './modules/cloud';
 import * as nosql from './modules/nosql';
 import * as devops from './modules/devops';
+import * as design from './modules/design';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -101,6 +102,11 @@ const registry = {
     topics: devops.topics,
     questions: devops.questions,
     flashcards: devops.flashcards,
+  },
+  15: {
+    topics: design.topics,
+    questions: design.questions,
+    flashcards: design.flashcards,
   },
 };
 
