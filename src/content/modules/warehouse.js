@@ -22,6 +22,7 @@ import { note as note_whs20, questions as q_whs20, flashcards as f_whs20 } from 
 import { note as note_whs21, questions as q_whs21, flashcards as f_whs21 } from './whs_l21';
 import { note as note_whs22, questions as q_whs22, flashcards as f_whs22 } from './whs_l22';
 import { note as note_whs23, questions as q_whs23, flashcards as f_whs23 } from './whs_l23';
+import { note as note_whs24, questions as q_whs24, flashcards as f_whs24 } from './whs_l24';
 
 export const topics = [
   { id: 'whs-l01', title: "How a cloud warehouse works", level: 'Easy', mins: 6, note: note_whs01 },
@@ -47,7 +48,8 @@ export const topics = [
   { id: 'whs-l21', title: "Serving BI tools and the semantic layer", level: 'Medium', mins: 6, note: note_whs21 },
   { id: 'whs-l22', title: "Comparing cloud warehouses", level: 'Medium', mins: 6, note: note_whs22 },
   { id: 'whs-l23', title: "Migrating a database to a warehouse", level: 'Hard', mins: 6, note: note_whs23 },
+  { id: 'whs-l24', title: "Project: build the ChaiKart sales warehouse", level: 'Hard', mins: 6, note: note_whs24 },
 ];
 
-export const questions = [...q_whs01, ...q_whs02, ...q_whs03, ...q_whs04, ...q_whs05, ...q_whs06, ...q_whs07, ...q_whs08, ...q_whs09, ...q_whs10, ...q_whs11, ...q_whs12, ...q_whs13, ...q_whs14, ...q_whs15, ...q_whs16, ...q_whs17, ...q_whs18, ...q_whs19, ...q_whs20, ...q_whs21, ...q_whs22, ...q_whs23];
-export const flashcards = [...f_whs01, ...f_whs02, ...f_whs03, ...f_whs04, ...f_whs05, ...f_whs06, ...f_whs07, ...f_whs08, ...f_whs09, ...f_whs10, ...f_whs11, ...f_whs12, ...f_whs13, ...f_whs14, ...f_whs15, ...f_whs16, ...f_whs17, ...f_whs18, ...f_whs19, ...f_whs20, ...f_whs21, ...f_whs22, ...f_whs23];
+export const questions = [...q_whs01, ...q_whs02, ...q_whs03, ...q_whs04, ...q_whs05, ...q_whs06, ...q_whs07, ...q_whs08, ...q_whs09, ...q_whs10, ...q_whs11, ...q_whs12, ...q_whs13, ...q_whs14, ...q_whs15, ...q_whs16, ...q_whs17, ...q_whs18, ...q_whs19, ...q_whs20, ...q_whs21, ...q_whs22, ...q_whs23, ...q_whs24];
+export const flashcards = [...f_whs01, ...f_whs02, ...f_whs03, ...f_whs04, ...f_whs05, ...f_whs06, ...f_whs07, ...f_whs08, ...f_whs09, ...f_whs10, ...f_whs11, ...f_whs12, ...f_whs13, ...f_whs14, ...f_whs15, ...f_whs16, ...f_whs17, ...f_whs18, ...f_whs19, ...f_whs20, ...f_whs21, ...f_whs22, ...f_whs23, ...f_whs24];
