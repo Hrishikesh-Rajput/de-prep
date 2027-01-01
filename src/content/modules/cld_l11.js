@@ -59,11 +59,11 @@ Name a metric, a log and an alert for one pipeline.
 `;
 
 export const questions = [
-  { id: 'cld-q51', topic: 'cld-l11', q: "Log queries use?", options: ["HTML", "CSS", "KQL", "YAML only"], answer: 2, exp: "Correct answer: KQL." },
-  { id: 'cld-q52', topic: 'cld-l11', q: "Resource logs often need?", options: ["A new region", "A diagnostic setting", "A dashboard first", "Nothing ever"], answer: 1, exp: "Correct answer: A diagnostic setting." },
-  { id: 'cld-q53', topic: 'cld-l11', q: "An action group?", options: ["Runs SQL", "Says who is notified", "Stores files", "Creates roles"], answer: 1, exp: "Correct answer: Says who is notified." },
-  { id: 'cld-q54', topic: 'cld-l11', q: "Log cost grows with?", options: ["Volume and retention", "Alert names", "Column colours", "User count only"], answer: 0, exp: "Correct answer: Volume and retention." },
-  { id: 'cld-q55', topic: 'cld-l11', q: "CPU over time is a?", options: ["Role", "Secret", "Schema", "Metric"], answer: 3, exp: "Correct answer: Metric." },
+  { id: 'cld-q51', topic: 'cld-l11', q: "Log queries use?", options: ["HTML", "CSS", "KQL", "YAML only"], answer: 2, exp: "Kusto Query Language is what Log Analytics uses." },
+  { id: 'cld-q52', topic: 'cld-l11', q: "Resource logs often need?", options: ["A new region", "A diagnostic setting", "A dashboard first", "Nothing ever"], answer: 1, exp: "Without it many resource logs are never collected." },
+  { id: 'cld-q53', topic: 'cld-l11', q: "An action group?", options: ["Runs SQL", "Says who is notified", "Stores files", "Creates roles"], answer: 1, exp: "It holds the recipients and actions an alert triggers." },
+  { id: 'cld-q54', topic: 'cld-l11', q: "Log cost grows with?", options: ["Volume and retention", "Alert names", "Column colours", "User count only"], answer: 0, exp: "You pay for what is ingested and how long it is kept." },
+  { id: 'cld-q55', topic: 'cld-l11', q: "CPU over time is a?", options: ["Role", "Secret", "Schema", "Metric"], answer: 3, exp: "It is a number sampled over time." },
 ];
 
 export const flashcards = [

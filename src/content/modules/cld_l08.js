@@ -48,11 +48,11 @@ Describe duplicate and failed events.
 `;
 
 export const questions = [
-  { id: 'cld-q36', topic: 'cld-l08', q: "A function runs?", options: ["All day", "When triggered by an event", "Only yearly", "Only by hand"], answer: 1, exp: "Correct answer: When triggered by an event." },
-  { id: 'cld-q37', topic: 'cld-l08', q: "Events may be?", options: ["Always exactly once in order", "Delivered more than once", "Never delivered twice", "Encrypted code"], answer: 1, exp: "Correct answer: Delivered more than once." },
-  { id: 'cld-q38', topic: 'cld-l08', q: "Writing output into the trigger folder causes?", options: ["A loop", "Faster runs", "Nothing", "A backup"], answer: 0, exp: "Correct answer: A loop." },
-  { id: 'cld-q39', topic: 'cld-l08', q: "A burst of files is buffered by?", options: ["A dashboard", "A bigger name", "A role", "A queue"], answer: 3, exp: "Correct answer: A queue." },
-  { id: 'cld-q40', topic: 'cld-l08', q: "Long heavy transforms belong?", options: ["In the function always", "In the event", "In a cluster or warehouse job", "In DNS"], answer: 2, exp: "Correct answer: In a cluster or warehouse job." },
+  { id: 'cld-q36', topic: 'cld-l08', q: "A function runs?", options: ["All day", "When triggered by an event", "Only yearly", "Only by hand"], answer: 1, exp: "Nothing runs, or is billed per execution, until an event arrives." },
+  { id: 'cld-q37', topic: 'cld-l08', q: "Events may be?", options: ["Always exactly once in order", "Delivered more than once", "Never delivered twice", "Encrypted code"], answer: 1, exp: "Delivery is usually at least once, so handlers must tolerate repeats." },
+  { id: 'cld-q38', topic: 'cld-l08', q: "Writing output into the trigger folder causes?", options: ["A loop", "Faster runs", "Nothing", "A backup"], answer: 0, exp: "The new file raises another event, which writes another file." },
+  { id: 'cld-q39', topic: 'cld-l08', q: "A burst of files is buffered by?", options: ["A dashboard", "A bigger name", "A role", "A queue"], answer: 3, exp: "Work waits in the queue and is processed at a safe rate." },
+  { id: 'cld-q40', topic: 'cld-l08', q: "Long heavy transforms belong?", options: ["In the function always", "In the event", "In a cluster or warehouse job", "In DNS"], answer: 2, exp: "Functions have time and memory limits; bigger engines do not share them." },
 ];
 
 export const flashcards = [

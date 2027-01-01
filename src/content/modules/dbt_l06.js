@@ -52,11 +52,11 @@ Explain why a deleted row is invisible to a timestamp query.
 `;
 
 export const questions = [
-  { id: 'dbt-q26', topic: 'dbt-l06', q: "Which sees deletes with low load?", options: ["Query by updated time", "Log based capture", "A daily screenshot", "SELECT *"], answer: 1, exp: "Correct answer: Log based capture." },
-  { id: 'dbt-q27', topic: 'dbt-l06', q: "Order changes by?", options: ["Log position", "Arrival colour", "Name", "Random"], answer: 0, exp: "Correct answer: Log position." },
-  { id: 'dbt-q28', topic: 'dbt-l06', q: "Before applying changes you need?", options: ["A dashboard", "A new region", "A trigger on reports", "An initial snapshot"], answer: 3, exp: "Correct answer: An initial snapshot." },
-  { id: 'dbt-q29', topic: 'dbt-l06', q: "Reader stopped for a long time risks?", options: ["Faster catch up", "Nothing ever", "Smaller source", "Log removed and a new snapshot"], answer: 3, exp: "Correct answer: Log removed and a new snapshot." },
-  { id: 'dbt-q30', topic: 'dbt-l06', q: "A timestamp query misses?", options: ["New rows", "All rows", "Deleted rows", "Column names"], answer: 2, exp: "Correct answer: Deleted rows." },
+  { id: 'dbt-q26', topic: 'dbt-l06', q: "Which sees deletes with low load?", options: ["Query by updated time", "Log based capture", "A daily screenshot", "SELECT *"], answer: 1, exp: "The log records every insert, update and delete without querying the tables." },
+  { id: 'dbt-q27', topic: 'dbt-l06', q: "Order changes by?", options: ["Log position", "Arrival colour", "Name", "Random"], answer: 0, exp: "Log position is the order in which the source committed the changes." },
+  { id: 'dbt-q28', topic: 'dbt-l06', q: "Before applying changes you need?", options: ["A dashboard", "A new region", "A trigger on reports", "An initial snapshot"], answer: 3, exp: "Changes only make sense on top of a known starting copy." },
+  { id: 'dbt-q29', topic: 'dbt-l06', q: "Reader stopped for a long time risks?", options: ["Faster catch up", "Nothing ever", "Smaller source", "Log removed and a new snapshot"], answer: 3, exp: "Logs are kept for a limited time, so a long gap cannot be filled from them." },
+  { id: 'dbt-q30', topic: 'dbt-l06', q: "A timestamp query misses?", options: ["New rows", "All rows", "Deleted rows", "Column names"], answer: 2, exp: "A deleted row is gone, so a query has nothing to return for it." },
 ];
 
 export const flashcards = [

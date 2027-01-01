@@ -55,11 +55,11 @@ Say what stays in your storage and what Databricks manages.
 `;
 
 export const questions = [
-  { id: 'tbl-q31', topic: 'tbl-l07', q: "Where does table data normally live?", options: ["Inside the notebook", "In your cloud storage", "In the browser", "In email"], answer: 1, exp: "Correct answer: In your cloud storage." },
-  { id: 'tbl-q32', topic: 'tbl-l07', q: "The control plane includes?", options: ["The web app and job scheduling", "Only your files", "Your office PC", "The database of the shop"], answer: 0, exp: "Correct answer: The web app and job scheduling." },
-  { id: 'tbl-q33', topic: 'tbl-l07', q: "Lakehouse means?", options: ["Warehouse features over lake files", "A lake of servers", "A backup tool", "A report style"], answer: 0, exp: "Correct answer: Warehouse features over lake files." },
-  { id: 'tbl-q34', topic: 'tbl-l07', q: "Databricks cost usually depends on?", options: ["Number of column names", "Screen size", "Commit messages", "Compute type and time"], answer: 3, exp: "Correct answer: Compute type and time." },
-  { id: 'tbl-q35', topic: 'tbl-l07', q: "Notebook local disk is?", options: ["The permanent table store", "A backup region", "Temporary", "A catalog"], answer: 2, exp: "Correct answer: Temporary." },
+  { id: 'tbl-q31', topic: 'tbl-l07', q: "Where does table data normally live?", options: ["Inside the notebook", "In your cloud storage", "In the browser", "In email"], answer: 1, exp: "Tables are files in your own cloud storage; compute only reads and writes them." },
+  { id: 'tbl-q32', topic: 'tbl-l07', q: "The control plane includes?", options: ["The web app and job scheduling", "Only your files", "Your office PC", "The database of the shop"], answer: 0, exp: "The control plane is the part Databricks runs for you: the web app and job scheduling." },
+  { id: 'tbl-q33', topic: 'tbl-l07', q: "Lakehouse means?", options: ["Warehouse features over lake files", "A lake of servers", "A backup tool", "A report style"], answer: 0, exp: "A lakehouse keeps open files in a lake and adds transactions, SQL and permissions." },
+  { id: 'tbl-q34', topic: 'tbl-l07', q: "Databricks cost usually depends on?", options: ["Number of column names", "Screen size", "Commit messages", "Compute type and time"], answer: 3, exp: "You are billed for the compute you run, so its type and running time drive the cost." },
+  { id: 'tbl-q35', topic: 'tbl-l07', q: "Notebook local disk is?", options: ["The permanent table store", "A backup region", "Temporary", "A catalog"], answer: 2, exp: "A cluster's local disk disappears when the cluster stops." },
 ];
 
 export const flashcards = [

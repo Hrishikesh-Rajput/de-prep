@@ -29,7 +29,7 @@ Buy for common sources. Write your own for unusual ones or when price grows with
 
 ## 5. Lock in
 
-Know the format and where state lives before depending on a tool.
+Know the format and where state lives before depending on a tool. Vendors also change: Fivetran and dbt Labs merged in June 2026.
 
 ## In more depth
 
@@ -50,11 +50,11 @@ Give one reason to build and one to buy.
 `;
 
 export const questions = [
-  { id: 'dbt-q41', topic: 'dbt-l09', q: "Which is a managed connector service?", options: ["pytest", "Docker", "Fivetran", "Spark UI"], answer: 2, exp: "Correct answer: Fivetran." },
-  { id: 'dbt-q42', topic: 'dbt-l09', q: "Ready connectors handle?", options: ["Business definitions", "Paging and incremental state", "Your privacy law advice", "Dashboard design"], answer: 1, exp: "Correct answer: Paging and incremental state." },
-  { id: 'dbt-q43', topic: 'dbt-l09', q: "You still own?", options: ["Which data and checking it", "Nothing", "The vendor's servers", "The source's code"], answer: 0, exp: "Correct answer: Which data and checking it." },
-  { id: 'dbt-q44', topic: 'dbt-l09', q: "Write your own connector when?", options: ["Always", "Never", "The tool exists and is cheap", "The source is unusual"], answer: 3, exp: "Correct answer: The source is unusual." },
-  { id: 'dbt-q45', topic: 'dbt-l09', q: "A risk of syncing everything?", options: ["Less data", "No storage", "Fewer tables", "Cost and exposed data"], answer: 3, exp: "Correct answer: Cost and exposed data." },
+  { id: 'dbt-q41', topic: 'dbt-l09', q: "Which is a managed connector service?", options: ["pytest", "Docker", "Fivetran", "Spark UI"], answer: 2, exp: "Fivetran runs and maintains the connectors for you." },
+  { id: 'dbt-q42', topic: 'dbt-l09', q: "Ready connectors handle?", options: ["Business definitions", "Paging and incremental state", "Your privacy law advice", "Dashboard design"], answer: 1, exp: "Connectors deal with the mechanics of reading the source repeatedly." },
+  { id: 'dbt-q43', topic: 'dbt-l09', q: "You still own?", options: ["Which data and checking it", "Nothing", "The vendor's servers", "The source's code"], answer: 0, exp: "A tool copies data but cannot know which data you need or whether it is complete." },
+  { id: 'dbt-q44', topic: 'dbt-l09', q: "Write your own connector when?", options: ["Always", "Never", "The tool exists and is cheap", "The source is unusual"], answer: 3, exp: "Custom code is worth it when no connector fits." },
+  { id: 'dbt-q45', topic: 'dbt-l09', q: "A risk of syncing everything?", options: ["Less data", "No storage", "Fewer tables", "Cost and exposed data"], answer: 3, exp: "You pay to move and store data you do not need, including sensitive columns." },
 ];
 
 export const flashcards = [

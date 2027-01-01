@@ -52,11 +52,11 @@ Draw where the pipeline and database sit.
 `;
 
 export const questions = [
-  { id: 'cld-q26', topic: 'cld-l06', q: "A private endpoint gives?", options: ["A public website", "A private address for a service", "More storage", "A new user"], answer: 1, exp: "Correct answer: A private address for a service." },
-  { id: 'cld-q27', topic: 'cld-l06', q: "A security group holds?", options: ["Traffic rules", "Table rows", "Passwords", "Code"], answer: 0, exp: "Correct answer: Traffic rules." },
-  { id: 'cld-q28', topic: 'cld-l06', q: "Database open to all addresses is?", options: ["Best practice", "Needed for SQL", "Free security", "A serious risk"], answer: 3, exp: "Correct answer: A serious risk." },
-  { id: 'cld-q29', topic: 'cld-l06', q: "First troubleshooting check?", options: ["Rewrite SQL", "Add columns", "Buy servers", "Name resolution"], answer: 3, exp: "Correct answer: Name resolution." },
-  { id: 'cld-q30', topic: 'cld-l06', q: "A subnet is?", options: ["A database", "A role", "A slice of a virtual network", "A storage tier"], answer: 2, exp: "Correct answer: A slice of a virtual network." },
+  { id: 'cld-q26', topic: 'cld-l06', q: "A private endpoint gives?", options: ["A public website", "A private address for a service", "More storage", "A new user"], answer: 1, exp: "The service gets an address inside your network." },
+  { id: 'cld-q27', topic: 'cld-l06', q: "A security group holds?", options: ["Traffic rules", "Table rows", "Passwords", "Code"], answer: 0, exp: "It lists which traffic is allowed or denied." },
+  { id: 'cld-q28', topic: 'cld-l06', q: "Database open to all addresses is?", options: ["Best practice", "Needed for SQL", "Free security", "A serious risk"], answer: 3, exp: "Anyone can try to sign in or exploit it." },
+  { id: 'cld-q29', topic: 'cld-l06', q: "First troubleshooting check?", options: ["Rewrite SQL", "Add columns", "Buy servers", "Name resolution"], answer: 3, exp: "If the name does not resolve correctly, nothing later can work." },
+  { id: 'cld-q30', topic: 'cld-l06', q: "A subnet is?", options: ["A database", "A role", "A slice of a virtual network", "A storage tier"], answer: 2, exp: "Subnets divide the network's address space." },
 ];
 
 export const flashcards = [

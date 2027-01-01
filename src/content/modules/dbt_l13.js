@@ -52,11 +52,11 @@ Give one good use and one overuse.
 `;
 
 export const questions = [
-  { id: 'dbt-q61', topic: 'dbt-l13', q: "A macro produces?", options: ["A server", "A dashboard", "A CSV", "SQL text"], answer: 3, exp: "Correct answer: SQL text." },
-  { id: 'dbt-q62', topic: 'dbt-l13', q: "Which command installs packages?", options: ["dbt test", "dbt seed", "dbt deps", "git pull only"], answer: 2, exp: "Correct answer: dbt deps." },
-  { id: 'dbt-q63', topic: 'dbt-l13', q: "Why pin package versions?", options: ["To go faster", "Builds stay predictable", "To hide SQL", "To remove tests"], answer: 1, exp: "Correct answer: Builds stay predictable." },
-  { id: 'dbt-q64', topic: 'dbt-l13', q: "Surprising behaviour? Look at?", options: ["The compiled SQL", "The logo", "The cluster name", "The README only"], answer: 0, exp: "Correct answer: The compiled SQL." },
-  { id: 'dbt-q65', topic: 'dbt-l13', q: "A sign of overuse?", options: ["SQL nobody can read", "One shared conversion", "A tested helper", "Pinned versions"], answer: 0, exp: "Correct answer: SQL nobody can read." },
+  { id: 'dbt-q61', topic: 'dbt-l13', q: "A macro produces?", options: ["A server", "A dashboard", "A CSV", "SQL text"], answer: 3, exp: "Jinja renders the macro into SQL before the warehouse sees it." },
+  { id: 'dbt-q62', topic: 'dbt-l13', q: "Which command installs packages?", options: ["dbt test", "dbt seed", "dbt deps", "git pull only"], answer: 2, exp: "dbt deps downloads the packages listed in the project." },
+  { id: 'dbt-q63', topic: 'dbt-l13', q: "Why pin package versions?", options: ["To go faster", "Builds stay predictable", "To hide SQL", "To remove tests"], answer: 1, exp: "An unpinned package can change underneath you and alter results." },
+  { id: 'dbt-q64', topic: 'dbt-l13', q: "Surprising behaviour? Look at?", options: ["The compiled SQL", "The logo", "The cluster name", "The README only"], answer: 0, exp: "The compiled file shows exactly what was sent to the warehouse." },
+  { id: 'dbt-q65', topic: 'dbt-l13', q: "A sign of overuse?", options: ["SQL nobody can read", "One shared conversion", "A tested helper", "Pinned versions"], answer: 0, exp: "Templates that hide the query cost more than the repetition they remove." },
 ];
 
 export const flashcards = [

@@ -13,7 +13,7 @@ A job advert asks for AWS.
 |---|---|---|---|
 | object storage | Data Lake | S3 | Cloud Storage |
 | warehouse | Fabric, Synapse | Redshift | BigQuery |
-| orchestration | Data Factory | Step Functions, MWAA | Composer |
+| orchestration | Data Factory | Step Functions, MWAA | Managed Airflow (formerly Composer) |
 | streaming | Event Hubs | Kinesis, MSK | Pub/Sub |
 | Spark | Databricks | EMR, Glue | Dataproc |
 | identity | Entra ID and RBAC | IAM | Cloud IAM |
@@ -51,16 +51,16 @@ Answer with the need first, then the service.
 `;
 
 export const questions = [
-  { id: 'cld-q56', topic: 'cld-l12', q: "AWS object storage?", options: ["EMR", "Kinesis", "S3", "IAM"], answer: 2, exp: "Correct answer: S3." },
-  { id: 'cld-q57', topic: 'cld-l12', q: "Google's warehouse?", options: ["Redshift", "Synapse", "BigQuery", "Athena Excel"], answer: 2, exp: "Correct answer: BigQuery." },
-  { id: 'cld-q58', topic: 'cld-l12', q: "Azure's identity service?", options: ["S3", "Entra ID", "Dataproc", "Pub/Sub"], answer: 1, exp: "Correct answer: Entra ID." },
-  { id: 'cld-q59', topic: 'cld-l12', q: "Managed Airflow on Google?", options: ["Composer", "Glue", "Event Hubs", "Cosmos DB"], answer: 0, exp: "Correct answer: Composer." },
-  { id: 'cld-q60', topic: 'cld-l12', q: "Best way to learn a second cloud?", options: ["Memorise all names", "Avoid practice", "Read only pricing", "Rebuild a known pipeline"], answer: 3, exp: "Correct answer: Rebuild a known pipeline." },
+  { id: 'cld-q56', topic: 'cld-l12', q: "AWS object storage?", options: ["EMR", "Kinesis", "S3", "IAM"], answer: 2, exp: "S3 stores objects on AWS." },
+  { id: 'cld-q57', topic: 'cld-l12', q: "Google's warehouse?", options: ["Redshift", "Synapse", "BigQuery", "Athena Excel"], answer: 2, exp: "BigQuery is Google's serverless warehouse." },
+  { id: 'cld-q58', topic: 'cld-l12', q: "Azure's identity service?", options: ["S3", "Entra ID", "Dataproc", "Pub/Sub"], answer: 1, exp: "Entra ID, formerly Azure Active Directory, manages identities." },
+  { id: 'cld-q59', topic: 'cld-l12', q: "Managed Airflow on Google?", options: ["Composer", "Glue", "Event Hubs", "Cosmos DB"], answer: 0, exp: "Composer is Google's managed Airflow, since renamed Managed Service for Apache Airflow." },
+  { id: 'cld-q60', topic: 'cld-l12', q: "Best way to learn a second cloud?", options: ["Memorise all names", "Avoid practice", "Read only pricing", "Rebuild a known pipeline"], answer: 3, exp: "Familiar work makes the differences stand out." },
 ];
 
 export const flashcards = [
   { id: 'cld-f45', topic: 'cld-l12', front: "S3?", back: "AWS storage." },
   { id: 'cld-f46', topic: 'cld-l12', front: "BigQuery?", back: "Google warehouse." },
   { id: 'cld-f47', topic: 'cld-l12', front: "Glue?", back: "AWS serverless data jobs." },
-  { id: 'cld-f48', topic: 'cld-l12', front: "Composer?", back: "Google Airflow." },
+  { id: 'cld-f48', topic: 'cld-l12', front: "Cloud Composer?", back: "Google managed Airflow, since renamed Managed Service for Apache Airflow." },
 ];

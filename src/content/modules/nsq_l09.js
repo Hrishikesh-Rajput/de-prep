@@ -52,11 +52,11 @@ Design from two queries aloud.
 `;
 
 export const questions = [
-  { id: 'nsq-q41', topic: 'nsq-l09', q: "Design starts from?", options: ["Normal forms", "Column names", "Queries", "The ER picture only"], answer: 2, exp: "Correct answer: Queries." },
-  { id: 'nsq-q42', topic: 'nsq-l09', q: "The partition key should match?", options: ["The sort order", "The equality filter", "A random value", "Nothing"], answer: 1, exp: "Correct answer: The equality filter." },
-  { id: 'nsq-q43', topic: 'nsq-l09', q: "Clustering columns give?", options: ["Order within a partition", "Node choice", "Security", "Compression only"], answer: 0, exp: "Correct answer: Order within a partition." },
-  { id: 'nsq-q44', topic: 'nsq-l09', q: "The same data in two tables is?", options: ["Forbidden", "A bug", "Encrypted", "Normal here"], answer: 3, exp: "Correct answer: Normal here." },
-  { id: 'nsq-q45', topic: 'nsq-l09', q: "ALLOW FILTERING often signals?", options: ["Good design", "Faster reads", "Replication", "A query the table was not made for"], answer: 3, exp: "Correct answer: A query the table was not made for." },
+  { id: 'nsq-q41', topic: 'nsq-l09', q: "Design starts from?", options: ["Normal forms", "Column names", "Queries", "The ER picture only"], answer: 2, exp: "Tables are built to answer particular queries." },
+  { id: 'nsq-q42', topic: 'nsq-l09', q: "The partition key should match?", options: ["The sort order", "The equality filter", "A random value", "Nothing"], answer: 1, exp: "The partition key locates the data, so a query must supply it." },
+  { id: 'nsq-q43', topic: 'nsq-l09', q: "Clustering columns give?", options: ["Order within a partition", "Node choice", "Security", "Compression only"], answer: 0, exp: "They sort rows inside a partition." },
+  { id: 'nsq-q44', topic: 'nsq-l09', q: "The same data in two tables is?", options: ["Forbidden", "A bug", "Encrypted", "Normal here"], answer: 3, exp: "Duplicating data avoids joins across nodes." },
+  { id: 'nsq-q45', topic: 'nsq-l09', q: "ALLOW FILTERING often signals?", options: ["Good design", "Faster reads", "Replication", "A query the table was not made for"], answer: 3, exp: "It makes the database search far more than the result needs." },
 ];
 
 export const flashcards = [

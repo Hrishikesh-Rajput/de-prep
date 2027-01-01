@@ -42,11 +42,11 @@ Tell it as symptom, evidence, change, result.
 `;
 
 export const questions = [
-  { id: 'tbl-q81', topic: 'tbl-l17', q: "First step?", options: ["Read the Spark UI or query profile", "Double the cluster", "Delete data", "Rewrite in Scala"], answer: 0, exp: "Correct answer: Read the Spark UI or query profile." },
-  { id: 'tbl-q82', topic: 'tbl-l17', q: "Biggest win for a daily full rebuild?", options: ["More columns", "Longer names", "More dashboards", "Process only new data"], answer: 3, exp: "Correct answer: Process only new data." },
-  { id: 'tbl-q83', topic: 'tbl-l17', q: "Skewed job, add workers?", options: ["Fixes everything", "Removes skew", "Helps little", "Lowers data"], answer: 2, exp: "Correct answer: Helps little." },
-  { id: 'tbl-q84', topic: 'tbl-l17', q: "Many small files are fixed by?", options: ["GRANT", "OPTIMIZE", "A widget", "A new region"], answer: 1, exp: "Correct answer: OPTIMIZE." },
-  { id: 'tbl-q85', topic: 'tbl-l17', q: "Compare changes by?", options: ["Feelings", "Time and cost, one change at a time", "Five changes at once", "Cluster name"], answer: 1, exp: "Correct answer: Time and cost, one change at a time." },
+  { id: 'tbl-q81', topic: 'tbl-l17', q: "First step?", options: ["Read the Spark UI or query profile", "Double the cluster", "Delete data", "Rewrite in Scala"], answer: 0, exp: "Evidence shows which stage is slow before you change anything." },
+  { id: 'tbl-q82', topic: 'tbl-l17', q: "Biggest win for a daily full rebuild?", options: ["More columns", "Longer names", "More dashboards", "Process only new data"], answer: 3, exp: "Rereading all history daily is usually the largest waste." },
+  { id: 'tbl-q83', topic: 'tbl-l17', q: "Skewed job, add workers?", options: ["Fixes everything", "Removes skew", "Helps little", "Lowers data"], answer: 2, exp: "One oversized task still runs on one core, however many workers wait." },
+  { id: 'tbl-q84', topic: 'tbl-l17', q: "Many small files are fixed by?", options: ["GRANT", "OPTIMIZE", "A widget", "A new region"], answer: 1, exp: "OPTIMIZE combines small files into larger ones." },
+  { id: 'tbl-q85', topic: 'tbl-l17', q: "Compare changes by?", options: ["Feelings", "Time and cost, one change at a time", "Five changes at once", "Cluster name"], answer: 1, exp: "One change at a time shows what helped, and cost matters as much as speed." },
 ];
 
 export const flashcards = [

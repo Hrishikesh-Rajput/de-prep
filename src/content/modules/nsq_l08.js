@@ -52,11 +52,11 @@ Choose a structure for a leaderboard.
 `;
 
 export const questions = [
-  { id: 'nsq-q36', topic: 'nsq-l08', q: "Best for a ranking?", options: ["String", "Sorted set", "List only", "Hash only"], answer: 1, exp: "Correct answer: Sorted set." },
-  { id: 'nsq-q37', topic: 'nsq-l08', q: "INCR is safe because?", options: ["It is slow", "It is atomic", "It copies keys", "It uses SQL"], answer: 1, exp: "Correct answer: It is atomic." },
-  { id: 'nsq-q38', topic: 'nsq-l08', q: "A hash stores?", options: ["Fields of one object", "Only numbers", "Files", "Tables joins"], answer: 0, exp: "Correct answer: Fields of one object." },
-  { id: 'nsq-q39', topic: 'nsq-l08', q: "TTL means?", options: ["Total table load", "Type list", "Transaction log", "Time to live"], answer: 3, exp: "Correct answer: Time to live." },
-  { id: 'nsq-q40', topic: 'nsq-l08', q: "KEYS on a huge database?", options: ["Is free", "Speeds reads", "Blocks the server for a while", "Adds replicas"], answer: 2, exp: "Correct answer: Blocks the server for a while." },
+  { id: 'nsq-q36', topic: 'nsq-l08', q: "Best for a ranking?", options: ["String", "Sorted set", "List only", "Hash only"], answer: 1, exp: "A sorted set keeps members ordered by score." },
+  { id: 'nsq-q37', topic: 'nsq-l08', q: "INCR is safe because?", options: ["It is slow", "It is atomic", "It copies keys", "It uses SQL"], answer: 1, exp: "No other command can interleave, so no increment is lost." },
+  { id: 'nsq-q38', topic: 'nsq-l08', q: "A hash stores?", options: ["Fields of one object", "Only numbers", "Files", "Tables joins"], answer: 0, exp: "A hash holds named fields under one key." },
+  { id: 'nsq-q39', topic: 'nsq-l08', q: "TTL means?", options: ["Total table load", "Type list", "Transaction log", "Time to live"], answer: 3, exp: "The key is removed when its time runs out." },
+  { id: 'nsq-q40', topic: 'nsq-l08', q: "KEYS on a huge database?", options: ["Is free", "Speeds reads", "Blocks the server for a while", "Adds replicas"], answer: 2, exp: "It walks every key while other commands wait." },
 ];
 
 export const flashcards = [

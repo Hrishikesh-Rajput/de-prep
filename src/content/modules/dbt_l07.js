@@ -49,11 +49,11 @@ Walk through the second run.
 `;
 
 export const questions = [
-  { id: 'dbt-q31', topic: 'dbt-l07', q: "Step after finding a change?", options: ["Delete history", "Close the old version", "Overwrite the key", "Drop the table"], answer: 1, exp: "Correct answer: Close the old version." },
-  { id: 'dbt-q32', topic: 'dbt-l07', q: "Comparing a hash of columns helps?", options: ["Detect change compactly", "Encrypt the table", "Order rows", "Create users"], answer: 0, exp: "Correct answer: Detect change compactly." },
-  { id: 'dbt-q33', topic: 'dbt-l07', q: "A second identical run should?", options: ["Change nothing", "Add another version", "Delete versions", "Fail"], answer: 0, exp: "Correct answer: Change nothing." },
-  { id: 'dbt-q34', topic: 'dbt-l07', q: "Comparing a load timestamp causes?", options: ["No versions", "Faster loads", "Smaller keys", "A new version every run"], answer: 3, exp: "Correct answer: A new version every run." },
-  { id: 'dbt-q35', topic: 'dbt-l07', q: "Version ranges should be?", options: ["Overlapping", "Random", "Half open and not overlapping", "All open"], answer: 2, exp: "Correct answer: Half open and not overlapping." },
+  { id: 'dbt-q31', topic: 'dbt-l07', q: "Step after finding a change?", options: ["Delete history", "Close the old version", "Overwrite the key", "Drop the table"], answer: 1, exp: "Ending the old row first leaves exactly one current version." },
+  { id: 'dbt-q32', topic: 'dbt-l07', q: "Comparing a hash of columns helps?", options: ["Detect change compactly", "Encrypt the table", "Order rows", "Create users"], answer: 0, exp: "Comparing one hash is simpler than comparing many columns one by one." },
+  { id: 'dbt-q33', topic: 'dbt-l07', q: "A second identical run should?", options: ["Change nothing", "Add another version", "Delete versions", "Fail"], answer: 0, exp: "The second run finds no differences, so it writes nothing." },
+  { id: 'dbt-q34', topic: 'dbt-l07', q: "Comparing a load timestamp causes?", options: ["No versions", "Faster loads", "Smaller keys", "A new version every run"], answer: 3, exp: "The load time differs every run, so every row looks changed." },
+  { id: 'dbt-q35', topic: 'dbt-l07', q: "Version ranges should be?", options: ["Overlapping", "Random", "Half open and not overlapping", "All open"], answer: 2, exp: "With half open ranges, a date matches one version only." },
 ];
 
 export const flashcards = [

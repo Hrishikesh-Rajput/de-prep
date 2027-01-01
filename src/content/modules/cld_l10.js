@@ -51,11 +51,11 @@ Explain plan and state.
 `;
 
 export const questions = [
-  { id: 'cld-q46', topic: 'cld-l10', q: "plan does what?", options: ["Deletes everything", "Writes SQL", "Shows changes before making them", "Runs tests of data"], answer: 2, exp: "Correct answer: Shows changes before making them." },
-  { id: 'cld-q47', topic: 'cld-l10', q: "The state file records?", options: ["Table rows", "What Terraform manages", "User chats", "Only names"], answer: 1, exp: "Correct answer: What Terraform manages." },
-  { id: 'cld-q48', topic: 'cld-l10', q: "State should be stored?", options: ["Remotely with locking", "In a public repo", "In email", "Nowhere"], answer: 0, exp: "Correct answer: Remotely with locking." },
-  { id: 'cld-q49', topic: 'cld-l10', q: "Manual portal changes cause?", options: ["Drift", "Faster plans", "Backups", "Nothing ever"], answer: 0, exp: "Correct answer: Drift." },
-  { id: 'cld-q50', topic: 'cld-l10', q: "Test and production from one code via?", options: ["Copy and edit by hand", "Two languages", "Luck", "Variables"], answer: 3, exp: "Correct answer: Variables." },
+  { id: 'cld-q46', topic: 'cld-l10', q: "plan does what?", options: ["Deletes everything", "Writes SQL", "Shows changes before making them", "Runs tests of data"], answer: 2, exp: "plan is the preview you review before apply." },
+  { id: 'cld-q47', topic: 'cld-l10', q: "The state file records?", options: ["Table rows", "What Terraform manages", "User chats", "Only names"], answer: 1, exp: "It maps your code to the real resources." },
+  { id: 'cld-q48', topic: 'cld-l10', q: "State should be stored?", options: ["Remotely with locking", "In a public repo", "In email", "Nowhere"], answer: 0, exp: "A shared, locked state stops two people changing it at once." },
+  { id: 'cld-q49', topic: 'cld-l10', q: "Manual portal changes cause?", options: ["Drift", "Faster plans", "Backups", "Nothing ever"], answer: 0, exp: "Reality no longer matches the code." },
+  { id: 'cld-q50', topic: 'cld-l10', q: "Test and production from one code via?", options: ["Copy and edit by hand", "Two languages", "Luck", "Variables"], answer: 3, exp: "The same code takes different values per environment." },
 ];
 
 export const flashcards = [

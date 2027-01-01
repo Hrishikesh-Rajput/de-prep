@@ -50,11 +50,11 @@ Show why modulo is painful.
 `;
 
 export const questions = [
-  { id: 'nsq-q51', topic: 'nsq-l11', q: "With hash mod N, adding a server?", options: ["Moves nothing", "Moves one key", "Moves most keys", "Deletes data"], answer: 2, exp: "Correct answer: Moves most keys." },
-  { id: 'nsq-q52', topic: 'nsq-l11', q: "Consistent hashing moves?", options: ["All keys", "Only a share of keys", "No keys ever", "Only names"], answer: 1, exp: "Correct answer: Only a share of keys." },
-  { id: 'nsq-q53', topic: 'nsq-l11', q: "Virtual nodes help?", options: ["Encryption", "Even load", "Joins", "Backups"], answer: 1, exp: "Correct answer: Even load." },
-  { id: 'nsq-q54', topic: 'nsq-l11', q: "Range sharding risks?", options: ["Hot ranges", "No range queries", "Random order", "No keys"], answer: 0, exp: "Correct answer: Hot ranges." },
-  { id: 'nsq-q55', topic: 'nsq-l11', q: "Cross shard queries are?", options: ["Free", "Forbidden by math", "Faster", "Expensive"], answer: 3, exp: "Correct answer: Expensive." },
+  { id: 'nsq-q51', topic: 'nsq-l11', q: "With hash mod N, adding a server?", options: ["Moves nothing", "Moves one key", "Moves most keys", "Deletes data"], answer: 2, exp: "The remainder changes for most keys when N changes." },
+  { id: 'nsq-q52', topic: 'nsq-l11', q: "Consistent hashing moves?", options: ["All keys", "Only a share of keys", "No keys ever", "Only names"], answer: 1, exp: "Only the keys next to the new server move." },
+  { id: 'nsq-q53', topic: 'nsq-l11', q: "Virtual nodes help?", options: ["Encryption", "Even load", "Joins", "Backups"], answer: 1, exp: "Many points per server spread the ranges evenly." },
+  { id: 'nsq-q54', topic: 'nsq-l11', q: "Range sharding risks?", options: ["Hot ranges", "No range queries", "Random order", "No keys"], answer: 0, exp: "New or popular ranges can all land on one shard." },
+  { id: 'nsq-q55', topic: 'nsq-l11', q: "Cross shard queries are?", options: ["Free", "Forbidden by math", "Faster", "Expensive"], answer: 3, exp: "Every shard must be asked and the answers combined." },
 ];
 
 export const flashcards = [

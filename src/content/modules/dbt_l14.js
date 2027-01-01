@@ -54,11 +54,11 @@ Describe the path of one change to production.
 `;
 
 export const questions = [
-  { id: 'dbt-q66', topic: 'dbt-l14', q: "Which layer reads sources?", options: ["Marts", "Dashboards", "Seeds only", "Staging"], answer: 3, exp: "Correct answer: Staging." },
-  { id: 'dbt-q67', topic: 'dbt-l14', q: "Developers should build into?", options: ["Production", "The raw database", "Their own schema", "Email"], answer: 2, exp: "Correct answer: Their own schema." },
-  { id: 'dbt-q68', topic: 'dbt-l14', q: "CI on a pull request should?", options: ["Deploy at once", "Build and test changed models", "Skip tests", "Delete schemas"], answer: 1, exp: "Correct answer: Build and test changed models." },
-  { id: 'dbt-q69', topic: 'dbt-l14', q: "fct_ usually marks?", options: ["A macro", "A fact model", "A seed", "A snapshot"], answer: 1, exp: "Correct answer: A fact model." },
-  { id: 'dbt-q70', topic: 'dbt-l14', q: "Marts reading raw sources is?", options: ["A design smell", "Required", "Faster always", "A test"], answer: 0, exp: "Correct answer: A design smell." },
+  { id: 'dbt-q66', topic: 'dbt-l14', q: "Which layer reads sources?", options: ["Marts", "Dashboards", "Seeds only", "Staging"], answer: 3, exp: "Staging models are the one place that reads raw sources." },
+  { id: 'dbt-q67', topic: 'dbt-l14', q: "Developers should build into?", options: ["Production", "The raw database", "Their own schema", "Email"], answer: 2, exp: "Separate schemas stop work in progress from affecting real tables." },
+  { id: 'dbt-q68', topic: 'dbt-l14', q: "CI on a pull request should?", options: ["Deploy at once", "Build and test changed models", "Skip tests", "Delete schemas"], answer: 1, exp: "It proves the change works before it reaches production." },
+  { id: 'dbt-q69', topic: 'dbt-l14', q: "fct_ usually marks?", options: ["A macro", "A fact model", "A seed", "A snapshot"], answer: 1, exp: "The prefix fct_ is the convention for facts." },
+  { id: 'dbt-q70', topic: 'dbt-l14', q: "Marts reading raw sources is?", options: ["A design smell", "Required", "Faster always", "A test"], answer: 0, exp: "It skips the cleaning layer, so rules get repeated or missed." },
 ];
 
 export const flashcards = [

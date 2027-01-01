@@ -51,11 +51,11 @@ Say what happens on the second run.
 `;
 
 export const questions = [
-  { id: 'dbt-q46', topic: 'dbt-l10', q: "Idempotent means?", options: ["It runs once only", "It never fails", "Repeating gives the same result", "It is always fast"], answer: 2, exp: "Correct answer: Repeating gives the same result." },
-  { id: 'dbt-q47', topic: 'dbt-l10', q: "Which breaks idempotency?", options: ["Merge by key", "Blind append", "Partition overwrite", "Delete and insert in one transaction"], answer: 1, exp: "Correct answer: Blind append." },
-  { id: 'dbt-q48', topic: 'dbt-l10', q: "A backfill should use?", options: ["The same code as daily runs", "Handwritten SQL each time", "No checks", "A different grain"], answer: 0, exp: "Correct answer: The same code as daily runs." },
-  { id: 'dbt-q49', topic: 'dbt-l10', q: "Why small batches?", options: ["Limit load and allow resume", "To hide errors", "To avoid dates", "To lose rows"], answer: 0, exp: "Correct answer: Limit load and allow resume." },
-  { id: 'dbt-q50', topic: 'dbt-l10', q: "Random ids per run cause?", options: ["Perfect merges", "Smaller tables", "No effect", "Duplicates on rerun"], answer: 3, exp: "Correct answer: Duplicates on rerun." },
+  { id: 'dbt-q46', topic: 'dbt-l10', q: "Idempotent means?", options: ["It runs once only", "It never fails", "Repeating gives the same result", "It is always fast"], answer: 2, exp: "The same input leaves the same result, so retries are safe." },
+  { id: 'dbt-q47', topic: 'dbt-l10', q: "Which breaks idempotency?", options: ["Merge by key", "Blind append", "Partition overwrite", "Delete and insert in one transaction"], answer: 1, exp: "Appending adds the same rows again on each run." },
+  { id: 'dbt-q48', topic: 'dbt-l10', q: "A backfill should use?", options: ["The same code as daily runs", "Handwritten SQL each time", "No checks", "A different grain"], answer: 0, exp: "Shared code keeps old periods consistent with new ones." },
+  { id: 'dbt-q49', topic: 'dbt-l10', q: "Why small batches?", options: ["Limit load and allow resume", "To hide errors", "To avoid dates", "To lose rows"], answer: 0, exp: "Small batches protect the source and let you resume from the failed one." },
+  { id: 'dbt-q50', topic: 'dbt-l10', q: "Random ids per run cause?", options: ["Perfect merges", "Smaller tables", "No effect", "Duplicates on rerun"], answer: 3, exp: "New ids make repeated rows look different, so they are not matched." },
 ];
 
 export const flashcards = [

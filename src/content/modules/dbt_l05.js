@@ -47,11 +47,11 @@ Name the pattern before naming the tool.
 `;
 
 export const questions = [
-  { id: 'dbt-q21', topic: 'dbt-l05', q: "For a tiny lookup table use?", options: ["Streaming cluster", "Full refresh", "Change capture only", "Sharding"], answer: 1, exp: "Correct answer: Full refresh." },
-  { id: 'dbt-q22', topic: 'dbt-l05', q: "Records that change need?", options: ["Upsert by key", "Append only", "No key", "A new table daily"], answer: 0, exp: "Correct answer: Upsert by key." },
-  { id: 'dbt-q23', topic: 'dbt-l05', q: "Write, audit, publish means?", options: ["Publish then check", "Never check", "Delete after writing", "Check before readers see it"], answer: 3, exp: "Correct answer: Check before readers see it." },
-  { id: 'dbt-q24', topic: 'dbt-l05', q: "Daily facts rerun safely with?", options: ["Blind append", "Manual delete sometimes", "Partition overwrite", "Random insert"], answer: 2, exp: "Correct answer: Partition overwrite." },
-  { id: 'dbt-q25', topic: 'dbt-l05', q: "Fan out means?", options: ["Several sources, one output", "No output", "One source, several outputs", "A cooling system"], answer: 2, exp: "Correct answer: One source, several outputs." },
+  { id: 'dbt-q21', topic: 'dbt-l05', q: "For a tiny lookup table use?", options: ["Streaming cluster", "Full refresh", "Change capture only", "Sharding"], answer: 1, exp: "A small table is cheap to replace, and replacing it cannot drift from the source." },
+  { id: 'dbt-q22', topic: 'dbt-l05', q: "Records that change need?", options: ["Upsert by key", "Append only", "No key", "A new table daily"], answer: 0, exp: "Upsert updates the existing row, so each key appears once." },
+  { id: 'dbt-q23', topic: 'dbt-l05', q: "Write, audit, publish means?", options: ["Publish then check", "Never check", "Delete after writing", "Check before readers see it"], answer: 3, exp: "The data is checked in a staging place before readers can see it." },
+  { id: 'dbt-q24', topic: 'dbt-l05', q: "Daily facts rerun safely with?", options: ["Blind append", "Manual delete sometimes", "Partition overwrite", "Random insert"], answer: 2, exp: "Replacing a day's partition gives the same result however often it runs." },
+  { id: 'dbt-q25', topic: 'dbt-l05', q: "Fan out means?", options: ["Several sources, one output", "No output", "One source, several outputs", "A cooling system"], answer: 2, exp: "Fan out splits one source into several destinations." },
 ];
 
 export const flashcards = [

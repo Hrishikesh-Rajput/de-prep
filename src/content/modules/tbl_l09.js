@@ -53,11 +53,11 @@ Explain how a notebook becomes a reliable job.
 `;
 
 export const questions = [
-  { id: 'tbl-q41', topic: 'tbl-l09', q: "Why use widgets in a job notebook?", options: ["To draw logos", "To store tables", "To pass parameters such as the run date", "To add users"], answer: 2, exp: "Correct answer: To pass parameters such as the run date." },
-  { id: 'tbl-q42', topic: 'tbl-l09', q: "Git folders give?", options: ["More memory", "Version control inside the workspace", "A database", "Backups of tables"], answer: 1, exp: "Correct answer: Version control inside the workspace." },
-  { id: 'tbl-q43', topic: 'tbl-l09', q: "Running cells out of order risks?", options: ["A notebook that fails as a job", "Faster results", "Data encryption", "Fewer costs"], answer: 0, exp: "Correct answer: A notebook that fails as a job." },
-  { id: 'tbl-q44', topic: 'tbl-l09', q: "Reusable logic is best in?", options: ["Copy pasted cells", "Comments", "Screenshots", "Python modules"], answer: 3, exp: "Correct answer: Python modules." },
-  { id: 'tbl-q45', topic: 'tbl-l09', q: "Where should a password go?", options: ["A cell", "A widget default", "The notebook title", "A secret scope"], answer: 3, exp: "Correct answer: A secret scope." },
+  { id: 'tbl-q41', topic: 'tbl-l09', q: "Why use widgets in a job notebook?", options: ["To draw logos", "To store tables", "To pass parameters such as the run date", "To add users"], answer: 2, exp: "A widget lets the job pass the date in, so the same code runs for any day." },
+  { id: 'tbl-q42', topic: 'tbl-l09', q: "Git folders give?", options: ["More memory", "Version control inside the workspace", "A database", "Backups of tables"], answer: 1, exp: "Git folders connect workspace code to a repository with branches and pull requests." },
+  { id: 'tbl-q43', topic: 'tbl-l09', q: "Running cells out of order risks?", options: ["A notebook that fails as a job", "Faster results", "Data encryption", "Fewer costs"], answer: 0, exp: "A variable may exist only because you ran cells by hand; a job runs from the top." },
+  { id: 'tbl-q44', topic: 'tbl-l09', q: "Reusable logic is best in?", options: ["Copy pasted cells", "Comments", "Screenshots", "Python modules"], answer: 3, exp: "Modules can be imported and unit tested; copied cells drift apart." },
+  { id: 'tbl-q45', topic: 'tbl-l09', q: "Where should a password go?", options: ["A cell", "A widget default", "The notebook title", "A secret scope"], answer: 3, exp: "A secret scope keeps the value out of code, output and Git history." },
 ];
 
 export const flashcards = [

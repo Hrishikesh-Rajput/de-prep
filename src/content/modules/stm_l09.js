@@ -53,11 +53,11 @@ Describe the path from a row update to the warehouse.
 `;
 
 export const questions = [
-  { id: 'stm-q41', topic: 'stm-l09', q: "A sink connector?", options: ["Reads into Kafka", "Deletes topics", "Sends Kafka data to a system", "Makes schemas"], answer: 2, exp: "Correct answer: Sends Kafka data to a system." },
-  { id: 'stm-q42', topic: 'stm-l09', q: "Debezium reads?", options: ["Dashboards", "Database transaction logs", "Emails", "CSV uploads only"], answer: 1, exp: "Correct answer: Database transaction logs." },
-  { id: 'stm-q43', topic: 'stm-l09', q: "A change event includes?", options: ["Before and after values", "Only the table name", "A password", "Nothing"], answer: 0, exp: "Correct answer: Before and after values." },
-  { id: 'stm-q44', topic: 'stm-l09', q: "After a connector restart expect?", options: ["Guaranteed no repeats", "Lost database", "New schema always", "Possible repeats"], answer: 3, exp: "Correct answer: Possible repeats." },
-  { id: 'stm-q45', topic: 'stm-l09', q: "Heavy joins belong in?", options: ["A connector transform", "The broker", "The key", "A stream processor"], answer: 3, exp: "Correct answer: A stream processor." },
+  { id: 'stm-q41', topic: 'stm-l09', q: "A sink connector?", options: ["Reads into Kafka", "Deletes topics", "Sends Kafka data to a system", "Makes schemas"], answer: 2, exp: "Sink means data leaves Kafka for another system." },
+  { id: 'stm-q42', topic: 'stm-l09', q: "Debezium reads?", options: ["Dashboards", "Database transaction logs", "Emails", "CSV uploads only"], answer: 1, exp: "It follows the log the database already writes." },
+  { id: 'stm-q43', topic: 'stm-l09', q: "A change event includes?", options: ["Before and after values", "Only the table name", "A password", "Nothing"], answer: 0, exp: "Consumers can see both what a row was and what it became." },
+  { id: 'stm-q44', topic: 'stm-l09', q: "After a connector restart expect?", options: ["Guaranteed no repeats", "Lost database", "New schema always", "Possible repeats"], answer: 3, exp: "It may resend events produced after its last saved position." },
+  { id: 'stm-q45', topic: 'stm-l09', q: "Heavy joins belong in?", options: ["A connector transform", "The broker", "The key", "A stream processor"], answer: 3, exp: "Connector transforms are meant for small per message changes." },
 ];
 
 export const flashcards = [

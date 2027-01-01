@@ -51,11 +51,11 @@ Say what triggers each step.
 `;
 
 export const questions = [
-  { id: 'sys-q46', topic: 'sys-l10', q: "First sensible step for reporting?", options: ["Build a streaming mesh", "Buy a large cluster", "Use a replica", "Write no reports"], answer: 2, exp: "Correct answer: Use a replica." },
-  { id: 'sys-q47', topic: 'sys-l10', q: "Numbers disagreeing signals?", options: ["More disks", "Need for shared definitions and models", "Faster network", "Less testing"], answer: 1, exp: "Correct answer: Need for shared definitions and models." },
-  { id: 'sys-q48', topic: 'sys-l10', q: "Add streaming when?", options: ["A real freshness need exists", "It is fashionable", "Always first", "Never"], answer: 0, exp: "Correct answer: A real freshness need exists." },
-  { id: 'sys-q49', topic: 'sys-l10', q: "As users grow you need more?", options: ["Governance", "Fonts", "Secrets in code", "Manual exports"], answer: 0, exp: "Correct answer: Governance." },
-  { id: 'sys-q50', topic: 'sys-l10', q: "Unused pipelines should be?", options: ["Kept for ever", "Copied", "Hidden", "Removed"], answer: 3, exp: "Correct answer: Removed." },
+  { id: 'sys-q46', topic: 'sys-l10', q: "First sensible step for reporting?", options: ["Build a streaming mesh", "Buy a large cluster", "Use a replica", "Write no reports"], answer: 2, exp: "It moves report load off the application with little work." },
+  { id: 'sys-q47', topic: 'sys-l10', q: "Numbers disagreeing signals?", options: ["More disks", "Need for shared definitions and models", "Faster network", "Less testing"], answer: 1, exp: "Different people compute the same thing differently." },
+  { id: 'sys-q48', topic: 'sys-l10', q: "Add streaming when?", options: ["A real freshness need exists", "It is fashionable", "Always first", "Never"], answer: 0, exp: "Streaming is worth its cost only for a real freshness need." },
+  { id: 'sys-q49', topic: 'sys-l10', q: "As users grow you need more?", options: ["Governance", "Fonts", "Secrets in code", "Manual exports"], answer: 0, exp: "More readers raise questions of access, privacy and quality." },
+  { id: 'sys-q50', topic: 'sys-l10', q: "Unused pipelines should be?", options: ["Kept for ever", "Copied", "Hidden", "Removed"], answer: 3, exp: "They cost money and confuse people." },
 ];
 
 export const flashcards = [

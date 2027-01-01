@@ -50,11 +50,11 @@ Say how unmatched orders are reported.
 `;
 
 export const questions = [
-  { id: 'stm-q46', topic: 'stm-l10', q: "A stream to stream join needs?", options: ["No state", "A batch job", "A time bound", "A single partition only"], answer: 2, exp: "Correct answer: A time bound." },
-  { id: 'stm-q47', topic: 'stm-l10', q: "Adding customer city to each event is?", options: ["Table to table", "Stream to table join", "A window count", "Replication"], answer: 1, exp: "Correct answer: Stream to table join." },
-  { id: 'stm-q48', topic: 'stm-l10', q: "An unmatched order is known?", options: ["After the wait ends", "Immediately", "Never", "Before it arrives"], answer: 0, exp: "Correct answer: After the wait ends." },
-  { id: 'stm-q49', topic: 'stm-l10', q: "Without a bound the state?", options: ["Grows without limit", "Stays empty", "Shrinks", "Resets hourly"], answer: 0, exp: "Correct answer: Grows without limit." },
-  { id: 'stm-q50', topic: 'stm-l10', q: "Joined streams should be keyed?", options: ["Differently", "Not at all", "By random", "The same way"], answer: 3, exp: "Correct answer: The same way." },
+  { id: 'stm-q46', topic: 'stm-l10', q: "A stream to stream join needs?", options: ["No state", "A batch job", "A time bound", "A single partition only"], answer: 2, exp: "Without a limit the engine must remember every event for ever." },
+  { id: 'stm-q47', topic: 'stm-l10', q: "Adding customer city to each event is?", options: ["Table to table", "Stream to table join", "A window count", "Replication"], answer: 1, exp: "Each event is matched with the customer's current record." },
+  { id: 'stm-q48', topic: 'stm-l10', q: "An unmatched order is known?", options: ["After the wait ends", "Immediately", "Never", "Before it arrives"], answer: 0, exp: "Only then is it certain no match will arrive." },
+  { id: 'stm-q49', topic: 'stm-l10', q: "Without a bound the state?", options: ["Grows without limit", "Stays empty", "Shrinks", "Resets hourly"], answer: 0, exp: "Every unmatched event must be kept." },
+  { id: 'stm-q50', topic: 'stm-l10', q: "Joined streams should be keyed?", options: ["Differently", "Not at all", "By random", "The same way"], answer: 3, exp: "Matching keys must meet on the same worker." },
 ];
 
 export const flashcards = [

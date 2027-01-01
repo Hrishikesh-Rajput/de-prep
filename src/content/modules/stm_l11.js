@@ -50,11 +50,11 @@ Explain what is restored after a crash.
 `;
 
 export const questions = [
-  { id: 'stm-q51', topic: 'stm-l11', q: "A checkpoint saves?", options: ["Only code", "Only logs", "State and input positions", "The dashboard"], answer: 2, exp: "Correct answer: State and input positions." },
-  { id: 'stm-q52', topic: 'stm-l11', q: "Why save both together?", options: ["To use more disk", "To avoid double counting or loss", "To speed brokers", "To remove keys"], answer: 1, exp: "Correct answer: To avoid double counting or loss." },
-  { id: 'stm-q53', topic: 'stm-l11', q: "How to limit state?", options: ["More topics", "Windows and expiry", "Longer keys", "Never clearing"], answer: 1, exp: "Correct answer: Windows and expiry." },
-  { id: 'stm-q54', topic: 'stm-l11', q: "Checkpoints should be stored?", options: ["In durable shared storage", "On a temporary disk", "In the browser", "In the message key"], answer: 0, exp: "Correct answer: In durable shared storage." },
-  { id: 'stm-q55', topic: 'stm-l11', q: "Changing the query may?", options: ["Never matter", "Improve state always", "Delete topics", "Make old state unusable"], answer: 3, exp: "Correct answer: Make old state unusable." },
+  { id: 'stm-q51', topic: 'stm-l11', q: "A checkpoint saves?", options: ["Only code", "Only logs", "State and input positions", "The dashboard"], answer: 2, exp: "Restoring both together continues from a consistent point." },
+  { id: 'stm-q52', topic: 'stm-l11', q: "Why save both together?", options: ["To use more disk", "To avoid double counting or loss", "To speed brokers", "To remove keys"], answer: 1, exp: "Otherwise the state and the replayed input disagree." },
+  { id: 'stm-q53', topic: 'stm-l11', q: "How to limit state?", options: ["More topics", "Windows and expiry", "Longer keys", "Never clearing"], answer: 1, exp: "Old keys are forgotten, so memory stays bounded." },
+  { id: 'stm-q54', topic: 'stm-l11', q: "Checkpoints should be stored?", options: ["In durable shared storage", "On a temporary disk", "In the browser", "In the message key"], answer: 0, exp: "A checkpoint must outlive the machine that wrote it." },
+  { id: 'stm-q55', topic: 'stm-l11', q: "Changing the query may?", options: ["Never matter", "Improve state always", "Delete topics", "Make old state unusable"], answer: 3, exp: "Saved state is laid out for the old operators and types." },
 ];
 
 export const flashcards = [

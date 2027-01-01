@@ -54,11 +54,11 @@ Compare a loop inside a task with mapping.
 `;
 
 export const questions = [
-  { id: 'air-q26', topic: 'air-l06', q: "expand does what?", options: ["Makes a task bigger", "Creates one task instance per item", "Adds memory", "Deletes tasks"], answer: 1, exp: "Correct answer: Creates one task instance per item." },
-  { id: 'air-q27', topic: 'air-l06', q: "Benefit over a loop?", options: ["Each item retries alone", "Less logging", "No scheduler", "No dependencies"], answer: 0, exp: "Correct answer: Each item retries alone." },
-  { id: 'air-q28', topic: 'air-l06', q: "partial() sets?", options: ["Half a task", "A branch", "The schedule", "Arguments shared by all copies"], answer: 3, exp: "Correct answer: Arguments shared by all copies." },
-  { id: 'air-q29', topic: 'air-l06', q: "Too many mapped tasks can?", options: ["Speed everything", "Remove files", "Skip retries", "Strain the scheduler"], answer: 3, exp: "Correct answer: Strain the scheduler." },
-  { id: 'air-q30', topic: 'air-l06', q: "A task after mapping can?", options: ["Never run", "Run before", "Receive all results", "Only see one"], answer: 2, exp: "Correct answer: Receive all results." },
+  { id: 'air-q26', topic: 'air-l06', q: "expand does what?", options: ["Makes a task bigger", "Creates one task instance per item", "Adds memory", "Deletes tasks"], answer: 1, exp: "The number of task instances is decided at run time from the list." },
+  { id: 'air-q27', topic: 'air-l06', q: "Benefit over a loop?", options: ["Each item retries alone", "Less logging", "No scheduler", "No dependencies"], answer: 0, exp: "Each instance has its own state, so only the failed item is retried." },
+  { id: 'air-q28', topic: 'air-l06', q: "partial() sets?", options: ["Half a task", "A branch", "The schedule", "Arguments shared by all copies"], answer: 3, exp: "partial holds the arguments that do not vary." },
+  { id: 'air-q29', topic: 'air-l06', q: "Too many mapped tasks can?", options: ["Speed everything", "Remove files", "Skip retries", "Strain the scheduler"], answer: 3, exp: "Every instance is a task the scheduler has to track." },
+  { id: 'air-q30', topic: 'air-l06', q: "A task after mapping can?", options: ["Never run", "Run before", "Receive all results", "Only see one"], answer: 2, exp: "The next task can take the whole set of outputs and combine them." },
 ];
 
 export const flashcards = [

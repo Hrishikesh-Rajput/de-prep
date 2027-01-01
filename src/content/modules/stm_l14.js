@@ -52,11 +52,11 @@ State the cost of each.
 `;
 
 export const questions = [
-  { id: 'stm-q66', topic: 'stm-l14', q: "Lambda's main cost?", options: ["No batch", "No speed", "One table", "Two code paths"], answer: 3, exp: "Correct answer: Two code paths." },
-  { id: 'stm-q67', topic: 'stm-l14', q: "Kappa fixes history by?", options: ["Editing rows by hand", "Running Excel", "Replaying the log", "Ignoring it"], answer: 2, exp: "Correct answer: Replaying the log." },
-  { id: 'stm-q68', topic: 'stm-l14', q: "Kappa needs?", options: ["No storage", "Data retained for replay", "Two languages", "A batch only warehouse"], answer: 1, exp: "Correct answer: Data retained for replay." },
-  { id: 'stm-q69', topic: 'stm-l14', q: "If daily is enough?", options: ["Build Lambda anyway", "Use plain batch", "Build Kappa", "Add three layers"], answer: 1, exp: "Correct answer: Use plain batch." },
-  { id: 'stm-q70', topic: 'stm-l14', q: "The serving layer in Lambda?", options: ["Combines batch and recent results", "Stores passwords", "Deletes history", "Makes topics"], answer: 0, exp: "Correct answer: Combines batch and recent results." },
+  { id: 'stm-q66', topic: 'stm-l14', q: "Lambda's main cost?", options: ["No batch", "No speed", "One table", "Two code paths"], answer: 3, exp: "The same logic must be written and kept in step twice." },
+  { id: 'stm-q67', topic: 'stm-l14', q: "Kappa fixes history by?", options: ["Editing rows by hand", "Running Excel", "Replaying the log", "Ignoring it"], answer: 2, exp: "The same streaming code reprocesses retained events." },
+  { id: 'stm-q68', topic: 'stm-l14', q: "Kappa needs?", options: ["No storage", "Data retained for replay", "Two languages", "A batch only warehouse"], answer: 1, exp: "Replay is only possible if the old events still exist." },
+  { id: 'stm-q69', topic: 'stm-l14', q: "If daily is enough?", options: ["Build Lambda anyway", "Use plain batch", "Build Kappa", "Add three layers"], answer: 1, exp: "The simplest design that meets the need costs least to run." },
+  { id: 'stm-q70', topic: 'stm-l14', q: "The serving layer in Lambda?", options: ["Combines batch and recent results", "Stores passwords", "Deletes history", "Makes topics"], answer: 0, exp: "It answers queries from both the batch and recent results." },
 ];
 
 export const flashcards = [

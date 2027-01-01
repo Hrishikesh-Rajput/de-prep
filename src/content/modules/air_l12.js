@@ -21,7 +21,7 @@ Promise a time for the data, not for a task: "sales ready by 02:00 on 99 percent
 
 ## 3. Deadline alerts
 
-Alert when the deadline is at risk, even if nothing failed. Airflow's features for this have changed between versions, so check yours.
+Alert when the deadline is at risk, even if nothing failed. Airflow 3 removed the old SLA feature. Newer 3.x versions offer Deadline Alerts instead, and an sla setting left in old code no longer alerts anyone.
 
 ## 4. One view
 
@@ -50,11 +50,11 @@ Give one SLO and how you measure it.
 `;
 
 export const questions = [
-  { id: 'air-q56', topic: 'air-l12', q: "A good target is about?", options: ["How pretty the DAG is", "Number of operators", "When data is ready", "Worker names"], answer: 2, exp: "Correct answer: When data is ready." },
-  { id: 'air-q57', topic: 'air-l12', q: "Lateness without failure?", options: ["Is impossible", "Never matters", "Still needs an alert", "Is a success"], answer: 2, exp: "Correct answer: Still needs an alert." },
-  { id: 'air-q58', topic: 'air-l12', q: "Which is a metric?", options: ["A code comment", "Task duration", "A logo", "A licence"], answer: 1, exp: "Correct answer: Task duration." },
-  { id: 'air-q59', topic: 'air-l12', q: "Green tasks, empty table means?", options: ["Data checks are missing", "All is well", "Too many alerts", "Fast hardware"], answer: 0, exp: "Correct answer: Data checks are missing." },
-  { id: 'air-q60', topic: 'air-l12', q: "After a missed target?", options: ["Delete logs", "Hide it", "Blame a person", "Record cause and change"], answer: 3, exp: "Correct answer: Record cause and change." },
+  { id: 'air-q56', topic: 'air-l12', q: "A good target is about?", options: ["How pretty the DAG is", "Number of operators", "When data is ready", "Worker names"], answer: 2, exp: "Users care whether the data is there in time." },
+  { id: 'air-q57', topic: 'air-l12', q: "Lateness without failure?", options: ["Is impossible", "Never matters", "Still needs an alert", "Is a success"], answer: 2, exp: "A job can be very late without any task failing." },
+  { id: 'air-q58', topic: 'air-l12', q: "Which is a metric?", options: ["A code comment", "Task duration", "A logo", "A licence"], answer: 1, exp: "A metric is a number measured over time." },
+  { id: 'air-q59', topic: 'air-l12', q: "Green tasks, empty table means?", options: ["Data checks are missing", "All is well", "Too many alerts", "Fast hardware"], answer: 0, exp: "Success only means the code ran, not that the data is right." },
+  { id: 'air-q60', topic: 'air-l12', q: "After a missed target?", options: ["Delete logs", "Hide it", "Blame a person", "Record cause and change"], answer: 3, exp: "Recording the cause stops the same miss happening again." },
 ];
 
 export const flashcards = [

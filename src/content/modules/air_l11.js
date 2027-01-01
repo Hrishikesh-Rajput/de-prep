@@ -51,11 +51,11 @@ Compare two on a concrete need.
 `;
 
 export const questions = [
-  { id: 'air-q51', topic: 'air-l11', q: "Which is asset centred by design?", options: ["cron", "Kafka", "Dagster", "Docker"], answer: 2, exp: "Correct answer: Dagster." },
-  { id: 'air-q52', topic: 'air-l11', q: "Data Factory is mainly?", options: ["A Python library only", "Visual pipelines on Azure", "A warehouse", "A message queue"], answer: 1, exp: "Correct answer: Visual pipelines on Azure." },
-  { id: 'air-q53', topic: 'air-l11', q: "Keep business logic where?", options: ["Inside operator settings", "In plain modules and SQL", "In the UI only", "In names"], answer: 1, exp: "Correct answer: In plain modules and SQL." },
-  { id: 'air-q54', topic: 'air-l11', q: "Two small jobs may need only?", options: ["A simple scheduler", "A large cluster", "Four orchestrators", "A new team"], answer: 0, exp: "Correct answer: A simple scheduler." },
-  { id: 'air-q55', topic: 'air-l11', q: "A key question?", options: ["What colour is the UI", "How old is the name", "How long are logs", "Who will operate it"], answer: 3, exp: "Correct answer: Who will operate it." },
+  { id: 'air-q51', topic: 'air-l11', q: "Which is asset centred by design?", options: ["cron", "Kafka", "Dagster", "Docker"], answer: 2, exp: "Dagster is designed around the data assets that should exist." },
+  { id: 'air-q52', topic: 'air-l11', q: "Data Factory is mainly?", options: ["A Python library only", "Visual pipelines on Azure", "A warehouse", "A message queue"], answer: 1, exp: "It is Azure's managed service for building pipelines visually." },
+  { id: 'air-q53', topic: 'air-l11', q: "Keep business logic where?", options: ["Inside operator settings", "In plain modules and SQL", "In the UI only", "In names"], answer: 1, exp: "Plain code can be tested and moved to another tool." },
+  { id: 'air-q54', topic: 'air-l11', q: "Two small jobs may need only?", options: ["A simple scheduler", "A large cluster", "Four orchestrators", "A new team"], answer: 0, exp: "Extra platforms add more to run than they save." },
+  { id: 'air-q55', topic: 'air-l11', q: "A key question?", options: ["What colour is the UI", "How old is the name", "How long are logs", "Who will operate it"], answer: 3, exp: "Someone has to keep it running, which shapes the choice." },
 ];
 
 export const flashcards = [

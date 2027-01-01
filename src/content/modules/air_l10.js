@@ -11,7 +11,7 @@ The single server restarted and no one noticed for a day.
 
 | Choice | Examples |
 |---|---|
-| managed | Amazon MWAA, Google Cloud Composer, Astronomer |
+| managed | Amazon MWAA, Google Managed Service for Apache Airflow (formerly Cloud Composer), Astronomer |
 | self run | Docker Compose for trials, Kubernetes with Helm |
 
 ## 2. What must survive
@@ -53,11 +53,11 @@ List what you monitor.
 `;
 
 export const questions = [
-  { id: 'air-q46', topic: 'air-l10', q: "Which is a managed Airflow?", options: ["pytest", "Spark UI", "Cloud Composer", "SQLite browser"], answer: 2, exp: "Correct answer: Cloud Composer." },
-  { id: 'air-q47', topic: 'air-l10', q: "What must be backed up?", options: ["Worker temp files", "The metadata database", "Browser cache", "Nothing"], answer: 1, exp: "Correct answer: The metadata database." },
-  { id: 'air-q48', topic: 'air-l10', q: "DAG changes should arrive?", options: ["From Git through CI", "Edited on the server", "By email", "By chat"], answer: 0, exp: "Correct answer: From Git through CI." },
-  { id: 'air-q49', topic: 'air-l10', q: "Who reports a dead scheduler?", options: ["An outside check", "The dead scheduler", "Nobody needs to", "The DAG itself"], answer: 0, exp: "Correct answer: An outside check." },
-  { id: 'air-q50', topic: 'air-l10', q: "Secrets belong in?", options: ["DAG source", "Task names", "Logs", "A secrets backend"], answer: 3, exp: "Correct answer: A secrets backend." },
+  { id: 'air-q46', topic: 'air-l10', q: "Which is a managed Airflow?", options: ["pytest", "Spark UI", "Cloud Composer", "SQLite browser"], answer: 2, exp: "Cloud Composer, since renamed Managed Service for Apache Airflow, is Google's managed Airflow." },
+  { id: 'air-q47', topic: 'air-l10', q: "What must be backed up?", options: ["Worker temp files", "The metadata database", "Browser cache", "Nothing"], answer: 1, exp: "It holds run history and task state." },
+  { id: 'air-q48', topic: 'air-l10', q: "DAG changes should arrive?", options: ["From Git through CI", "Edited on the server", "By email", "By chat"], answer: 0, exp: "Every change is reviewed and deployed the same way." },
+  { id: 'air-q49', topic: 'air-l10', q: "Who reports a dead scheduler?", options: ["An outside check", "The dead scheduler", "Nobody needs to", "The DAG itself"], answer: 0, exp: "A stopped scheduler cannot send its own alert." },
+  { id: 'air-q50', topic: 'air-l10', q: "Secrets belong in?", options: ["DAG source", "Task names", "Logs", "A secrets backend"], answer: 3, exp: "A secrets backend protects values and controls who reads them." },
 ];
 
 export const flashcards = [

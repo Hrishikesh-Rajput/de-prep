@@ -59,11 +59,11 @@ Map find, match, unwind and group to SQL.
 `;
 
 export const questions = [
-  { id: 'nsq-q31', topic: 'nsq-l07', q: "$unwind does what?", options: ["Deletes arrays", "One document per array element", "Sorts documents", "Creates indexes"], answer: 1, exp: "Correct answer: One document per array element." },
-  { id: 'nsq-q32', topic: 'nsq-l07', q: "$group is like SQL?", options: ["GROUP BY", "ORDER BY", "GRANT", "COMMIT"], answer: 0, exp: "Correct answer: GROUP BY." },
-  { id: 'nsq-q33', topic: 'nsq-l07', q: "$set in an update?", options: ["Changes only named fields", "Replaces the collection", "Deletes the document", "Creates a database"], answer: 0, exp: "Correct answer: Changes only named fields." },
-  { id: 'nsq-q34', topic: 'nsq-l07', q: "Where should $match go?", options: ["Last", "Never", "In the index name", "Early"], answer: 3, exp: "Correct answer: Early." },
-  { id: 'nsq-q35', topic: 'nsq-l07', q: "$lookup performs?", options: ["A backup", "A delete", "A join", "A restart"], answer: 2, exp: "Correct answer: A join." },
+  { id: 'nsq-q31', topic: 'nsq-l07', q: "$unwind does what?", options: ["Deletes arrays", "One document per array element", "Sorts documents", "Creates indexes"], answer: 1, exp: "A document with three items becomes three, one per item." },
+  { id: 'nsq-q32', topic: 'nsq-l07', q: "$group is like SQL?", options: ["GROUP BY", "ORDER BY", "GRANT", "COMMIT"], answer: 0, exp: "Both collect rows by a key and aggregate them." },
+  { id: 'nsq-q33', topic: 'nsq-l07', q: "$set in an update?", options: ["Changes only named fields", "Replaces the collection", "Deletes the document", "Creates a database"], answer: 0, exp: "Without it an update document would replace the fields." },
+  { id: 'nsq-q34', topic: 'nsq-l07', q: "Where should $match go?", options: ["Last", "Never", "In the index name", "Early"], answer: 3, exp: "Filtering first means later stages handle fewer documents." },
+  { id: 'nsq-q35', topic: 'nsq-l07', q: "$lookup performs?", options: ["A backup", "A delete", "A join", "A restart"], answer: 2, exp: "It brings in matching documents from another collection." },
 ];
 
 export const flashcards = [

@@ -50,11 +50,11 @@ Explain why five nodes tolerate two failures.
 `;
 
 export const questions = [
-  { id: 'nsq-q56', topic: 'nsq-l12', q: "With 5 nodes how many may fail and keep a majority?", options: ["3", "4", "2", "1"], answer: 2, exp: "Correct answer: 2." },
-  { id: 'nsq-q57', topic: 'nsq-l12', q: "Raft accepts a write when?", options: ["One node has it", "All clients agree", "A majority has it", "A day passes"], answer: 2, exp: "Correct answer: A majority has it." },
-  { id: 'nsq-q58', topic: 'nsq-l12', q: "Multi leader risks?", options: ["No writes", "Write conflicts", "No reads", "Single point only"], answer: 1, exp: "Correct answer: Write conflicts." },
-  { id: 'nsq-q59', topic: 'nsq-l12', q: "Split brain means?", options: ["Two leaders at once", "A small cache", "A fast disk", "No replicas"], answer: 0, exp: "Correct answer: Two leaders at once." },
-  { id: 'nsq-q60', topic: 'nsq-l12', q: "A 2 node cluster after losing one?", options: ["Is fine", "Has two majorities", "Doubles speed", "Has no majority"], answer: 3, exp: "Correct answer: Has no majority." },
+  { id: 'nsq-q56', topic: 'nsq-l12', q: "With 5 nodes how many may fail and keep a majority?", options: ["3", "4", "2", "1"], answer: 2, exp: "Three of five still form a majority." },
+  { id: 'nsq-q57', topic: 'nsq-l12', q: "Raft accepts a write when?", options: ["One node has it", "All clients agree", "A majority has it", "A day passes"], answer: 2, exp: "A majority makes sure the write survives a leader change." },
+  { id: 'nsq-q58', topic: 'nsq-l12', q: "Multi leader risks?", options: ["No writes", "Write conflicts", "No reads", "Single point only"], answer: 1, exp: "Two leaders may change the same record differently." },
+  { id: 'nsq-q59', topic: 'nsq-l12', q: "Split brain means?", options: ["Two leaders at once", "A small cache", "A fast disk", "No replicas"], answer: 0, exp: "Both sides accept writes and the histories diverge." },
+  { id: 'nsq-q60', topic: 'nsq-l12', q: "A 2 node cluster after losing one?", options: ["Is fine", "Has two majorities", "Doubles speed", "Has no majority"], answer: 3, exp: "One of two is not more than half." },
 ];
 
 export const flashcards = [

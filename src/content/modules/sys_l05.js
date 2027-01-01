@@ -53,11 +53,11 @@ Round boldly and say the arithmetic aloud.
 `;
 
 export const questions = [
-  { id: 'sys-q21', topic: 'sys-l05', q: "1,000,000 events a day is about how many a second?", options: ["1,000", "12", "100,000", "1"], answer: 1, exp: "Correct answer: 12." },
-  { id: 'sys-q22', topic: 'sys-l05', q: "1,000,000 records of 1 KB is about?", options: ["1 GB", "1 MB", "1 TB", "100 GB"], answer: 0, exp: "Correct answer: 1 GB." },
-  { id: 'sys-q23', topic: 'sys-l05', q: "Design for?", options: ["Average only", "Zero", "The smallest day", "Peak with headroom"], answer: 3, exp: "Correct answer: Peak with headroom." },
-  { id: 'sys-q24', topic: 'sys-l05', q: "Yearly storage must include?", options: ["Only one day", "Column names", "Copies and retention", "Screen size"], answer: 2, exp: "Correct answer: Copies and retention." },
-  { id: 'sys-q25', topic: 'sys-l05', q: "Why estimate first?", options: ["It replaces testing", "It is a formality", "It rules designs in or out", "It picks colours"], answer: 2, exp: "Correct answer: It rules designs in or out." },
+  { id: 'sys-q21', topic: 'sys-l05', q: "1,000,000 events a day is about how many a second?", options: ["1,000", "12", "100,000", "1"], answer: 1, exp: "1,000,000 divided by 86,400 seconds is about 11.6." },
+  { id: 'sys-q22', topic: 'sys-l05', q: "1,000,000 records of 1 KB is about?", options: ["1 GB", "1 MB", "1 TB", "100 GB"], answer: 0, exp: "A million times a thousand bytes is a billion bytes." },
+  { id: 'sys-q23', topic: 'sys-l05', q: "Design for?", options: ["Average only", "Zero", "The smallest day", "Peak with headroom"], answer: 3, exp: "Traffic is uneven, so the busiest moment sets the size." },
+  { id: 'sys-q24', topic: 'sys-l05', q: "Yearly storage must include?", options: ["Only one day", "Column names", "Copies and retention", "Screen size"], answer: 2, exp: "Each retained day and each copy takes space." },
+  { id: 'sys-q25', topic: 'sys-l05', q: "Why estimate first?", options: ["It replaces testing", "It is a formality", "It rules designs in or out", "It picks colours"], answer: 2, exp: "Rough numbers rule out designs that are far too small or too big." },
 ];
 
 export const flashcards = [

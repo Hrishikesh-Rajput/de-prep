@@ -51,11 +51,11 @@ Match three workloads to three compute types.
 `;
 
 export const questions = [
-  { id: 'tbl-q36', topic: 'tbl-l08', q: "A nightly scheduled load should use?", options: ["A shared all-purpose cluster left on", "Job compute", "A laptop", "A dashboard"], answer: 1, exp: "Correct answer: Job compute." },
-  { id: 'tbl-q37', topic: 'tbl-l08', q: "Auto-termination does what?", options: ["Deletes tables", "Stops idle clusters", "Retries jobs", "Adds workers"], answer: 1, exp: "Correct answer: Stops idle clusters." },
-  { id: 'tbl-q38', topic: 'tbl-l08', q: "Dashboards and SQL fit?", options: ["SQL warehouse", "Job compute only", "Driver only", "Git folder"], answer: 0, exp: "Correct answer: SQL warehouse." },
-  { id: 'tbl-q39', topic: 'tbl-l08', q: "A runtime version fixes?", options: ["Table names", "Cloud region", "User roles", "Spark and library versions"], answer: 3, exp: "Correct answer: Spark and library versions." },
-  { id: 'tbl-q40', topic: 'tbl-l08', q: "Cluster policies help to?", options: ["Write SQL", "Create data", "Limit cost and settings", "Avoid logging"], answer: 2, exp: "Correct answer: Limit cost and settings." },
+  { id: 'tbl-q36', topic: 'tbl-l08', q: "A nightly scheduled load should use?", options: ["A shared all-purpose cluster left on", "Job compute", "A laptop", "A dashboard"], answer: 1, exp: "Job compute starts for the run and ends with it, so you do not pay while idle." },
+  { id: 'tbl-q37', topic: 'tbl-l08', q: "Auto-termination does what?", options: ["Deletes tables", "Stops idle clusters", "Retries jobs", "Adds workers"], answer: 1, exp: "An idle cluster still costs money, so it is stopped after a set time." },
+  { id: 'tbl-q38', topic: 'tbl-l08', q: "Dashboards and SQL fit?", options: ["SQL warehouse", "Job compute only", "Driver only", "Git folder"], answer: 0, exp: "A SQL warehouse is built for many short queries from analysts and dashboards." },
+  { id: 'tbl-q39', topic: 'tbl-l08', q: "A runtime version fixes?", options: ["Table names", "Cloud region", "User roles", "Spark and library versions"], answer: 3, exp: "The runtime bundles particular versions of Spark and libraries." },
+  { id: 'tbl-q40', topic: 'tbl-l08', q: "Cluster policies help to?", options: ["Write SQL", "Create data", "Limit cost and settings", "Avoid logging"], answer: 2, exp: "A policy restricts sizes and settings, which prevents expensive mistakes." },
 ];
 
 export const flashcards = [

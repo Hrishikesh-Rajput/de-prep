@@ -50,11 +50,11 @@ Describe how an update reaches the summary table.
 `;
 
 export const questions = [
-  { id: 'tbl-q61', topic: 'tbl-l13', q: "MERGE fails when?", options: ["The table is small", "A column is selected", "SQL is used", "Several source rows match one target row"], answer: 3, exp: "Correct answer: Several source rows match one target row." },
-  { id: 'tbl-q62', topic: 'tbl-l13', q: "The feed's change type for the new value of an update?", options: ["insert", "update_preimage", "update_postimage", "delete"], answer: 2, exp: "Correct answer: update_postimage." },
-  { id: 'tbl-q63', topic: 'tbl-l13', q: "When does the feed start recording?", options: ["From table creation always", "From when it is enabled", "Never", "Only on Sundays"], answer: 1, exp: "Correct answer: From when it is enabled." },
-  { id: 'tbl-q64', topic: 'tbl-l13', q: "Why use the feed?", options: ["Process only changed rows", "Store passwords", "Replace backups", "Avoid tables"], answer: 0, exp: "Correct answer: Process only changed rows." },
-  { id: 'tbl-q65', topic: 'tbl-l13', q: "Counting preimage rows as sales?", options: ["Double counts", "Is correct", "Removes data", "Has no effect"], answer: 0, exp: "Correct answer: Double counts." },
+  { id: 'tbl-q61', topic: 'tbl-l13', q: "MERGE fails when?", options: ["The table is small", "A column is selected", "SQL is used", "Several source rows match one target row"], answer: 3, exp: "The engine cannot decide which of the matching rows should win." },
+  { id: 'tbl-q62', topic: 'tbl-l13', q: "The feed's change type for the new value of an update?", options: ["insert", "update_preimage", "update_postimage", "delete"], answer: 2, exp: "An update gives two rows: the old value (preimage) and the new one (postimage)." },
+  { id: 'tbl-q63', topic: 'tbl-l13', q: "When does the feed start recording?", options: ["From table creation always", "From when it is enabled", "Never", "Only on Sundays"], answer: 1, exp: "The feed has no history from before it was switched on." },
+  { id: 'tbl-q64', topic: 'tbl-l13', q: "Why use the feed?", options: ["Process only changed rows", "Store passwords", "Replace backups", "Avoid tables"], answer: 0, exp: "A consumer can apply just what changed instead of rescanning the table." },
+  { id: 'tbl-q65', topic: 'tbl-l13', q: "Counting preimage rows as sales?", options: ["Double counts", "Is correct", "Removes data", "Has no effect"], answer: 0, exp: "The preimage is the old version of the same row, not another sale." },
 ];
 
 export const flashcards = [

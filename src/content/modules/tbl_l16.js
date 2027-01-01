@@ -38,11 +38,11 @@ Say when to raise size and when to raise cluster count.
 `;
 
 export const questions = [
-  { id: 'tbl-q76', topic: 'tbl-l16', q: "Many users are queuing. Raise?", options: ["Only column count", "Log level", "Nothing", "Number of clusters"], answer: 3, exp: "Correct answer: Number of clusters." },
-  { id: 'tbl-q77', topic: 'tbl-l16', q: "Photon is?", options: ["A storage format", "A catalog", "A scheduler", "A faster vectorised engine"], answer: 3, exp: "Correct answer: A faster vectorised engine." },
-  { id: 'tbl-q78', topic: 'tbl-l16', q: "Do you need to rewrite SQL for Photon?", options: ["Yes, completely", "Only joins", "No", "Only names"], answer: 2, exp: "Correct answer: No." },
-  { id: 'tbl-q79', topic: 'tbl-l16', q: "Which gains little from Photon?", options: ["Scans", "Python UDFs", "Joins", "Aggregations"], answer: 1, exp: "Correct answer: Python UDFs." },
-  { id: 'tbl-q80', topic: 'tbl-l16', q: "Permissions for BI users come from?", options: ["Unity Catalog", "The dashboard colour", "The driver name", "Nothing"], answer: 0, exp: "Correct answer: Unity Catalog." },
+  { id: 'tbl-q76', topic: 'tbl-l16', q: "Many users are queuing. Raise?", options: ["Only column count", "Log level", "Nothing", "Number of clusters"], answer: 3, exp: "More clusters serve more queries at once; a bigger size helps a single heavy query." },
+  { id: 'tbl-q77', topic: 'tbl-l16', q: "Photon is?", options: ["A storage format", "A catalog", "A scheduler", "A faster vectorised engine"], answer: 3, exp: "Photon is the engine that processes data in batches of values for speed." },
+  { id: 'tbl-q78', topic: 'tbl-l16', q: "Do you need to rewrite SQL for Photon?", options: ["Yes, completely", "Only joins", "No", "Only names"], answer: 2, exp: "Supported operations use Photon automatically." },
+  { id: 'tbl-q79', topic: 'tbl-l16', q: "Which gains little from Photon?", options: ["Scans", "Python UDFs", "Joins", "Aggregations"], answer: 1, exp: "Python UDFs run outside the engine, so it cannot speed them up." },
+  { id: 'tbl-q80', topic: 'tbl-l16', q: "Permissions for BI users come from?", options: ["Unity Catalog", "The dashboard colour", "The driver name", "Nothing"], answer: 0, exp: "The catalog holds the grants, and they apply to BI connections too." },
 ];
 
 export const flashcards = [

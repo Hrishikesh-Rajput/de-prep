@@ -53,11 +53,11 @@ Give keys for two access patterns.
 `;
 
 export const questions = [
-  { id: 'nsq-q46', topic: 'nsq-l10', q: "Which operation is efficient?", options: ["Scan", "Reading all then filtering", "Query by partition key", "Exporting"], answer: 2, exp: "Correct answer: Query by partition key." },
-  { id: 'nsq-q47', topic: 'nsq-l10', q: "A global secondary index?", options: ["Must share the key", "Has its own partition key", "Is a backup", "Stores users"], answer: 1, exp: "Correct answer: Has its own partition key." },
-  { id: 'nsq-q48', topic: 'nsq-l10', q: "Global index reads are usually?", options: ["Eventually consistent", "Always strongly consistent", "Impossible", "Encrypted only"], answer: 0, exp: "Correct answer: Eventually consistent." },
-  { id: 'nsq-q49', topic: 'nsq-l10', q: "A key with few values causes?", options: ["Hot partitions", "Even load", "Free storage", "No reads"], answer: 0, exp: "Correct answer: Hot partitions." },
-  { id: 'nsq-q50', topic: 'nsq-l10', q: "A sort key allows?", options: ["Joins", "Foreign keys", "Triggers only", "Range queries within a partition"], answer: 3, exp: "Correct answer: Range queries within a partition." },
+  { id: 'nsq-q46', topic: 'nsq-l10', q: "Which operation is efficient?", options: ["Scan", "Reading all then filtering", "Query by partition key", "Exporting"], answer: 2, exp: "It goes straight to the items for that key." },
+  { id: 'nsq-q47', topic: 'nsq-l10', q: "A global secondary index?", options: ["Must share the key", "Has its own partition key", "Is a backup", "Stores users"], answer: 1, exp: "It is a second way in, with a different partition key." },
+  { id: 'nsq-q48', topic: 'nsq-l10', q: "Global index reads are usually?", options: ["Eventually consistent", "Always strongly consistent", "Impossible", "Encrypted only"], answer: 0, exp: "The index is updated shortly after the table." },
+  { id: 'nsq-q49', topic: 'nsq-l10', q: "A key with few values causes?", options: ["Hot partitions", "Even load", "Free storage", "No reads"], answer: 0, exp: "Traffic concentrates on a few partitions." },
+  { id: 'nsq-q50', topic: 'nsq-l10', q: "A sort key allows?", options: ["Joins", "Foreign keys", "Triggers only", "Range queries within a partition"], answer: 3, exp: "Items are stored in sort key order, so a range is contiguous." },
 ];
 
 export const flashcards = [

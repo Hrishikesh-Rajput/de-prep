@@ -51,11 +51,11 @@ Say your policy for raw and for reports.
 `;
 
 export const questions = [
-  { id: 'dbt-q51', topic: 'dbt-l11', q: "Which change usually breaks consumers?", options: ["Adding a nullable column", "Adding a comment", "Removing a column", "Sorting rows"], answer: 2, exp: "Correct answer: Removing a column." },
-  { id: 'dbt-q52', topic: 'dbt-l11', q: "A rename looks like?", options: ["Nothing", "A removal plus an addition", "A type change", "An index"], answer: 1, exp: "Correct answer: A removal plus an addition." },
-  { id: 'dbt-q53', topic: 'dbt-l11', q: "Raw layer should be?", options: ["Strict to the point of losing data", "Permissive but recording", "Empty", "Encrypted only"], answer: 1, exp: "Correct answer: Permissive but recording." },
-  { id: 'dbt-q54', topic: 'dbt-l11', q: "Silent NULLs on bad types are?", options: ["Dangerous", "Helpful", "Required", "Free"], answer: 0, exp: "Correct answer: Dangerous." },
-  { id: 'dbt-q55', topic: 'dbt-l11', q: "Best prevention?", options: ["More disks", "Fewer tests", "Later alerts", "Data contracts with the producer"], answer: 3, exp: "Correct answer: Data contracts with the producer." },
+  { id: 'dbt-q51', topic: 'dbt-l11', q: "Which change usually breaks consumers?", options: ["Adding a nullable column", "Adding a comment", "Removing a column", "Sorting rows"], answer: 2, exp: "Consumers that select the missing column fail." },
+  { id: 'dbt-q52', topic: 'dbt-l11', q: "A rename looks like?", options: ["Nothing", "A removal plus an addition", "A type change", "An index"], answer: 1, exp: "The old name disappears and a new one appears, with nothing linking them." },
+  { id: 'dbt-q53', topic: 'dbt-l11', q: "Raw layer should be?", options: ["Strict to the point of losing data", "Permissive but recording", "Empty", "Encrypted only"], answer: 1, exp: "Raw keeps what arrived so nothing is lost while you decide how to handle it." },
+  { id: 'dbt-q54', topic: 'dbt-l11', q: "Silent NULLs on bad types are?", options: ["Dangerous", "Helpful", "Required", "Free"], answer: 0, exp: "Nothing fails, so wrong reports can go unnoticed for weeks." },
+  { id: 'dbt-q55', topic: 'dbt-l11', q: "Best prevention?", options: ["More disks", "Fewer tests", "Later alerts", "Data contracts with the producer"], answer: 3, exp: "A contract tells the producer what they must not change without notice." },
 ];
 
 export const flashcards = [

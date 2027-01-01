@@ -50,11 +50,11 @@ Trade latency against safety aloud.
 `;
 
 export const questions = [
-  { id: 'stm-q26', topic: 'stm-l06', q: "Safest acks setting?", options: ["0", "all", "none of them", "1 only"], answer: 1, exp: "Correct answer: all." },
-  { id: 'stm-q27', topic: 'stm-l06', q: "Same key goes to?", options: ["The same partition", "Every partition", "A random one always", "No partition"], answer: 0, exp: "Correct answer: The same partition." },
-  { id: 'stm-q28', topic: 'stm-l06', q: "Idempotent producer prevents?", options: ["All duplicates everywhere", "Slow networks", "Consumer lag", "Duplicates from its retries"], answer: 3, exp: "Correct answer: Duplicates from its retries." },
-  { id: 'stm-q29', topic: 'stm-l06', q: "Batching improves?", options: ["Ordering across topics", "Schema safety", "Retention", "Throughput"], answer: 3, exp: "Correct answer: Throughput." },
-  { id: 'stm-q30', topic: 'stm-l06', q: "Ignoring send errors risks?", options: ["Extra safety", "Faster consumers", "Silent data loss", "More partitions"], answer: 2, exp: "Correct answer: Silent data loss." },
+  { id: 'stm-q26', topic: 'stm-l06', q: "Safest acks setting?", options: ["0", "all", "none of them", "1 only"], answer: 1, exp: "All in-sync replicas must have the message before it counts as sent." },
+  { id: 'stm-q27', topic: 'stm-l06', q: "Same key goes to?", options: ["The same partition", "Every partition", "A random one always", "No partition"], answer: 0, exp: "The key is hashed to choose the partition." },
+  { id: 'stm-q28', topic: 'stm-l06', q: "Idempotent producer prevents?", options: ["All duplicates everywhere", "Slow networks", "Consumer lag", "Duplicates from its retries"], answer: 3, exp: "The broker drops repeats caused by the producer retrying." },
+  { id: 'stm-q29', topic: 'stm-l06', q: "Batching improves?", options: ["Ordering across topics", "Schema safety", "Retention", "Throughput"], answer: 3, exp: "Fewer, larger requests carry more data per round trip." },
+  { id: 'stm-q30', topic: 'stm-l06', q: "Ignoring send errors risks?", options: ["Extra safety", "Faster consumers", "Silent data loss", "More partitions"], answer: 2, exp: "A failed send is lost unless the code notices it." },
 ];
 
 export const flashcards = [

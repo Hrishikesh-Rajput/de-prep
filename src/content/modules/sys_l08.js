@@ -54,11 +54,11 @@ Cover order, duplicates, deletes and first load.
 `;
 
 export const questions = [
-  { id: 'sys-q36', topic: 'sys-l08', q: "Keying by primary key keeps?", options: ["Data encrypted", "Changes of a row in order", "All rows together", "No partitions"], answer: 1, exp: "Correct answer: Changes of a row in order." },
-  { id: 'sys-q37', topic: 'sys-l08', q: "First load needs?", options: ["Only new changes", "Snapshot and log position", "A dashboard", "Manual typing"], answer: 1, exp: "Correct answer: Snapshot and log position." },
-  { id: 'sys-q38', topic: 'sys-l08', q: "Warehouse apply should be?", options: ["Merged in small batches", "One statement per change", "Never applied", "Appended blindly"], answer: 0, exp: "Correct answer: Merged in small batches." },
-  { id: 'sys-q39', topic: 'sys-l08', q: "Lag is measured as?", options: ["Row count", "Column count", "Disk size", "Apply time minus change time"], answer: 3, exp: "Correct answer: Apply time minus change time." },
-  { id: 'sys-q40', topic: 'sys-l08', q: "If the needed log is gone?", options: ["Continue silently", "Ignore", "Snapshot again", "Delete source"], answer: 2, exp: "Correct answer: Snapshot again." },
+  { id: 'sys-q36', topic: 'sys-l08', q: "Keying by primary key keeps?", options: ["Data encrypted", "Changes of a row in order", "All rows together", "No partitions"], answer: 1, exp: "Changes to one row go to one partition, which keeps order." },
+  { id: 'sys-q37', topic: 'sys-l08', q: "First load needs?", options: ["Only new changes", "Snapshot and log position", "A dashboard", "Manual typing"], answer: 1, exp: "The copy and the change stream must join without a gap." },
+  { id: 'sys-q38', topic: 'sys-l08', q: "Warehouse apply should be?", options: ["Merged in small batches", "One statement per change", "Never applied", "Appended blindly"], answer: 0, exp: "Batches use the warehouse far better than single row statements." },
+  { id: 'sys-q39', topic: 'sys-l08', q: "Lag is measured as?", options: ["Row count", "Column count", "Disk size", "Apply time minus change time"], answer: 3, exp: "It shows how far the target is behind the source." },
+  { id: 'sys-q40', topic: 'sys-l08', q: "If the needed log is gone?", options: ["Continue silently", "Ignore", "Snapshot again", "Delete source"], answer: 2, exp: "The missed changes cannot be recovered, so start from a fresh copy." },
 ];
 
 export const flashcards = [

@@ -42,11 +42,11 @@ State what each layer promises.
 `;
 
 export const questions = [
-  { id: 'tbl-q56', topic: 'tbl-l12', q: "Bronze holds?", options: ["Only totals", "Dashboards", "Data as received", "Passwords"], answer: 2, exp: "Correct answer: Data as received." },
-  { id: 'tbl-q57', topic: 'tbl-l12', q: "Silver is?", options: ["Raw files only", "A backup", "Cleaned and deduplicated", "A chart"], answer: 2, exp: "Correct answer: Cleaned and deduplicated." },
-  { id: 'tbl-q58', topic: 'tbl-l12', q: "Reports should normally read?", options: ["Bronze", "Gold", "The landing folder", "The checkpoint"], answer: 1, exp: "Correct answer: Gold." },
-  { id: 'tbl-q59', topic: 'tbl-l12', q: "Why keep bronze?", options: ["To rebuild after a fix", "To make reports slower", "To store secrets", "To replace tests"], answer: 0, exp: "Correct answer: To rebuild after a fix." },
-  { id: 'tbl-q60', topic: 'tbl-l12', q: "Where is deduplication usually done?", options: ["In the dashboard", "Never", "In the cluster policy", "Into silver"], answer: 3, exp: "Correct answer: Into silver." },
+  { id: 'tbl-q56', topic: 'tbl-l12', q: "Bronze holds?", options: ["Only totals", "Dashboards", "Data as received", "Passwords"], answer: 2, exp: "Bronze preserves what arrived, so later layers can be rebuilt." },
+  { id: 'tbl-q57', topic: 'tbl-l12', q: "Silver is?", options: ["Raw files only", "A backup", "Cleaned and deduplicated", "A chart"], answer: 2, exp: "Silver applies types, rules and deduplication." },
+  { id: 'tbl-q58', topic: 'tbl-l12', q: "Reports should normally read?", options: ["Bronze", "Gold", "The landing folder", "The checkpoint"], answer: 1, exp: "Gold is shaped for the questions reports ask." },
+  { id: 'tbl-q59', topic: 'tbl-l12', q: "Why keep bronze?", options: ["To rebuild after a fix", "To make reports slower", "To store secrets", "To replace tests"], answer: 0, exp: "If a rule was wrong, you recompute from the original data without asking the source again." },
+  { id: 'tbl-q60', topic: 'tbl-l12', q: "Where is deduplication usually done?", options: ["In the dashboard", "Never", "In the cluster policy", "Into silver"], answer: 3, exp: "Duplicates are removed on the way into silver so every later table benefits." },
 ];
 
 export const flashcards = [

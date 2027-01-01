@@ -46,6 +46,8 @@ Keep definitions in Git, deploy between environments and monitor runs.
 
 **Cost** comes from activity runs, data movement and data flow compute, so thousands of tiny copies add up.
 
+**Microsoft Fabric.** Microsoft calls Fabric Data Factory the next generation, and new features arrive there first. No retirement date for Azure Data Factory had been announced as of late 2026.
+
 ## Common mistakes
 
 - One pipeline per table instead of a parameterised one.
@@ -57,11 +59,11 @@ Explain linked service, dataset and pipeline.
 `;
 
 export const questions = [
-  { id: 'cld-q31', topic: 'cld-l07', q: "A linked service is?", options: ["One step", "A connection to a system", "A schedule", "A report"], answer: 1, exp: "Correct answer: A connection to a system." },
-  { id: 'cld-q32', topic: 'cld-l07', q: "To reach an on premises database use?", options: ["A self-hosted integration runtime", "A bigger dataset", "A trigger only", "DNS alone"], answer: 0, exp: "Correct answer: A self-hosted integration runtime." },
-  { id: 'cld-q33', topic: 'cld-l07', q: "One pipeline for many tables uses?", options: ["Parameters", "Copies of the pipeline", "Manual runs", "New subscriptions"], answer: 0, exp: "Correct answer: Parameters." },
-  { id: 'cld-q34', topic: 'cld-l07', q: "A trigger decides?", options: ["Column types", "Who pays", "Storage tiers", "When a pipeline runs"], answer: 3, exp: "Correct answer: When a pipeline runs." },
-  { id: 'cld-q35', topic: 'cld-l07', q: "Secrets should come from?", options: ["The pipeline name", "The dataset title", "Key Vault", "A comment"], answer: 2, exp: "Correct answer: Key Vault." },
+  { id: 'cld-q31', topic: 'cld-l07', q: "A linked service is?", options: ["One step", "A connection to a system", "A schedule", "A report"], answer: 1, exp: "It stores how to connect to a source or destination." },
+  { id: 'cld-q32', topic: 'cld-l07', q: "To reach an on premises database use?", options: ["A self-hosted integration runtime", "A bigger dataset", "A trigger only", "DNS alone"], answer: 0, exp: "The runtime inside your network can reach systems the cloud cannot." },
+  { id: 'cld-q33', topic: 'cld-l07', q: "One pipeline for many tables uses?", options: ["Parameters", "Copies of the pipeline", "Manual runs", "New subscriptions"], answer: 0, exp: "One definition is reused with different values." },
+  { id: 'cld-q34', topic: 'cld-l07', q: "A trigger decides?", options: ["Column types", "Who pays", "Storage tiers", "When a pipeline runs"], answer: 3, exp: "Triggers start runs by schedule or event." },
+  { id: 'cld-q35', topic: 'cld-l07', q: "Secrets should come from?", options: ["The pipeline name", "The dataset title", "Key Vault", "A comment"], answer: 2, exp: "Key Vault holds them so definitions contain no passwords." },
 ];
 
 export const flashcards = [

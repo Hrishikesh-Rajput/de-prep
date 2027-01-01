@@ -23,7 +23,7 @@ WHERE order_date = '{{ ds }}'
 
 Because runs can be repeated, each must replace its own period instead of appending.
 
-Check how your Airflow version and schedule type set the logical date; it differs between versions.
+**Airflow 3 changed the default.** A plain schedule such as @daily now uses a trigger timetable: the logical date is the moment the run fires. The run at midnight on 2 March has ds = 2 March and must read the day before. In Airflow 2 the same run had ds = 1 March. To keep the old meaning, use CronDataIntervalTimetable. The filter above assumes that interval style.
 
 ## 4. Going deeper: Concurrency during backfill
 
@@ -33,13 +33,13 @@ Run one past date first and check the result before launching a year. If each da
 
 ## 5. In more depth: Intervals in detail
 
-With a time-interval schedule, a run covers a window and starts after that window has ended, since the data is only complete then. A daily run for 1 March therefore executes just after midnight at the start of 2 March in that style of schedule.
+With an interval timetable, a run covers a window and starts after that window has ended, since the data is only complete then. A daily run for 1 March therefore executes just after midnight at the start of 2 March in that style of schedule.
 
-Newer versions allow different timetable styles, so check which one your DAG uses before writing date filters.
+Check which timetable your DAG uses before writing date filters. Airflow 3 also turns catchup off by default; Airflow 2 turned it on.
 
 Set the DAG's time zone deliberately. A run "per day" in UTC splits an Indian business day at 05:30.
 
-Besides time, runs can be started by the arrival of data: a task that produces a dataset or asset can trigger the DAG that consumes it, which avoids guessing how long the first one takes.
+Besides time, runs can be started by the arrival of data: a task that produces an asset (called a dataset in Airflow 2) can trigger the DAG that consumes it, which avoids guessing how long the first one takes.
 
 For a backfill, check that the code for old dates still works: source columns may not have existed then.
 

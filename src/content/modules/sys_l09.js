@@ -48,11 +48,11 @@ Ask how fresh and how exact.
 `;
 
 export const questions = [
-  { id: 'sys-q41', topic: 'sys-l09', q: "Which is built for fresh fast aggregation?", options: ["A CSV file", "An email server", "A real-time analytics store", "A cold archive"], answer: 2, exp: "Correct answer: A real-time analytics store." },
-  { id: 'sys-q42', topic: 'sys-l09', q: "Pre-aggregation trades?", options: ["Cost for errors", "Flexibility for cheaper queries", "Storage for nothing", "Speed for slowness"], answer: 1, exp: "Correct answer: Flexibility for cheaper queries." },
-  { id: 'sys-q43', topic: 'sys-l09', q: "Dashboards should show?", options: ["Age of the data", "Server passwords", "Raw offsets only", "Nothing"], answer: 0, exp: "Correct answer: Age of the data." },
-  { id: 'sys-q44', topic: 'sys-l09', q: "Late events require?", options: ["Ignoring time", "Deleting all", "A new company", "Updating results or a correction pass"], answer: 3, exp: "Correct answer: Updating results or a correction pass." },
-  { id: 'sys-q45', topic: 'sys-l09', q: "Small scale might use?", options: ["A huge cluster", "Three streams", "No store", "An ordinary database table"], answer: 3, exp: "Correct answer: An ordinary database table." },
+  { id: 'sys-q41', topic: 'sys-l09', q: "Which is built for fresh fast aggregation?", options: ["A CSV file", "An email server", "A real-time analytics store", "A cold archive"], answer: 2, exp: "Engines such as Druid, Pinot and ClickHouse target this." },
+  { id: 'sys-q42', topic: 'sys-l09', q: "Pre-aggregation trades?", options: ["Cost for errors", "Flexibility for cheaper queries", "Storage for nothing", "Speed for slowness"], answer: 1, exp: "Results are ready, but only for the questions chosen in advance." },
+  { id: 'sys-q43', topic: 'sys-l09', q: "Dashboards should show?", options: ["Age of the data", "Server passwords", "Raw offsets only", "Nothing"], answer: 0, exp: "Readers can then tell when the numbers are stale." },
+  { id: 'sys-q44', topic: 'sys-l09', q: "Late events require?", options: ["Ignoring time", "Deleting all", "A new company", "Updating results or a correction pass"], answer: 3, exp: "A window already reported may need to change." },
+  { id: 'sys-q45', topic: 'sys-l09', q: "Small scale might use?", options: ["A huge cluster", "Three streams", "No store", "An ordinary database table"], answer: 3, exp: "At low volume an indexed table is fast enough." },
 ];
 
 export const flashcards = [

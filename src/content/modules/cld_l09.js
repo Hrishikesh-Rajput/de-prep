@@ -46,11 +46,11 @@ Explain how the app gets the secret without a password.
 `;
 
 export const questions = [
-  { id: 'cld-q41', topic: 'cld-l09', q: "Apps should sign in with?", options: ["A password in code", "A shared login", "A managed identity", "No identity"], answer: 2, exp: "Correct answer: A managed identity." },
-  { id: 'cld-q42', topic: 'cld-l09', q: "Rotation means?", options: ["Spinning disks", "Changing secrets periodically", "Sorting keys", "Deleting vaults"], answer: 1, exp: "Correct answer: Changing secrets periodically." },
-  { id: 'cld-q43', topic: 'cld-l09', q: "Access to secrets is?", options: ["Logged", "Invisible", "Public", "Free for all"], answer: 0, exp: "Correct answer: Logged." },
-  { id: 'cld-q44', topic: 'cld-l09', q: "Separate vaults for?", options: ["Each column", "Each row", "Every query", "Test and production"], answer: 3, exp: "Correct answer: Test and production." },
-  { id: 'cld-q45', topic: 'cld-l09', q: "A leaked key should be?", options: ["Kept", "Renamed only", "Emailed", "Replaced"], answer: 3, exp: "Correct answer: Replaced." },
+  { id: 'cld-q41', topic: 'cld-l09', q: "Apps should sign in with?", options: ["A password in code", "A shared login", "A managed identity", "No identity"], answer: 2, exp: "The platform proves the identity, so there is no password to store." },
+  { id: 'cld-q42', topic: 'cld-l09', q: "Rotation means?", options: ["Spinning disks", "Changing secrets periodically", "Sorting keys", "Deleting vaults"], answer: 1, exp: "A value used for a long time has more chances to leak." },
+  { id: 'cld-q43', topic: 'cld-l09', q: "Access to secrets is?", options: ["Logged", "Invisible", "Public", "Free for all"], answer: 0, exp: "Access records show who read a secret and when." },
+  { id: 'cld-q44', topic: 'cld-l09', q: "Separate vaults for?", options: ["Each column", "Each row", "Every query", "Test and production"], answer: 3, exp: "A problem in test then cannot expose production." },
+  { id: 'cld-q45', topic: 'cld-l09', q: "A leaked key should be?", options: ["Kept", "Renamed only", "Emailed", "Replaced"], answer: 3, exp: "It may already have been copied, so removing it is not enough." },
 ];
 
 export const flashcards = [

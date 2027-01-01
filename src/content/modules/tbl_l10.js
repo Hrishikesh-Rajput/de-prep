@@ -54,11 +54,11 @@ Name the three levels and one managed against external difference.
 `;
 
 export const questions = [
-  { id: 'tbl-q46', topic: 'tbl-l10', q: "Unity Catalog table names have?", options: ["One level", "Five levels", "Three levels", "No levels"], answer: 2, exp: "Correct answer: Three levels." },
-  { id: 'tbl-q47', topic: 'tbl-l10', q: "To read a table you also need?", options: ["Owner of the cloud", "USE CATALOG and USE SCHEMA", "A new cluster", "Nothing else"], answer: 1, exp: "Correct answer: USE CATALOG and USE SCHEMA." },
-  { id: 'tbl-q48', topic: 'tbl-l10', q: "Dropping an external table?", options: ["Leaves the files", "Deletes the files at once", "Deletes the catalog", "Deletes users"], answer: 0, exp: "Correct answer: Leaves the files." },
-  { id: 'tbl-q49', topic: 'tbl-l10', q: "Best grantee?", options: ["A group", "Each person separately", "Everyone", "Nobody"], answer: 0, exp: "Correct answer: A group." },
-  { id: 'tbl-q50', topic: 'tbl-l10', q: "A volume is for?", options: ["Rows", "Passwords", "Clusters", "Files that are not tables"], answer: 3, exp: "Correct answer: Files that are not tables." },
+  { id: 'tbl-q46', topic: 'tbl-l10', q: "Unity Catalog table names have?", options: ["One level", "Five levels", "Three levels", "No levels"], answer: 2, exp: "Names are catalog.schema.table." },
+  { id: 'tbl-q47', topic: 'tbl-l10', q: "To read a table you also need?", options: ["Owner of the cloud", "USE CATALOG and USE SCHEMA", "A new cluster", "Nothing else"], answer: 1, exp: "Without permission to use the parent catalog and schema, a table grant cannot take effect." },
+  { id: 'tbl-q48', topic: 'tbl-l10', q: "Dropping an external table?", options: ["Leaves the files", "Deletes the files at once", "Deletes the catalog", "Deletes users"], answer: 0, exp: "Databricks does not own the files of an external table, so they stay." },
+  { id: 'tbl-q49', topic: 'tbl-l10', q: "Best grantee?", options: ["A group", "Each person separately", "Everyone", "Nobody"], answer: 0, exp: "Granting to a group means joining and leaving are handled in one place." },
+  { id: 'tbl-q50', topic: 'tbl-l10', q: "A volume is for?", options: ["Rows", "Passwords", "Clusters", "Files that are not tables"], answer: 3, exp: "Volumes govern access to files such as images, CSV or JSON." },
 ];
 
 export const flashcards = [

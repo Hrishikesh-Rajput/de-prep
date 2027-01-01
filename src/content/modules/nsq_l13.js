@@ -48,11 +48,11 @@ Give a query each method handles best.
 `;
 
 export const questions = [
-  { id: 'nsq-q61', topic: 'nsq-l13', q: "An inverted index maps?", options: ["Documents to users", "Rows to disks", "Keys to passwords", "Words to documents"], answer: 3, exp: "Correct answer: Words to documents." },
-  { id: 'nsq-q62', topic: 'nsq-l13', q: "An embedding is?", options: ["A backup", "A primary key", "A list of numbers representing meaning", "A CSV header"], answer: 2, exp: "Correct answer: A list of numbers representing meaning." },
-  { id: 'nsq-q63', topic: 'nsq-l13', q: "Approximate search trades?", options: ["Speed for nothing", "Some accuracy for speed", "Storage for errors", "All results"], answer: 1, exp: "Correct answer: Some accuracy for speed." },
-  { id: 'nsq-q64', topic: 'nsq-l13', q: "Exact product code lookup suits?", options: ["Keyword search", "Only vectors", "Graph walk", "A dashboard"], answer: 0, exp: "Correct answer: Keyword search." },
-  { id: 'nsq-q65', topic: 'nsq-l13', q: "The search index should be?", options: ["Rebuildable from the source", "The only copy", "Edited by hand", "Never updated"], answer: 0, exp: "Correct answer: Rebuildable from the source." },
+  { id: 'nsq-q61', topic: 'nsq-l13', q: "An inverted index maps?", options: ["Documents to users", "Rows to disks", "Keys to passwords", "Words to documents"], answer: 3, exp: "It lists, for each word, where the word appears." },
+  { id: 'nsq-q62', topic: 'nsq-l13', q: "An embedding is?", options: ["A backup", "A primary key", "A list of numbers representing meaning", "A CSV header"], answer: 2, exp: "Texts with similar meaning get nearby numbers." },
+  { id: 'nsq-q63', topic: 'nsq-l13', q: "Approximate search trades?", options: ["Speed for nothing", "Some accuracy for speed", "Storage for errors", "All results"], answer: 1, exp: "It checks a promising subset, so it may miss the true nearest." },
+  { id: 'nsq-q64', topic: 'nsq-l13', q: "Exact product code lookup suits?", options: ["Keyword search", "Only vectors", "Graph walk", "A dashboard"], answer: 0, exp: "An exact code must match exactly, not approximately." },
+  { id: 'nsq-q65', topic: 'nsq-l13', q: "The search index should be?", options: ["Rebuildable from the source", "The only copy", "Edited by hand", "Never updated"], answer: 0, exp: "It is a derived copy that may need rebuilding." },
 ];
 
 export const flashcards = [

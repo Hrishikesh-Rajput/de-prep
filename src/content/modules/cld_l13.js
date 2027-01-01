@@ -51,11 +51,11 @@ Tie the strategy to RTO and cost.
 `;
 
 export const questions = [
-  { id: 'cld-q61', topic: 'cld-l13', q: "RPO measures?", options: ["Query speed", "Team size", "Storage tier", "Acceptable data loss"], answer: 3, exp: "Correct answer: Acceptable data loss." },
-  { id: 'cld-q62', topic: 'cld-l13', q: "Replication protects against deletion?", options: ["Yes always", "Only on Mondays", "No, it copies the deletion", "It prevents SQL"], answer: 2, exp: "Correct answer: No, it copies the deletion." },
-  { id: 'cld-q63', topic: 'cld-l13', q: "Cheapest strategy?", options: ["Two active regions", "Backup and restore", "Warm standby", "Triple active"], answer: 1, exp: "Correct answer: Backup and restore." },
-  { id: 'cld-q64', topic: 'cld-l13', q: "Across zones guards against?", options: ["A facility failing", "A deleted table", "A wrong formula", "Expired passwords"], answer: 0, exp: "Correct answer: A facility failing." },
-  { id: 'cld-q65', topic: 'cld-l13', q: "A recovery plan must be?", options: ["Tested", "Secret from all", "Written once and forgotten", "Free"], answer: 0, exp: "Correct answer: Tested." },
+  { id: 'cld-q61', topic: 'cld-l13', q: "RPO measures?", options: ["Query speed", "Team size", "Storage tier", "Acceptable data loss"], answer: 3, exp: "It says how much recent data may be missing after recovery." },
+  { id: 'cld-q62', topic: 'cld-l13', q: "Replication protects against deletion?", options: ["Yes always", "Only on Mondays", "No, it copies the deletion", "It prevents SQL"], answer: 2, exp: "The replica faithfully repeats the delete." },
+  { id: 'cld-q63', topic: 'cld-l13', q: "Cheapest strategy?", options: ["Two active regions", "Backup and restore", "Warm standby", "Triple active"], answer: 1, exp: "Nothing runs in the second place until you need it, so it costs little." },
+  { id: 'cld-q64', topic: 'cld-l13', q: "Across zones guards against?", options: ["A facility failing", "A deleted table", "A wrong formula", "Expired passwords"], answer: 0, exp: "Zones are separate facilities within a region." },
+  { id: 'cld-q65', topic: 'cld-l13', q: "A recovery plan must be?", options: ["Tested", "Secret from all", "Written once and forgotten", "Free"], answer: 0, exp: "Only a rehearsal shows what is missing and how long it takes." },
 ];
 
 export const flashcards = [

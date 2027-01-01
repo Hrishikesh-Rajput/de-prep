@@ -52,11 +52,11 @@ Name the reader for each store.
 `;
 
 export const questions = [
-  { id: 'sys-q31', topic: 'sys-l07', q: "Cheap large history suits?", options: ["A cache", "Object storage", "A transaction log only", "Memory"], answer: 1, exp: "Correct answer: Object storage." },
-  { id: 'sys-q32', topic: 'sys-l07', q: "Analytical SQL suits?", options: ["A warehouse or lakehouse", "A cart cache", "A DNS server", "A queue"], answer: 0, exp: "Correct answer: A warehouse or lakehouse." },
-  { id: 'sys-q33', topic: 'sys-l07', q: "Copies should be?", options: ["Rebuildable from the owner", "Edited separately", "Permanent truths", "Untracked"], answer: 0, exp: "Correct answer: Rebuildable from the owner." },
-  { id: 'sys-q34', topic: 'sys-l07', q: "Keeping all history in the app database?", options: ["Speeds it", "Is free", "Is required", "Slows the application"], answer: 3, exp: "Correct answer: Slows the application." },
-  { id: 'sys-q35', topic: 'sys-l07', q: "Hot data means?", options: ["Overheated disks", "Encrypted", "Used often and recently", "Deleted"], answer: 2, exp: "Correct answer: Used often and recently." },
+  { id: 'sys-q31', topic: 'sys-l07', q: "Cheap large history suits?", options: ["A cache", "Object storage", "A transaction log only", "Memory"], answer: 1, exp: "It is cheap per terabyte and holds any format." },
+  { id: 'sys-q32', topic: 'sys-l07', q: "Analytical SQL suits?", options: ["A warehouse or lakehouse", "A cart cache", "A DNS server", "A queue"], answer: 0, exp: "Both are built to scan and aggregate large tables." },
+  { id: 'sys-q33', topic: 'sys-l07', q: "Copies should be?", options: ["Rebuildable from the owner", "Edited separately", "Permanent truths", "Untracked"], answer: 0, exp: "If a copy is wrong or lost, reload it from the owner." },
+  { id: 'sys-q34', topic: 'sys-l07', q: "Keeping all history in the app database?", options: ["Speeds it", "Is free", "Is required", "Slows the application"], answer: 3, exp: "Large scans and growth compete with live transactions." },
+  { id: 'sys-q35', topic: 'sys-l07', q: "Hot data means?", options: ["Overheated disks", "Encrypted", "Used often and recently", "Deleted"], answer: 2, exp: "Hot data is read often, so it sits in faster storage." },
 ];
 
 export const flashcards = [

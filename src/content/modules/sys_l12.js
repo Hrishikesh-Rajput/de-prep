@@ -55,11 +55,11 @@ Fail one box of your diagram and talk through it.
 `;
 
 export const questions = [
-  { id: 'sys-q56', topic: 'sys-l12', q: "A circuit breaker does what?", options: ["Cuts power", "Deletes data", "Stops calls to a failing service for a while", "Adds retries for ever"], answer: 2, exp: "Correct answer: Stops calls to a failing service for a while." },
-  { id: 'sys-q57', topic: 'sys-l12', q: "Unlimited retries cause?", options: ["Safety", "Faster recovery", "Cascading overload", "No load"], answer: 2, exp: "Correct answer: Cascading overload." },
-  { id: 'sys-q58', topic: 'sys-l12', q: "Graceful degradation?", options: ["Total shutdown", "Reduced service instead of failure", "Slower logging", "Data loss always"], answer: 1, exp: "Correct answer: Reduced service instead of failure." },
-  { id: 'sys-q59', topic: 'sys-l12', q: "Repeat safely with?", options: ["An idempotency key", "A random id each try", "No id", "Longer names"], answer: 0, exp: "Correct answer: An idempotency key." },
-  { id: 'sys-q60', topic: 'sys-l12', q: "Every remote call needs?", options: ["A dashboard", "A new table", "A partition", "A timeout"], answer: 3, exp: "Correct answer: A timeout." },
+  { id: 'sys-q56', topic: 'sys-l12', q: "A circuit breaker does what?", options: ["Cuts power", "Deletes data", "Stops calls to a failing service for a while", "Adds retries for ever"], answer: 2, exp: "It gives the failing service time and frees your workers." },
+  { id: 'sys-q57', topic: 'sys-l12', q: "Unlimited retries cause?", options: ["Safety", "Faster recovery", "Cascading overload", "No load"], answer: 2, exp: "Retries multiply traffic on a service already struggling." },
+  { id: 'sys-q58', topic: 'sys-l12', q: "Graceful degradation?", options: ["Total shutdown", "Reduced service instead of failure", "Slower logging", "Data loss always"], answer: 1, exp: "Users still get the core function." },
+  { id: 'sys-q59', topic: 'sys-l12', q: "Repeat safely with?", options: ["An idempotency key", "A random id each try", "No id", "Longer names"], answer: 0, exp: "The receiver recognises the repeat and does it once." },
+  { id: 'sys-q60', topic: 'sys-l12', q: "Every remote call needs?", options: ["A dashboard", "A new table", "A partition", "A timeout"], answer: 3, exp: "Without one, a hung call holds a worker indefinitely." },
 ];
 
 export const flashcards = [

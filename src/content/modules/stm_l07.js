@@ -48,11 +48,11 @@ Walk through losing one broker, then two.
 `;
 
 export const questions = [
-  { id: 'stm-q31', topic: 'stm-l07', q: "Writes go to?", options: ["Any follower", "The leader", "The consumer", "Every broker separately"], answer: 1, exp: "Correct answer: The leader." },
-  { id: 'stm-q32', topic: 'stm-l07', q: "RF 3, min ISR 2, one broker down?", options: ["Writes continue", "All stops", "Data is lost", "Topic deleted"], answer: 0, exp: "Correct answer: Writes continue." },
-  { id: 'stm-q33', topic: 'stm-l07', q: "Two of three down with that setup?", options: ["Writes with acks=all are refused", "Writes continue safely", "Data doubles", "Nothing changes"], answer: 0, exp: "Correct answer: Writes with acks=all are refused." },
-  { id: 'stm-q34', topic: 'stm-l07', q: "Unclean leader election risks?", options: ["Slower reads only", "Extra copies", "Better order", "Losing messages"], answer: 3, exp: "Correct answer: Losing messages." },
-  { id: 'stm-q35', topic: 'stm-l07', q: "Replication factor 1 means?", options: ["Three copies", "Automatic backup", "No extra copy", "Exactly once"], answer: 2, exp: "Correct answer: No extra copy." },
+  { id: 'stm-q31', topic: 'stm-l07', q: "Writes go to?", options: ["Any follower", "The leader", "The consumer", "Every broker separately"], answer: 1, exp: "Producers write to the leader and followers copy from it." },
+  { id: 'stm-q32', topic: 'stm-l07', q: "RF 3, min ISR 2, one broker down?", options: ["Writes continue", "All stops", "Data is lost", "Topic deleted"], answer: 0, exp: "Two copies remain, which meets the minimum." },
+  { id: 'stm-q33', topic: 'stm-l07', q: "Two of three down with that setup?", options: ["Writes with acks=all are refused", "Writes continue safely", "Data doubles", "Nothing changes"], answer: 0, exp: "Only one copy is in sync, below the minimum, so writes are rejected." },
+  { id: 'stm-q34', topic: 'stm-l07', q: "Unclean leader election risks?", options: ["Slower reads only", "Extra copies", "Better order", "Losing messages"], answer: 3, exp: "The new leader may lack messages the old one had." },
+  { id: 'stm-q35', topic: 'stm-l07', q: "Replication factor 1 means?", options: ["Three copies", "Automatic backup", "No extra copy", "Exactly once"], answer: 2, exp: "Losing that broker loses the partition's only copy." },
 ];
 
 export const flashcards = [

@@ -56,11 +56,11 @@ Name the cheapest test that catches the most.
 `;
 
 export const questions = [
-  { id: 'air-q41', topic: 'air-l09', q: "Cheapest valuable test?", options: ["A year of backfill", "Load testing production", "All DAG files import", "Reading logs by hand"], answer: 2, exp: "Correct answer: All DAG files import." },
-  { id: 'air-q42', topic: 'air-l09', q: "dag.test() does what?", options: ["Deploys it", "Runs the DAG locally in one process", "Deletes runs", "Creates users"], answer: 1, exp: "Correct answer: Runs the DAG locally in one process." },
-  { id: 'air-q43', topic: 'air-l09', q: "Business logic is best tested?", options: ["As normal functions", "Only in production", "In XCom", "By screenshots"], answer: 0, exp: "Correct answer: As normal functions." },
-  { id: 'air-q44', topic: 'air-l09', q: "CI should fail on?", options: ["A new comment", "A green test", "A short name", "Any DAG import error"], answer: 3, exp: "Correct answer: Any DAG import error." },
-  { id: 'air-q45', topic: 'air-l09', q: "Tests should write to?", options: ["Production", "The source system", "Nowhere and assert nothing", "A test environment"], answer: 3, exp: "Correct answer: A test environment." },
+  { id: 'air-q41', topic: 'air-l09', q: "Cheapest valuable test?", options: ["A year of backfill", "Load testing production", "All DAG files import", "Reading logs by hand"], answer: 2, exp: "It is quick and catches errors that would hide the whole DAG." },
+  { id: 'air-q42', topic: 'air-l09', q: "dag.test() does what?", options: ["Deploys it", "Runs the DAG locally in one process", "Deletes runs", "Creates users"], answer: 1, exp: "It executes the tasks in order in your process, which makes debugging easy." },
+  { id: 'air-q43', topic: 'air-l09', q: "Business logic is best tested?", options: ["As normal functions", "Only in production", "In XCom", "By screenshots"], answer: 0, exp: "Plain functions can be tested quickly without Airflow." },
+  { id: 'air-q44', topic: 'air-l09', q: "CI should fail on?", options: ["A new comment", "A green test", "A short name", "Any DAG import error"], answer: 3, exp: "A DAG that cannot be imported will not run at all." },
+  { id: 'air-q45', topic: 'air-l09', q: "Tests should write to?", options: ["Production", "The source system", "Nowhere and assert nothing", "A test environment"], answer: 3, exp: "Tests must never change real data." },
 ];
 
 export const flashcards = [

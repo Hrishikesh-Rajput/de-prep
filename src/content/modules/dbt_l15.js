@@ -46,11 +46,11 @@ Give one use and its main risk.
 `;
 
 export const questions = [
-  { id: 'dbt-q71', topic: 'dbt-l15', q: "Reverse ETL moves data?", options: ["From tools to warehouse only", "Between laptops", "Into Git", "From warehouse to operational tools"], answer: 3, exp: "Correct answer: From warehouse to operational tools." },
-  { id: 'dbt-q72', topic: 'dbt-l15', q: "Send?", options: ["Everything every minute", "Nothing", "Only changed records", "Passwords"], answer: 2, exp: "Correct answer: Only changed records." },
-  { id: 'dbt-q73', topic: 'dbt-l15', q: "Destination APIs often have?", options: ["No errors", "Infinite speed", "Rate limits", "No fields"], answer: 2, exp: "Correct answer: Rate limits." },
-  { id: 'dbt-q74', topic: 'dbt-l15', q: "Who wins on a shared field must be?", options: ["Random", "Decided in advance", "The last click always", "Ignored"], answer: 1, exp: "Correct answer: Decided in advance." },
-  { id: 'dbt-q75', topic: 'dbt-l15', q: "Privacy rule?", options: ["Send the minimum", "Send all columns", "Publish openly", "Skip review"], answer: 0, exp: "Correct answer: Send the minimum." },
+  { id: 'dbt-q71', topic: 'dbt-l15', q: "Reverse ETL moves data?", options: ["From tools to warehouse only", "Between laptops", "Into Git", "From warehouse to operational tools"], answer: 3, exp: "It sends modeled results back to the systems people work in." },
+  { id: 'dbt-q72', topic: 'dbt-l15', q: "Send?", options: ["Everything every minute", "Nothing", "Only changed records", "Passwords"], answer: 2, exp: "Sending only differences saves API calls and time." },
+  { id: 'dbt-q73', topic: 'dbt-l15', q: "Destination APIs often have?", options: ["No errors", "Infinite speed", "Rate limits", "No fields"], answer: 2, exp: "APIs cap how many requests you may send in a period." },
+  { id: 'dbt-q74', topic: 'dbt-l15', q: "Who wins on a shared field must be?", options: ["Random", "Decided in advance", "The last click always", "Ignored"], answer: 1, exp: "Otherwise two systems keep overwriting each other." },
+  { id: 'dbt-q75', topic: 'dbt-l15', q: "Privacy rule?", options: ["Send the minimum", "Send all columns", "Publish openly", "Skip review"], answer: 0, exp: "Each extra copy widens who can see the data." },
 ];
 
 export const flashcards = [

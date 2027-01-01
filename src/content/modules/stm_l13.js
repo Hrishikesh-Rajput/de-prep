@@ -21,7 +21,7 @@ Retention, consumer position, at least once delivery and ordering within a parti
 
 ## 3. Kafka compatibility
 
-Event Hubs offers a Kafka compatible endpoint, so many Kafka clients work with configuration changes. Not every Kafka feature is available.
+Event Hubs offers a Kafka compatible endpoint on the Standard tier and higher, not on Basic, so many Kafka clients work with configuration changes. Not every Kafka feature is available.
 
 ## 4. Choosing
 
@@ -50,11 +50,11 @@ Map Kafka words to one cloud service.
 `;
 
 export const questions = [
-  { id: 'stm-q61', topic: 'stm-l13', q: "Azure's event stream service?", options: ["Kinesis", "Pub/Sub", "S3", "Event Hubs"], answer: 3, exp: "Correct answer: Event Hubs." },
-  { id: 'stm-q62', topic: 'stm-l13', q: "Kinesis scales by?", options: ["Warehouses", "Slots", "Shards", "Volumes"], answer: 2, exp: "Correct answer: Shards." },
-  { id: 'stm-q63', topic: 'stm-l13', q: "Event Hubs can be used by?", options: ["Only Excel", "Many Kafka clients", "No client", "Only AWS tools"], answer: 1, exp: "Correct answer: Many Kafka clients." },
-  { id: 'stm-q64', topic: 'stm-l13', q: "Exceeding a quota causes?", options: ["Throttling", "More retention", "Free capacity", "Schema change"], answer: 0, exp: "Correct answer: Throttling." },
-  { id: 'stm-q65', topic: 'stm-l13', q: "All three usually give?", options: ["At least once delivery", "Global ordering always", "No retention", "No consumers"], answer: 0, exp: "Correct answer: At least once delivery." },
+  { id: 'stm-q61', topic: 'stm-l13', q: "Azure's event stream service?", options: ["Kinesis", "Pub/Sub", "S3", "Event Hubs"], answer: 3, exp: "Event Hubs is Azure's managed event stream." },
+  { id: 'stm-q62', topic: 'stm-l13', q: "Kinesis scales by?", options: ["Warehouses", "Slots", "Shards", "Volumes"], answer: 2, exp: "A shard is the unit of capacity in Kinesis Data Streams." },
+  { id: 'stm-q63', topic: 'stm-l13', q: "Event Hubs can be used by?", options: ["Only Excel", "Many Kafka clients", "No client", "Only AWS tools"], answer: 1, exp: "It exposes a Kafka compatible endpoint on Standard tier and higher." },
+  { id: 'stm-q64', topic: 'stm-l13', q: "Exceeding a quota causes?", options: ["Throttling", "More retention", "Free capacity", "Schema change"], answer: 0, exp: "Requests above the limit are slowed or rejected." },
+  { id: 'stm-q65', topic: 'stm-l13', q: "All three usually give?", options: ["At least once delivery", "Global ordering always", "No retention", "No consumers"], answer: 0, exp: "Each may redeliver a message, so consumers must cope." },
 ];
 
 export const flashcards = [

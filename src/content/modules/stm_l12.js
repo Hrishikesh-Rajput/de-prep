@@ -53,11 +53,11 @@ Say when you would pick each engine.
 `;
 
 export const questions = [
-  { id: 'stm-q56', topic: 'stm-l12', q: "Flink is designed around?", options: ["Nightly batches only", "Spreadsheets", "Streams of events", "Static files only"], answer: 2, exp: "Correct answer: Streams of events." },
-  { id: 'stm-q57', topic: 'stm-l12', q: "A savepoint is used to?", options: ["Delete state", "Create topics", "Upgrade and resume a job", "Draw charts"], answer: 2, exp: "Correct answer: Upgrade and resume a job." },
-  { id: 'stm-q58', topic: 'stm-l12', q: "Who runs the operators?", options: ["The browser", "Task managers", "The registry", "The consumer group only"], answer: 1, exp: "Correct answer: Task managers." },
-  { id: 'stm-q59', topic: 'stm-l12', q: "Pick Flink when?", options: ["Very low latency is needed", "Daily reports suffice", "No state is needed", "Data never moves"], answer: 0, exp: "Correct answer: Very low latency is needed." },
-  { id: 'stm-q60', topic: 'stm-l12', q: "TUMBLE creates?", options: ["Sliding sessions", "Random groups", "Partitions", "Fixed non overlapping windows"], answer: 3, exp: "Correct answer: Fixed non overlapping windows." },
+  { id: 'stm-q56', topic: 'stm-l12', q: "Flink is designed around?", options: ["Nightly batches only", "Spreadsheets", "Streams of events", "Static files only"], answer: 2, exp: "It processes events as they arrive, with state and event time." },
+  { id: 'stm-q57', topic: 'stm-l12', q: "A savepoint is used to?", options: ["Delete state", "Create topics", "Upgrade and resume a job", "Draw charts"], answer: 2, exp: "A savepoint captures state so a changed job can continue." },
+  { id: 'stm-q58', topic: 'stm-l12', q: "Who runs the operators?", options: ["The browser", "Task managers", "The registry", "The consumer group only"], answer: 1, exp: "Task managers execute the operators; the job manager coordinates." },
+  { id: 'stm-q59', topic: 'stm-l12', q: "Pick Flink when?", options: ["Very low latency is needed", "Daily reports suffice", "No state is needed", "Data never moves"], answer: 0, exp: "When results are needed in seconds or less, its design helps." },
+  { id: 'stm-q60', topic: 'stm-l12', q: "TUMBLE creates?", options: ["Sliding sessions", "Random groups", "Partitions", "Fixed non overlapping windows"], answer: 3, exp: "Tumbling windows have a fixed size and do not overlap." },
 ];
 
 export const flashcards = [

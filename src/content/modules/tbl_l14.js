@@ -9,7 +9,7 @@ Bronze, silver and gold defined in one place.
 
 ## 1. Name
 
-Known as Delta Live Tables, now part of Lakeflow as declarative pipelines. Check current documentation for names.
+This was Delta Live Tables. Databricks now calls it Lakeflow Declarative Pipelines (also written Lakeflow Spark Declarative Pipelines). Old code and articles still say DLT.
 
 ## 2. Style
 
@@ -48,11 +48,11 @@ Compare declaring tables with scheduling notebooks.
 `;
 
 export const questions = [
-  { id: 'tbl-q66', topic: 'tbl-l14', q: "In a declarative pipeline, who works out the order?", options: ["You, by file name", "The browser", "Nobody", "The platform from dependencies"], answer: 3, exp: "Correct answer: The platform from dependencies." },
-  { id: 'tbl-q67', topic: 'tbl-l14', q: "A streaming table processes?", options: ["Everything always", "Nothing", "New data incrementally", "Only deletes"], answer: 2, exp: "Correct answer: New data incrementally." },
-  { id: 'tbl-q68', topic: 'tbl-l14', q: "An expectation can?", options: ["Only print colours", "Warn, drop or fail", "Change prices", "Create users"], answer: 1, exp: "Correct answer: Warn, drop or fail." },
-  { id: 'tbl-q69', topic: 'tbl-l14', q: "Former name?", options: ["Delta Time Travel", "Delta Live Tables", "Auto Vacuum", "Unity Runtime"], answer: 1, exp: "Correct answer: Delta Live Tables." },
-  { id: 'tbl-q70', topic: 'tbl-l14', q: "A cost of this style?", options: ["Less control and platform specific code", "No SQL", "No tables", "No monitoring"], answer: 0, exp: "Correct answer: Less control and platform specific code." },
+  { id: 'tbl-q66', topic: 'tbl-l14', q: "In a declarative pipeline, who works out the order?", options: ["You, by file name", "The browser", "Nobody", "The platform from dependencies"], answer: 3, exp: "The dependencies are read from the table definitions." },
+  { id: 'tbl-q67', topic: 'tbl-l14', q: "A streaming table processes?", options: ["Everything always", "Nothing", "New data incrementally", "Only deletes"], answer: 2, exp: "A streaming table processes only rows that have newly arrived." },
+  { id: 'tbl-q68', topic: 'tbl-l14', q: "An expectation can?", options: ["Only print colours", "Warn, drop or fail", "Change prices", "Create users"], answer: 1, exp: "Each rule chooses whether to record, discard or stop." },
+  { id: 'tbl-q69', topic: 'tbl-l14', q: "Former name?", options: ["Delta Time Travel", "Delta Live Tables", "Auto Vacuum", "Unity Runtime"], answer: 1, exp: "Delta Live Tables was renamed as part of Lakeflow." },
+  { id: 'tbl-q70', topic: 'tbl-l14', q: "A cost of this style?", options: ["Less control and platform specific code", "No SQL", "No tables", "No monitoring"], answer: 0, exp: "You write less orchestration, but depend on how the platform does it." },
 ];
 
 export const flashcards = [

@@ -52,11 +52,11 @@ Describe the life of one rejected row.
 `;
 
 export const questions = [
-  { id: 'dbt-q56', topic: 'dbt-l12', q: "A quarantine row should keep?", options: ["Only a count", "A password", "The original data and reason", "Nothing"], answer: 2, exp: "Correct answer: The original data and reason." },
-  { id: 'dbt-q57', topic: 'dbt-l12', q: "When should the whole load fail?", options: ["One row is odd always", "Never", "Rejects exceed a threshold", "On Mondays"], answer: 2, exp: "Correct answer: Rejects exceed a threshold." },
-  { id: 'dbt-q58', topic: 'dbt-l12', q: "After fixing the cause?", options: ["Type them into the report", "Replay the rows through the same code", "Delete them", "Ignore them"], answer: 1, exp: "Correct answer: Replay the rows through the same code." },
-  { id: 'dbt-q59', topic: 'dbt-l12', q: "Hand editing the final table?", options: ["Is lost on rebuild", "Is best practice", "Is idempotent", "Is required"], answer: 0, exp: "Correct answer: Is lost on rebuild." },
-  { id: 'dbt-q60', topic: 'dbt-l12', q: "Rejects with no owner?", options: ["Fix themselves", "Improve quality", "Cost nothing", "Pile up unnoticed"], answer: 3, exp: "Correct answer: Pile up unnoticed." },
+  { id: 'dbt-q56', topic: 'dbt-l12', q: "A quarantine row should keep?", options: ["Only a count", "A password", "The original data and reason", "Nothing"], answer: 2, exp: "Without the row and the reason you cannot fix or replay it." },
+  { id: 'dbt-q57', topic: 'dbt-l12', q: "When should the whole load fail?", options: ["One row is odd always", "Never", "Rejects exceed a threshold", "On Mondays"], answer: 2, exp: "Many rejects suggest something systematic, so publishing would mislead." },
+  { id: 'dbt-q58', topic: 'dbt-l12', q: "After fixing the cause?", options: ["Type them into the report", "Replay the rows through the same code", "Delete them", "Ignore them"], answer: 1, exp: "Using the same code applies the same rules as every other row." },
+  { id: 'dbt-q59', topic: 'dbt-l12', q: "Hand editing the final table?", options: ["Is lost on rebuild", "Is best practice", "Is idempotent", "Is required"], answer: 0, exp: "A rebuild from source recreates the table and overwrites hand edits." },
+  { id: 'dbt-q60', topic: 'dbt-l12', q: "Rejects with no owner?", options: ["Fix themselves", "Improve quality", "Cost nothing", "Pile up unnoticed"], answer: 3, exp: "If nobody reviews them, the data is lost in practice." },
 ];
 
 export const flashcards = [

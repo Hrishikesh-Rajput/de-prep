@@ -54,11 +54,11 @@ Practise aloud with a timer.
 `;
 
 export const questions = [
-  { id: 'sys-q61', topic: 'sys-l13', q: "First step?", options: ["Name Kafka", "Draw servers", "Write code", "Clarify requirements"], answer: 3, exp: "Correct answer: Clarify requirements." },
-  { id: 'sys-q62', topic: 'sys-l13', q: "Which is often forgotten?", options: ["The greeting", "The company name", "Failure handling", "The font"], answer: 2, exp: "Correct answer: Failure handling." },
-  { id: 'sys-q63', topic: 'sys-l13', q: "State assumptions to?", options: ["Hide gaps", "Let the interviewer correct them", "Waste time", "Avoid design"], answer: 1, exp: "Correct answer: Let the interviewer correct them." },
-  { id: 'sys-q64', topic: 'sys-l13', q: "Near the end?", options: ["Summarise and name an improvement", "Stop abruptly", "Start again", "Delete the sketch"], answer: 0, exp: "Correct answer: Summarise and name an improvement." },
-  { id: 'sys-q65', topic: 'sys-l13', q: "Trade-offs show?", options: ["Judgement", "Indecision", "Lack of knowledge", "Nothing"], answer: 0, exp: "Correct answer: Judgement." },
+  { id: 'sys-q61', topic: 'sys-l13', q: "First step?", options: ["Name Kafka", "Draw servers", "Write code", "Clarify requirements"], answer: 3, exp: "The design depends on the answers." },
+  { id: 'sys-q62', topic: 'sys-l13', q: "Which is often forgotten?", options: ["The greeting", "The company name", "Failure handling", "The font"], answer: 2, exp: "Candidates often describe only the path where everything works." },
+  { id: 'sys-q63', topic: 'sys-l13', q: "State assumptions to?", options: ["Hide gaps", "Let the interviewer correct them", "Waste time", "Avoid design"], answer: 1, exp: "A wrong assumption is corrected early rather than at the end." },
+  { id: 'sys-q64', topic: 'sys-l13', q: "Near the end?", options: ["Summarise and name an improvement", "Stop abruptly", "Start again", "Delete the sketch"], answer: 0, exp: "It shows you can judge your own design." },
+  { id: 'sys-q65', topic: 'sys-l13', q: "Trade-offs show?", options: ["Judgement", "Indecision", "Lack of knowledge", "Nothing"], answer: 0, exp: "Naming what you gave up shows why you chose." },
 ];
 
 export const flashcards = [

@@ -56,11 +56,11 @@ Explain why the join was skipped.
 `;
 
 export const questions = [
-  { id: 'air-q21', topic: 'air-l05', q: "a >> [b, c] means?", options: ["a runs after b", "b and c run after a", "Only b runs", "c runs first"], answer: 1, exp: "Correct answer: b and c run after a." },
-  { id: 'air-q22', topic: 'air-l05', q: "A branch task returns?", options: ["The id of the path to follow", "A database", "A schedule", "Nothing ever"], answer: 0, exp: "Correct answer: The id of the path to follow." },
-  { id: 'air-q23', topic: 'air-l05', q: "The other branch is?", options: ["Failed", "Run twice", "Deleted", "Skipped"], answer: 3, exp: "Correct answer: Skipped." },
-  { id: 'air-q24', topic: 'air-l05', q: "A join after branches needs?", options: ["No rule ever", "A second DAG", "A suitable trigger rule", "A bigger worker"], answer: 2, exp: "Correct answer: A suitable trigger rule." },
-  { id: 'air-q25', topic: 'air-l05', q: "Teardown tasks help to?", options: ["Create users", "Change dates", "Clean up even after failure", "Skip tests"], answer: 2, exp: "Correct answer: Clean up even after failure." },
+  { id: 'air-q21', topic: 'air-l05', q: "a >> [b, c] means?", options: ["a runs after b", "b and c run after a", "Only b runs", "c runs first"], answer: 1, exp: "The list on the right runs in parallel once the first task succeeds." },
+  { id: 'air-q22', topic: 'air-l05', q: "A branch task returns?", options: ["The id of the path to follow", "A database", "A schedule", "Nothing ever"], answer: 0, exp: "The returned task id chooses which path runs." },
+  { id: 'air-q23', topic: 'air-l05', q: "The other branch is?", options: ["Failed", "Run twice", "Deleted", "Skipped"], answer: 3, exp: "Paths that were not chosen are marked skipped, not failed." },
+  { id: 'air-q24', topic: 'air-l05', q: "A join after branches needs?", options: ["No rule ever", "A second DAG", "A suitable trigger rule", "A bigger worker"], answer: 2, exp: "By default a skipped parent causes the join to be skipped too." },
+  { id: 'air-q25', topic: 'air-l05', q: "Teardown tasks help to?", options: ["Create users", "Change dates", "Clean up even after failure", "Skip tests"], answer: 2, exp: "A teardown removes temporary resources even when the work task fails." },
 ];
 
 export const flashcards = [

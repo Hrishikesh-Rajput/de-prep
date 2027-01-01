@@ -51,11 +51,11 @@ Explain point in time correctness.
 `;
 
 export const questions = [
-  { id: 'sys-q51', topic: 'sys-l11', q: "Training-serving skew is?", options: ["A slow disk", "A large table", "Features computed differently in each", "A join type"], answer: 2, exp: "Correct answer: Features computed differently in each." },
-  { id: 'sys-q52', topic: 'sys-l11', q: "Point-in-time correct means?", options: ["All data is used", "Only data known then is used", "Newest values everywhere", "No dates"], answer: 1, exp: "Correct answer: Only data known then is used." },
-  { id: 'sys-q53', topic: 'sys-l11', q: "Online features need?", options: ["Nightly delivery only", "Low latency", "Manual lookup", "No storage"], answer: 1, exp: "Correct answer: Low latency." },
-  { id: 'sys-q54', topic: 'sys-l11', q: "A feature store helps?", options: ["Share definitions", "Replace models", "Print reports", "Delete history"], answer: 0, exp: "Correct answer: Share definitions." },
-  { id: 'sys-q55', topic: 'sys-l11', q: "If features are missing?", options: ["Crash checkout", "Block the customer", "Guess randomly", "Use a simple fallback"], answer: 3, exp: "Correct answer: Use a simple fallback." },
+  { id: 'sys-q51', topic: 'sys-l11', q: "Training-serving skew is?", options: ["A slow disk", "A large table", "Features computed differently in each", "A join type"], answer: 2, exp: "The model sees live values unlike those it learned from." },
+  { id: 'sys-q52', topic: 'sys-l11', q: "Point-in-time correct means?", options: ["All data is used", "Only data known then is used", "Newest values everywhere", "No dates"], answer: 1, exp: "Training on later facts would leak the future." },
+  { id: 'sys-q53', topic: 'sys-l11', q: "Online features need?", options: ["Nightly delivery only", "Low latency", "Manual lookup", "No storage"], answer: 1, exp: "The suggestion must appear while the customer waits." },
+  { id: 'sys-q54', topic: 'sys-l11', q: "A feature store helps?", options: ["Share definitions", "Replace models", "Print reports", "Delete history"], answer: 0, exp: "One definition serves both training and live use." },
+  { id: 'sys-q55', topic: 'sys-l11', q: "If features are missing?", options: ["Crash checkout", "Block the customer", "Guess randomly", "Use a simple fallback"], answer: 3, exp: "Checkout must keep working without suggestions." },
 ];
 
 export const flashcards = [

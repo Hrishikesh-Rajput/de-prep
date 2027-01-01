@@ -56,11 +56,11 @@ Compare it with a sensor and with a fixed time.
 `;
 
 export const questions = [
-  { id: 'air-q31', topic: 'air-l07', q: "Assets let a DAG?", options: ["Run without code", "Start when data is updated", "Store passwords", "Skip tasks"], answer: 1, exp: "Correct answer: Start when data is updated." },
-  { id: 'air-q32', topic: 'air-l07', q: "Earlier name for assets?", options: ["Datasets", "Pools", "Hooks", "XComs"], answer: 0, exp: "Correct answer: Datasets." },
-  { id: 'air-q33', topic: 'air-l07', q: "Does Airflow check the data itself?", options: ["No", "Yes, fully", "Only CSV", "Only nightly"], answer: 0, exp: "Correct answer: No." },
-  { id: 'air-q34', topic: 'air-l07', q: "A fixed 02:00 report risks?", options: ["Being too fresh", "Running never", "No risk", "Reading before the load finishes"], answer: 3, exp: "Correct answer: Reading before the load finishes." },
-  { id: 'air-q35', topic: 'air-l07', q: "outlets marks?", options: ["Task colours", "Log files", "What a task updates", "Retries"], answer: 2, exp: "Correct answer: What a task updates." },
+  { id: 'air-q31', topic: 'air-l07', q: "Assets let a DAG?", options: ["Run without code", "Start when data is updated", "Store passwords", "Skip tasks"], answer: 1, exp: "The consumer starts when the producer reports an update." },
+  { id: 'air-q32', topic: 'air-l07', q: "Earlier name for assets?", options: ["Datasets", "Pools", "Hooks", "XComs"], answer: 0, exp: "Assets were called datasets in Airflow 2." },
+  { id: 'air-q33', topic: 'air-l07', q: "Does Airflow check the data itself?", options: ["No", "Yes, fully", "Only CSV", "Only nightly"], answer: 0, exp: "Airflow only records that a task declared an update." },
+  { id: 'air-q34', topic: 'air-l07', q: "A fixed 02:00 report risks?", options: ["Being too fresh", "Running never", "No risk", "Reading before the load finishes"], answer: 3, exp: "The clock does not know whether the data has arrived." },
+  { id: 'air-q35', topic: 'air-l07', q: "outlets marks?", options: ["Task colours", "Log files", "What a task updates", "Retries"], answer: 2, exp: "outlets lists the assets a task updates when it succeeds." },
 ];
 
 export const flashcards = [

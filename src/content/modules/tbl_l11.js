@@ -55,11 +55,11 @@ Compare it with listing a folder yourself each night.
 `;
 
 export const questions = [
-  { id: 'tbl-q51', topic: 'tbl-l11', q: "Auto Loader's format name is?", options: ["autoload", "delta only", "cloudFiles", "csvFiles"], answer: 2, exp: "Correct answer: cloudFiles." },
-  { id: 'tbl-q52', topic: 'tbl-l11', q: "What remembers processed files?", options: ["The file name list in your head", "The checkpoint", "The cluster size", "A view"], answer: 1, exp: "Correct answer: The checkpoint." },
-  { id: 'tbl-q53', topic: 'tbl-l11', q: "availableNow does what?", options: ["Runs for ever", "Processes waiting files then stops", "Deletes files", "Skips new files"], answer: 1, exp: "Correct answer: Processes waiting files then stops." },
-  { id: 'tbl-q54', topic: 'tbl-l11', q: "Unexpected fields can be kept in?", options: ["A rescued data column", "The trash", "The cluster log", "A widget"], answer: 0, exp: "Correct answer: A rescued data column." },
-  { id: 'tbl-q55', topic: 'tbl-l11', q: "Deleting the checkpoint risks?", options: ["Nothing", "Faster loads", "Smaller tables", "Loading files again"], answer: 3, exp: "Correct answer: Loading files again." },
+  { id: 'tbl-q51', topic: 'tbl-l11', q: "Auto Loader's format name is?", options: ["autoload", "delta only", "cloudFiles", "csvFiles"], answer: 2, exp: "cloudFiles is the source name that turns on Auto Loader." },
+  { id: 'tbl-q52', topic: 'tbl-l11', q: "What remembers processed files?", options: ["The file name list in your head", "The checkpoint", "The cluster size", "A view"], answer: 1, exp: "The checkpoint records processed files, so a restart skips them." },
+  { id: 'tbl-q53', topic: 'tbl-l11', q: "availableNow does what?", options: ["Runs for ever", "Processes waiting files then stops", "Deletes files", "Skips new files"], answer: 1, exp: "availableNow handles the waiting backlog and then stops." },
+  { id: 'tbl-q54', topic: 'tbl-l11', q: "Unexpected fields can be kept in?", options: ["A rescued data column", "The trash", "The cluster log", "A widget"], answer: 0, exp: "Data that does not match the schema is kept aside instead of being lost." },
+  { id: 'tbl-q55', topic: 'tbl-l11', q: "Deleting the checkpoint risks?", options: ["Nothing", "Faster loads", "Smaller tables", "Loading files again"], answer: 3, exp: "Without the record of processed files, the stream may read them all again." },
 ];
 
 export const flashcards = [

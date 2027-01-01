@@ -50,11 +50,11 @@ Give an example of a backward compatible change.
 `;
 
 export const questions = [
-  { id: 'stm-q36', topic: 'stm-l08', q: "A schema registry stores?", options: ["The messages", "Message schemas and versions", "Passwords", "Consumer code"], answer: 1, exp: "Correct answer: Message schemas and versions." },
-  { id: 'stm-q37', topic: 'stm-l08', q: "Backward compatible means?", options: ["Old can never read", "New schema can read old data", "No schema", "Data is sorted"], answer: 1, exp: "Correct answer: New schema can read old data." },
-  { id: 'stm-q38', topic: 'stm-l08', q: "A safe change is?", options: ["Adding a field with a default", "Changing int to text", "Removing a required field", "Renaming at will"], answer: 0, exp: "Correct answer: Adding a field with a default." },
-  { id: 'stm-q39', topic: 'stm-l08', q: "With backward mode upgrade first?", options: ["Producers", "Brokers only", "Nobody", "Consumers"], answer: 3, exp: "Correct answer: Consumers." },
-  { id: 'stm-q40', topic: 'stm-l08', q: "Avro is?", options: ["A consumer group", "A cluster", "A compact schema based format", "A dashboard"], answer: 2, exp: "Correct answer: A compact schema based format." },
+  { id: 'stm-q36', topic: 'stm-l08', q: "A schema registry stores?", options: ["The messages", "Message schemas and versions", "Passwords", "Consumer code"], answer: 1, exp: "It keeps each version of the schemas that messages refer to." },
+  { id: 'stm-q37', topic: 'stm-l08', q: "Backward compatible means?", options: ["Old can never read", "New schema can read old data", "No schema", "Data is sorted"], answer: 1, exp: "Readers on the new schema can still read messages already written." },
+  { id: 'stm-q38', topic: 'stm-l08', q: "A safe change is?", options: ["Adding a field with a default", "Changing int to text", "Removing a required field", "Renaming at will"], answer: 0, exp: "Old data simply takes the default for the new field." },
+  { id: 'stm-q39', topic: 'stm-l08', q: "With backward mode upgrade first?", options: ["Producers", "Brokers only", "Nobody", "Consumers"], answer: 3, exp: "They must understand the new schema before it is produced." },
+  { id: 'stm-q40', topic: 'stm-l08', q: "Avro is?", options: ["A consumer group", "A cluster", "A compact schema based format", "A dashboard"], answer: 2, exp: "Avro uses a schema to encode data compactly." },
 ];
 
 export const flashcards = [

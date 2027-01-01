@@ -49,11 +49,11 @@ State the queries before the product.
 `;
 
 export const questions = [
-  { id: 'nsq-q26', topic: 'nsq-l06', q: "Bank style transactions suit?", options: ["Key-value cache", "Relational", "Graph only", "A CSV"], answer: 1, exp: "Correct answer: Relational." },
-  { id: 'nsq-q27', topic: 'nsq-l06', q: "Shopping cart lookup suits?", options: ["Key-value", "Warehouse", "Wide report table", "Spreadsheet"], answer: 0, exp: "Correct answer: Key-value." },
-  { id: 'nsq-q28', topic: 'nsq-l06', q: "Before choosing, list?", options: ["The logos", "The vendor names", "The fonts", "The queries"], answer: 3, exp: "Correct answer: The queries." },
-  { id: 'nsq-q29', topic: 'nsq-l06', q: "Each extra database adds?", options: ["Free speed", "No risk", "Automatic sync", "Operating work"], answer: 3, exp: "Correct answer: Operating work." },
-  { id: 'nsq-q30', topic: 'nsq-l06', q: "System of record means?", options: ["A log of logins", "A dashboard", "The authoritative copy", "A test table"], answer: 2, exp: "Correct answer: The authoritative copy." },
+  { id: 'nsq-q26', topic: 'nsq-l06', q: "Bank style transactions suit?", options: ["Key-value cache", "Relational", "Graph only", "A CSV"], answer: 1, exp: "Transactions and constraints keep money and stock consistent." },
+  { id: 'nsq-q27', topic: 'nsq-l06', q: "Shopping cart lookup suits?", options: ["Key-value", "Warehouse", "Wide report table", "Spreadsheet"], answer: 0, exp: "A cart is fetched and updated by one key." },
+  { id: 'nsq-q28', topic: 'nsq-l06', q: "Before choosing, list?", options: ["The logos", "The vendor names", "The fonts", "The queries"], answer: 3, exp: "The store is chosen to serve those queries." },
+  { id: 'nsq-q29', topic: 'nsq-l06', q: "Each extra database adds?", options: ["Free speed", "No risk", "Automatic sync", "Operating work"], answer: 3, exp: "It needs syncing, backup and monitoring." },
+  { id: 'nsq-q30', topic: 'nsq-l06', q: "System of record means?", options: ["A log of logins", "A dashboard", "The authoritative copy", "A test table"], answer: 2, exp: "When copies disagree, this one is right." },
 ];
 
 export const flashcards = [

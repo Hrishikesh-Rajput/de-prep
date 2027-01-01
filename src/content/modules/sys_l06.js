@@ -51,11 +51,11 @@ Give one method per source and why.
 `;
 
 export const questions = [
-  { id: 'sys-q26', topic: 'sys-l06', q: "For application events use?", options: ["A nightly screenshot", "A message stream", "Manual export", "A spreadsheet"], answer: 1, exp: "Correct answer: A message stream." },
-  { id: 'sys-q27', topic: 'sys-l06', q: "Why a buffer?", options: ["Source and processing fail independently", "It adds columns", "It removes duplicates by itself", "It is decoration"], answer: 0, exp: "Correct answer: Source and processing fail independently." },
-  { id: 'sys-q28', topic: 'sys-l06', q: "Keep raw data with?", options: ["No metadata", "Only totals", "Passwords", "Source and load time"], answer: 3, exp: "Correct answer: Source and load time." },
-  { id: 'sys-q29', topic: 'sys-l06', q: "To protect a busy database read from?", options: ["The primary with heavy scans", "The dashboard", "Random tables", "A replica or its log"], answer: 3, exp: "Correct answer: A replica or its log." },
-  { id: 'sys-q30', topic: 'sys-l06', q: "Delivery assumption?", options: ["Exactly once always", "Never repeats", "At least once", "Lossy is fine"], answer: 2, exp: "Correct answer: At least once." },
+  { id: 'sys-q26', topic: 'sys-l06', q: "For application events use?", options: ["A nightly screenshot", "A message stream", "Manual export", "A spreadsheet"], answer: 1, exp: "Application events arrive continuously and need a buffer." },
+  { id: 'sys-q27', topic: 'sys-l06', q: "Why a buffer?", options: ["Source and processing fail independently", "It adds columns", "It removes duplicates by itself", "It is decoration"], answer: 0, exp: "If one side stops, data waits instead of being lost." },
+  { id: 'sys-q28', topic: 'sys-l06', q: "Keep raw data with?", options: ["No metadata", "Only totals", "Passwords", "Source and load time"], answer: 3, exp: "They let you trace, replay and debug later." },
+  { id: 'sys-q29', topic: 'sys-l06', q: "To protect a busy database read from?", options: ["The primary with heavy scans", "The dashboard", "Random tables", "A replica or its log"], answer: 3, exp: "Heavy reads then do not slow the application." },
+  { id: 'sys-q30', topic: 'sys-l06', q: "Delivery assumption?", options: ["Exactly once always", "Never repeats", "At least once", "Lossy is fine"], answer: 2, exp: "Duplicates can happen, so downstream steps remove them." },
 ];
 
 export const flashcards = [

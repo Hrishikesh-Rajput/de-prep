@@ -50,11 +50,11 @@ Say why tasks sit in scheduled or queued state.
 `;
 
 export const questions = [
-  { id: 'air-q36', topic: 'air-l08', q: "Which gives one pod per task?", options: ["Local executor", "Kubernetes executor", "Celery only", "No executor"], answer: 1, exp: "Correct answer: Kubernetes executor." },
-  { id: 'air-q37', topic: 'air-l08', q: "A pool limits?", options: ["Log size", "Tasks using a shared resource", "Users", "Column count"], answer: 1, exp: "Correct answer: Tasks using a shared resource." },
-  { id: 'air-q38', topic: 'air-l08', q: "Tasks stuck queued may mean?", options: ["No free worker or slot", "Too much disk", "A finished run", "Wrong colour"], answer: 0, exp: "Correct answer: No free worker or slot." },
-  { id: 'air-q39', topic: 'air-l08', q: "Heavy processing belongs?", options: ["In the scheduler", "In the DAG file", "In XCom", "In the warehouse or Spark"], answer: 3, exp: "Correct answer: In the warehouse or Spark." },
-  { id: 'air-q40', topic: 'air-l08', q: "Slow DAG parsing?", options: ["Speeds tasks", "Adds workers", "Delays scheduling", "Has no effect"], answer: 2, exp: "Correct answer: Delays scheduling." },
+  { id: 'air-q36', topic: 'air-l08', q: "Which gives one pod per task?", options: ["Local executor", "Kubernetes executor", "Celery only", "No executor"], answer: 1, exp: "The Kubernetes executor starts a separate pod for each task." },
+  { id: 'air-q37', topic: 'air-l08', q: "A pool limits?", options: ["Log size", "Tasks using a shared resource", "Users", "Column count"], answer: 1, exp: "A pool caps how many tasks may use a resource at once." },
+  { id: 'air-q38', topic: 'air-l08', q: "Tasks stuck queued may mean?", options: ["No free worker or slot", "Too much disk", "A finished run", "Wrong colour"], answer: 0, exp: "Queued tasks are waiting for capacity." },
+  { id: 'air-q39', topic: 'air-l08', q: "Heavy processing belongs?", options: ["In the scheduler", "In the DAG file", "In XCom", "In the warehouse or Spark"], answer: 3, exp: "Airflow should coordinate; heavy engines should do the computing." },
+  { id: 'air-q40', topic: 'air-l08', q: "Slow DAG parsing?", options: ["Speeds tasks", "Adds workers", "Delays scheduling", "Has no effect"], answer: 2, exp: "The scheduler must parse files to know what to run." },
 ];
 
 export const flashcards = [
