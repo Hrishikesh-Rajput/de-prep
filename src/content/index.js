@@ -13,6 +13,7 @@ import * as orchestration from './modules/orchestration';
 import * as streaming from './modules/streaming';
 import * as cloud from './modules/cloud';
 import * as nosql from './modules/nosql';
+import * as devops from './modules/devops';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -95,6 +96,11 @@ const registry = {
     topics: nosql.topics,
     questions: nosql.questions,
     flashcards: nosql.flashcards,
+  },
+  14: {
+    topics: devops.topics,
+    questions: devops.questions,
+    flashcards: devops.flashcards,
   },
 };
 
