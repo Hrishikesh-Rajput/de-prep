@@ -11,6 +11,7 @@ import { note as note_stm09, questions as q_stm09, flashcards as f_stm09 } from 
 import { note as note_stm10, questions as q_stm10, flashcards as f_stm10 } from './stm_l10';
 import { note as note_stm11, questions as q_stm11, flashcards as f_stm11 } from './stm_l11';
 import { note as note_stm12, questions as q_stm12, flashcards as f_stm12 } from './stm_l12';
+import { note as note_stm13, questions as q_stm13, flashcards as f_stm13 } from './stm_l13';
 
 export const topics = [
   { id: 'stm-l01', title: "Kafka topics and partitions", level: 'Easy', mins: 8, note: note_stm01 },
@@ -25,7 +26,8 @@ export const topics = [
   { id: 'stm-l10', title: "Stream joins and windows", level: 'Hard', mins: 7, note: note_stm10 },
   { id: 'stm-l11', title: "State and checkpoints", level: 'Hard', mins: 7, note: note_stm11 },
   { id: 'stm-l12', title: "Flink basics", level: 'Medium', mins: 8, note: note_stm12 },
+  { id: 'stm-l13', title: "Event Hubs, Kinesis and Pub/Sub", level: 'Easy', mins: 7, note: note_stm13 },
 ];
 
-export const questions = [...q_stm06, ...q_stm07, ...q_stm08, ...q_stm09, ...q_stm10, ...q_stm11, ...q_stm12, ...q_stm01, ...q_stm02, ...q_stm03, ...q_stm04, ...q_stm05];
-export const flashcards = [...f_stm06, ...f_stm07, ...f_stm08, ...f_stm09, ...f_stm10, ...f_stm11, ...f_stm12, ...f_stm01, ...f_stm02, ...f_stm03, ...f_stm04, ...f_stm05];
+export const questions = [...q_stm06, ...q_stm07, ...q_stm08, ...q_stm09, ...q_stm10, ...q_stm11, ...q_stm12, ...q_stm13, ...q_stm01, ...q_stm02, ...q_stm03, ...q_stm04, ...q_stm05];
+export const flashcards = [...f_stm06, ...f_stm07, ...f_stm08, ...f_stm09, ...f_stm10, ...f_stm11, ...f_stm12, ...f_stm13, ...f_stm01, ...f_stm02, ...f_stm03, ...f_stm04, ...f_stm05];
