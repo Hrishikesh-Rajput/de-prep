@@ -57,6 +57,12 @@ Each item remembers the newest timestamps that read and wrote it. A request that
 
 **Starvation** means one transaction waits for ever while others pass it. Fair queues or age-based priority prevent it.
 
+## 10. Going deeper: Multiversion concurrency in practice
+
+With multiple versions, a reader sees a consistent snapshot while writers create newer versions, so reads and writes rarely block each other. Old versions must be cleaned up, and a very long transaction prevents that.
+
+Snapshot isolation is not the same as serializable: two transactions can each read a consistent state and then make changes that together break a rule, called write skew.
+
 ## Common mistakes
 
 - Saying 2PL prevents deadlocks.

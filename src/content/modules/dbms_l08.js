@@ -47,6 +47,12 @@ Suppose riders, shops and items follow this rule: if a rider serves a shop, the 
 
 Transaction systems are usually normalized to about 3NF or BCNF. Analytics tables are often **denormalized** on purpose, trading repeated values for fewer joins.
 
+## 8. Going deeper: How to notice these in practice
+
+A table that grows as the product of two lists is the warning sign. Adding one phone forces several new rows, and forgetting one creates a contradiction.
+
+Most designs that start from entities and relationships never create the problem, because each independent list naturally becomes its own table. 4NF and 5NF mainly explain why that design habit is right.
+
 ## Common mistakes
 
 - Splitting lists that are actually related, such as a phone that belongs to a particular address.

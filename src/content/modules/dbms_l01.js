@@ -55,6 +55,12 @@ At first ChaiKart kept one spreadsheet for delivery and another for billing. Ash
 
 A small, single-user, write-once job, such as exporting today's orders to CSV, needs no DBMS. A DBMS adds cost and setup, so use it when data is shared, changing and important.
 
+## 8. Going deeper: Why not just a smarter file?
+
+To add safe concurrent updates, crash recovery, access control and fast search to a file, you would have to write most of a database system yourself, and test it under failure.
+
+A DBMS also gives **data abstraction**: programs name tables and columns, not byte positions. The storage can then be reorganised, indexed or moved without rewriting each program.
+
 ## Common mistakes
 
 - Calling the database and the DBMS the same thing.

@@ -61,6 +61,12 @@ Real products can be stricter than the standard.
 
 A wider test than conflict serializability. It is costly to check, so systems rely on conflict rules.
 
+## 10. Going deeper: Testing serializability by hand
+
+List the conflicting pairs in order, draw one arrow for each, and look for a cycle. If there is none, any topological order of the graph is an equivalent serial schedule.
+
+Serializability allows many different correct results, because either serial order is acceptable. If the business requires a particular order, such as payment before shipping, the application must enforce it.
+
 ## Common mistakes
 
 - Thinking two reads conflict. They do not.

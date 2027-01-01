@@ -52,6 +52,12 @@ When a node is full it **splits** and sends a separator key upward. If the root 
 
 Each index speeds some reads but must be updated on every insert and delete, and uses space.
 
+## 9. Going deeper: Estimating tree height
+
+If each node holds about 200 keys, three levels can address roughly 200 × 200 × 200 = 8 million entries, and the top levels are usually already in memory. This is why a lookup needs very few disk reads.
+
+A composite index is ordered by its first column, then the second. It helps a search on the first column or both, and rarely a search on the second alone.
+
 ## Common mistakes
 
 - Using a hash structure for range queries.

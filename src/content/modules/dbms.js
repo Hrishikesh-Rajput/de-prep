@@ -13,18 +13,18 @@ import { note as note11, questions as q11, flashcards as f11 } from './dbms_l11'
 import { note as note12, questions as q12, flashcards as f12 } from './dbms_l12';
 
 export const topics = [
-  { id: 'dbms-l01', title: "DBMS and why files are not enough", level: 'Easy', mins: 13, note: note01 },
-  { id: 'dbms-l02', title: "Three-schema architecture and data independence", level: 'Medium', mins: 14, note: note02 },
-  { id: 'dbms-l03', title: "Data models", level: 'Easy', mins: 13, note: note03 },
-  { id: 'dbms-l04', title: "The relational model", level: 'Easy', mins: 13, note: note04 },
-  { id: 'dbms-l05', title: "Relational algebra", level: 'Medium', mins: 15, note: note05 },
-  { id: 'dbms-l06', title: "Database languages: DDL, DML, DCL, TCL", level: 'Easy', mins: 12, note: note06 },
-  { id: 'dbms-l07', title: "Functional dependencies and finding keys", level: 'Hard', mins: 15, note: note07 },
-  { id: 'dbms-l08', title: "Fourth and fifth normal forms", level: 'Hard', mins: 14, note: note08 },
-  { id: 'dbms-l09', title: "Schedules and serializability", level: 'Hard', mins: 15, note: note09 },
-  { id: 'dbms-l10', title: "Concurrency control protocols", level: 'Hard', mins: 15, note: note10 },
-  { id: 'dbms-l11', title: "Recovery: logs, undo, redo and checkpoints", level: 'Hard', mins: 15, note: note11 },
-  { id: 'dbms-l12', title: "File organization, hashing and B+ trees", level: 'Medium', mins: 14, note: note12 },
+  { id: 'dbms-l01', title: "DBMS and why files are not enough", level: 'Easy', mins: 14, note: note01 },
+  { id: 'dbms-l02', title: "Three-schema architecture and data independence", level: 'Medium', mins: 15, note: note02 },
+  { id: 'dbms-l03', title: "Data models", level: 'Easy', mins: 14, note: note03 },
+  { id: 'dbms-l04', title: "The relational model", level: 'Easy', mins: 14, note: note04 },
+  { id: 'dbms-l05', title: "Relational algebra", level: 'Medium', mins: 16, note: note05 },
+  { id: 'dbms-l06', title: "Database languages: DDL, DML, DCL, TCL", level: 'Easy', mins: 13, note: note06 },
+  { id: 'dbms-l07', title: "Functional dependencies and finding keys", level: 'Hard', mins: 16, note: note07 },
+  { id: 'dbms-l08', title: "Fourth and fifth normal forms", level: 'Hard', mins: 15, note: note08 },
+  { id: 'dbms-l09', title: "Schedules and serializability", level: 'Hard', mins: 16, note: note09 },
+  { id: 'dbms-l10', title: "Concurrency control protocols", level: 'Hard', mins: 16, note: note10 },
+  { id: 'dbms-l11', title: "Recovery: logs, undo, redo and checkpoints", level: 'Hard', mins: 16, note: note11 },
+  { id: 'dbms-l12', title: "File organization, hashing and B+ trees", level: 'Medium', mins: 15, note: note12 },
 ];
 
 export const questions = [...q01, ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12];

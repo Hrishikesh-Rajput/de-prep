@@ -68,6 +68,12 @@ Division answers "for all" questions, such as: which customers bought **every** 
 
 Algebra is **procedural**: it states the steps. Relational calculus is **declarative**: it states the condition the answer must satisfy. SQL borrows from both.
 
+## 9. Going deeper: From SQL to a plan
+
+A query is parsed, checked against the catalog and turned into an algebra tree. The optimizer applies equivalence rules to produce other trees with the same meaning, estimates their cost and chooses one.
+
+Logical operators then become physical ones: a join may be a nested loop, a merge join or a hash join. The algebra states what is computed; the physical operator states how.
+
 ## Common mistakes
 
 - Calling σ "SELECT". SQL's SELECT list is closer to π; σ is closer to WHERE.

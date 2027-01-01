@@ -51,6 +51,12 @@ Schemas and mappings are stored in the **system catalog**. In SQL databases you 
 
 Adding a column is usually safe. Removing or splitting a column that a view uses is harder: the view must be able to rebuild the old answer.
 
+## 8. Going deeper: Who works at each level
+
+End users and report builders work at the external level. Data modelers and developers work at the conceptual level. Database administrators tune the internal level.
+
+Real products do not draw three hard boundaries, but the idea still guides design: expose views or an interface to consumers, so that table changes behind them can be managed without breaking everyone at once.
+
 ## Common mistakes
 
 - Swapping the two kinds of independence.

@@ -55,6 +55,12 @@ This is SQL Server syntax. The stock change is committed and the coupon insert i
 - **WITH GRANT OPTION:** lets the receiver pass the permission on.
 - SQL Server also has **DENY**, which overrides a grant in most cases.
 
+## 6. Going deeper: Catalog effects
+
+DDL changes the system catalog, which every query consults, so it often needs a stronger lock than row changes. An ALTER TABLE on a busy table can wait for running queries and make new ones queue behind it.
+
+Plan schema changes with lock timeouts and a quiet window. Permissions are catalog data too, and can be queried to see who has access to what.
+
 ## Common mistakes
 
 - Saying TRUNCATE can never be rolled back.

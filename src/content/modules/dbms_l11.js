@@ -65,6 +65,12 @@ Most systems use **steal** (uncommitted pages may reach disk, so undo is needed)
 
 **RPO** is how much data you may lose. **RTO** is how long recovery may take.
 
+## 11. Going deeper: Why the log comes first
+
+Writing to the log is a sequential append, which is much faster than updating scattered data pages. At commit only the log must reach stable storage; pages can follow later.
+
+Recovery must itself survive a crash. Undo actions are logged as compensation records, so if the server fails during recovery it continues instead of undoing the same change twice.
+
 ## Common mistakes
 
 - Thinking commit writes all data pages at once. It forces the log.

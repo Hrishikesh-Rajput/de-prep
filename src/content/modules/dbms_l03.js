@@ -53,6 +53,12 @@ A relational database checks the shape when data is **written**. A data lake oft
 - **Wide-column:** rows can have very many, differing columns.
 - **Graph:** nodes and edges, good for "who bought what others bought".
 
+## 8. Going deeper: The impedance mismatch
+
+Programs often work with nested objects, while relational storage splits them into tables. Translating between the two takes code, sometimes done by an object-relational mapper. Document databases reduce that translation for one access path, and make other paths harder.
+
+Many relational products now store JSON in a column, which is useful for optional details, while the fields you join and filter on are better kept as real columns.
+
 ## Common mistakes
 
 - Thinking document databases have no structure at all.

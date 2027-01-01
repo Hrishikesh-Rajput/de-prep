@@ -57,6 +57,12 @@ A foreign key can be set to **restrict** the delete, **cascade** it to child row
 
 E. F. Codd proposed the relational model in 1970. The key idea: users say **what** data they want, and the system decides **how** to fetch it.
 
+## 8. Going deeper: Relations and bags
+
+A relation is a set, so it has no duplicate tuples. SQL tables and results behave as **bags** or multisets that may repeat rows, which is why DISTINCT and UNION ALL exist.
+
+The distinction matters in aggregation: a duplicated order line changes a SUM even though it adds no new fact. Declare a key on every table so the question of duplicates never arises in stored data.
+
 ## Common mistakes
 
 - Mixing up degree and cardinality.

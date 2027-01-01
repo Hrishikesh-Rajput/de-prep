@@ -66,6 +66,12 @@ A smallest equivalent set of rules: no extra attributes on the left and no rule 
 - **Lossless join:** joining the parts gives back exactly the original rows. For two tables, the shared columns must determine all of one of them.
 - **Dependency preserving:** each rule can be checked without a join. BCNF cannot always keep this; 3NF can.
 
+## 8. Going deeper: Worked key finding
+
+For R(A, B, C, D) with A giving B and B giving C: D and A never appear on a right side, so they must be in every key. The closure of AD is A, D, B, C, which is everything, so AD is the only candidate key.
+
+Then 2NF is broken, because B depends on A, which is only part of that key. Dependencies therefore show both the key and the problem.
+
 ## Common mistakes
 
 - Reading a dependency from today's data only. It is a business rule.
