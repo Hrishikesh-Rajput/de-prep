@@ -2,6 +2,7 @@
 import { note as note_py08, questions as q_py08, flashcards as f_py08 } from './py_l08';
 import { note as note_py09, questions as q_py09, flashcards as f_py09 } from './py_l09';
 import { note as note_py01, questions as q_py01, flashcards as f_py01 } from './py_l01';
+import { note as note_py10, questions as q_py10, flashcards as f_py10 } from './py_l10';
 import { note as note_py02, questions as q_py02, flashcards as f_py02 } from './py_l02';
 import { note as note_py03, questions as q_py03, flashcards as f_py03 } from './py_l03';
 import { note as note_py04, questions as q_py04, flashcards as f_py04 } from './py_l04';
@@ -13,6 +14,7 @@ export const topics = [
   { id: 'py-l08', title: "Variables, types and control flow", level: 'Easy', mins: 9, note: note_py08 },
   { id: 'py-l09', title: "Functions, modules and imports", level: 'Easy', mins: 9, note: note_py09 },
   { id: 'py-l01', title: "Python data structures", level: 'Easy', mins: 9, note: note_py01 },
+  { id: 'py-l10', title: "Comprehensions, iterators and generators", level: 'Medium', mins: 9, note: note_py10 },
   { id: 'py-l02', title: "Working with files: CSV, JSON and Parquet", level: 'Easy', mins: 9, note: note_py02 },
   { id: 'py-l03', title: "Calling APIs", level: 'Medium', mins: 9, note: note_py03 },
   { id: 'py-l04', title: "Error handling and retries", level: 'Medium', mins: 9, note: note_py04 },
@@ -21,5 +23,5 @@ export const topics = [
   { id: 'py-l06', title: "Packaging and environments", level: 'Medium', mins: 9, note: note_py06 },
 ];
 
-export const questions = [...q_py08, ...q_py09, ...q_py01, ...q_py02, ...q_py03, ...q_py04, ...q_py05, ...q_py07, ...q_py06];
-export const flashcards = [...f_py08, ...f_py09, ...f_py01, ...f_py02, ...f_py03, ...f_py04, ...f_py05, ...f_py07, ...f_py06];
+export const questions = [...q_py08, ...q_py09, ...q_py01, ...q_py10, ...q_py02, ...q_py03, ...q_py04, ...q_py05, ...q_py07, ...q_py06];
+export const flashcards = [...f_py08, ...f_py09, ...f_py01, ...f_py10, ...f_py02, ...f_py03, ...f_py04, ...f_py05, ...f_py07, ...f_py06];
