@@ -5,6 +5,7 @@ import { note as note03, questions as q03, flashcards as f03 } from './fnd_l03';
 import { note as note04, questions as q04, flashcards as f04 } from './fnd_l04';
 import { note as note05, questions as q05, flashcards as f05 } from './fnd_l05';
 import { note as note06, questions as q06, flashcards as f06 } from './fnd_l06';
+import { note as note07, questions as q07, flashcards as f07 } from './fnd_l07';
 
 export const topics = [
   { id: 'fnd-l01', title: "What is data engineering?", level: 'Easy', mins: 7, note: note01 },
@@ -13,7 +14,8 @@ export const topics = [
   { id: 'fnd-l04', title: "File formats: CSV, JSON, Parquet, Avro", level: 'Medium', mins: 9, note: note04 },
   { id: 'fnd-l05', title: "OLTP and OLAP", level: 'Easy', mins: 8, note: note05 },
   { id: 'fnd-l06', title: "Databases, warehouses, lakes and lakehouses", level: 'Medium', mins: 9, note: note06 },
+  { id: 'fnd-l07', title: "Batch and streaming", level: 'Medium', mins: 8, note: note07 },
 ];
 
-export const questions = [...q01, ...q02, ...q03, ...q04, ...q05, ...q06,      ];
-export const flashcards = [...f01, ...f02, ...f03, ...f04, ...f05, ...f06,      ];
+export const questions = [...q01, ...q02, ...q03, ...q04, ...q05, ...q06, ...q07,     ];
+export const flashcards = [...f01, ...f02, ...f03, ...f04, ...f05, ...f06, ...f07,     ];
