@@ -2,12 +2,14 @@
 import { note as note01, questions as q01, flashcards as f01 } from './dm_l01';
 import { note as note02, questions as q02, flashcards as f02 } from './dm_l02';
 import { note as note03, questions as q03, flashcards as f03 } from './dm_l03';
+import { note as note04, questions as q04, flashcards as f04 } from './dm_l04';
 
 export const topics = [
   { id: 'dm-l01', title: "Conceptual, logical and physical models", level: 'Easy', mins: 11, note: note01 },
   { id: 'dm-l02', title: "From business rules to entities", level: 'Easy', mins: 11, note: note02 },
   { id: 'dm-l03', title: "Natural and surrogate keys", level: 'Medium', mins: 12, note: note03 },
+  { id: 'dm-l04', title: "Grain: what one row means", level: 'Medium', mins: 12, note: note04 },
 ];
 
-export const questions = [...q01, ...q02, ...q03];
-export const flashcards = [...f01, ...f02, ...f03];
+export const questions = [...q01, ...q02, ...q03, ...q04];
+export const flashcards = [...f01, ...f02, ...f03, ...f04];
