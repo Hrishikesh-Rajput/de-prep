@@ -1,0 +1,9 @@
+// Module 13. All lessons use the ChaiKart shop.
+import { note as note_nsq01, questions as q_nsq01, flashcards as f_nsq01 } from './nsq_l01';
+
+export const topics = [
+  { id: 'nsq-l01', title: "CAP theorem and consistency", level: 'Medium', mins: 8, note: note_nsq01 },
+];
+
+export const questions = [...q_nsq01];
+export const flashcards = [...f_nsq01];

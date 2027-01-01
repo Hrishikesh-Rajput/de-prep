@@ -12,6 +12,7 @@ import * as etl from './modules/etl';
 import * as orchestration from './modules/orchestration';
 import * as streaming from './modules/streaming';
 import * as cloud from './modules/cloud';
+import * as nosql from './modules/nosql';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -89,6 +90,11 @@ const registry = {
     topics: warehouse.topics,
     questions: warehouse.questions,
     flashcards: warehouse.flashcards,
+  },
+  13: {
+    topics: nosql.topics,
+    questions: nosql.questions,
+    flashcards: nosql.flashcards,
   },
 };
 
