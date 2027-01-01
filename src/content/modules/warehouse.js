@@ -14,6 +14,7 @@ import { note as note_whs12, questions as q_whs12, flashcards as f_whs12 } from 
 import { note as note_whs13, questions as q_whs13, flashcards as f_whs13 } from './whs_l13';
 import { note as note_whs14, questions as q_whs14, flashcards as f_whs14 } from './whs_l14';
 import { note as note_whs15, questions as q_whs15, flashcards as f_whs15 } from './whs_l15';
+import { note as note_whs16, questions as q_whs16, flashcards as f_whs16 } from './whs_l16';
 
 export const topics = [
   { id: 'whs-l01', title: "How a cloud warehouse works", level: 'Easy', mins: 6, note: note_whs01 },
@@ -31,7 +32,8 @@ export const topics = [
   { id: 'whs-l13', title: "Query tuning in a warehouse", level: 'Hard', mins: 6, note: note_whs13 },
   { id: 'whs-l14', title: "Joins at scale", level: 'Hard', mins: 6, note: note_whs14 },
   { id: 'whs-l15', title: "Concurrency and workload management", level: 'Medium', mins: 6, note: note_whs15 },
+  { id: 'whs-l16', title: "Cost control", level: 'Medium', mins: 6, note: note_whs16 },
 ];
 
-export const questions = [...q_whs01, ...q_whs02, ...q_whs03, ...q_whs04, ...q_whs05, ...q_whs06, ...q_whs07, ...q_whs08, ...q_whs09, ...q_whs10, ...q_whs11, ...q_whs12, ...q_whs13, ...q_whs14, ...q_whs15];
-export const flashcards = [...f_whs01, ...f_whs02, ...f_whs03, ...f_whs04, ...f_whs05, ...f_whs06, ...f_whs07, ...f_whs08, ...f_whs09, ...f_whs10, ...f_whs11, ...f_whs12, ...f_whs13, ...f_whs14, ...f_whs15];
+export const questions = [...q_whs01, ...q_whs02, ...q_whs03, ...q_whs04, ...q_whs05, ...q_whs06, ...q_whs07, ...q_whs08, ...q_whs09, ...q_whs10, ...q_whs11, ...q_whs12, ...q_whs13, ...q_whs14, ...q_whs15, ...q_whs16];
+export const flashcards = [...f_whs01, ...f_whs02, ...f_whs03, ...f_whs04, ...f_whs05, ...f_whs06, ...f_whs07, ...f_whs08, ...f_whs09, ...f_whs10, ...f_whs11, ...f_whs12, ...f_whs13, ...f_whs14, ...f_whs15, ...f_whs16];
