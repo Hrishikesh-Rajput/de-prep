@@ -4,6 +4,7 @@ import { note as note_py02, questions as q_py02, flashcards as f_py02 } from './
 import { note as note_py03, questions as q_py03, flashcards as f_py03 } from './py_l03';
 import { note as note_py04, questions as q_py04, flashcards as f_py04 } from './py_l04';
 import { note as note_py05, questions as q_py05, flashcards as f_py05 } from './py_l05';
+import { note as note_py07, questions as q_py07, flashcards as f_py07 } from './py_l07';
 import { note as note_py06, questions as q_py06, flashcards as f_py06 } from './py_l06';
 
 export const topics = [
@@ -12,8 +13,9 @@ export const topics = [
   { id: 'py-l03', title: "Calling APIs", level: 'Medium', mins: 9, note: note_py03 },
   { id: 'py-l04', title: "Error handling and retries", level: 'Medium', mins: 9, note: note_py04 },
   { id: 'py-l05', title: "Logging", level: 'Easy', mins: 9, note: note_py05 },
+  { id: 'py-l07', title: "Testing Python code", level: 'Medium', mins: 9, note: note_py07 },
   { id: 'py-l06', title: "Packaging and environments", level: 'Medium', mins: 9, note: note_py06 },
 ];
 
-export const questions = [...q_py01, ...q_py02, ...q_py03, ...q_py04, ...q_py05, ...q_py06];
-export const flashcards = [...f_py01, ...f_py02, ...f_py03, ...f_py04, ...f_py05, ...f_py06];
+export const questions = [...q_py01, ...q_py02, ...q_py03, ...q_py04, ...q_py05, ...q_py07, ...q_py06];
+export const flashcards = [...f_py01, ...f_py02, ...f_py03, ...f_py04, ...f_py05, ...f_py07, ...f_py06];
