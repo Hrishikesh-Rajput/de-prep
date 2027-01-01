@@ -4,6 +4,7 @@ import * as sql from './modules/sql';
 import * as foundations from './modules/foundations';
 import * as dbms from './modules/dbms';
 import * as modeling from './modules/modeling';
+import * as python from './modules/python';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -37,6 +38,11 @@ const registry = {
     topics: modeling.topics,
     questions: modeling.questions,
     flashcards: modeling.flashcards,
+  },
+  5: {
+    topics: python.topics,
+    questions: python.questions,
+    flashcards: python.flashcards,
   },
   6: {
     topics: pyTopics.map((t) => ({ ...t, level: PY_LEVEL[t.id] || 'Medium', mins: 5 })),
