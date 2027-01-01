@@ -11,6 +11,7 @@ import { note as note_tbl09, questions as q_tbl09, flashcards as f_tbl09 } from 
 import { note as note_tbl10, questions as q_tbl10, flashcards as f_tbl10 } from './tbl_l10';
 import { note as note_tbl11, questions as q_tbl11, flashcards as f_tbl11 } from './tbl_l11';
 import { note as note_tbl12, questions as q_tbl12, flashcards as f_tbl12 } from './tbl_l12';
+import { note as note_tbl13, questions as q_tbl13, flashcards as f_tbl13 } from './tbl_l13';
 
 export const topics = [
   { id: 'tbl-l07', title: "Databricks workspace and architecture", level: 'Easy', mins: 9, note: note_tbl07 },
@@ -25,7 +26,8 @@ export const topics = [
   { id: 'tbl-l10', title: "Unity Catalog", level: 'Medium', mins: 8, note: note_tbl10 },
   { id: 'tbl-l11', title: "Auto Loader", level: 'Medium', mins: 9, note: note_tbl11 },
   { id: 'tbl-l12', title: "Medallion architecture", level: 'Easy', mins: 7, note: note_tbl12 },
+  { id: 'tbl-l13', title: "MERGE and change data feed", level: 'Hard', mins: 7, note: note_tbl13 },
 ];
 
-export const questions = [...q_tbl07, ...q_tbl08, ...q_tbl09, ...q_tbl10, ...q_tbl11, ...q_tbl12, ...q_tbl01, ...q_tbl02, ...q_tbl03, ...q_tbl04, ...q_tbl05, ...q_tbl06];
-export const flashcards = [...f_tbl07, ...f_tbl08, ...f_tbl09, ...f_tbl10, ...f_tbl11, ...f_tbl12, ...f_tbl01, ...f_tbl02, ...f_tbl03, ...f_tbl04, ...f_tbl05, ...f_tbl06];
+export const questions = [...q_tbl07, ...q_tbl08, ...q_tbl09, ...q_tbl10, ...q_tbl11, ...q_tbl12, ...q_tbl13, ...q_tbl01, ...q_tbl02, ...q_tbl03, ...q_tbl04, ...q_tbl05, ...q_tbl06];
+export const flashcards = [...f_tbl07, ...f_tbl08, ...f_tbl09, ...f_tbl10, ...f_tbl11, ...f_tbl12, ...f_tbl13, ...f_tbl01, ...f_tbl02, ...f_tbl03, ...f_tbl04, ...f_tbl05, ...f_tbl06];
