@@ -6,6 +6,7 @@ import { note as note_cld04, questions as q_cld04, flashcards as f_cld04 } from 
 import { note as note_cld05, questions as q_cld05, flashcards as f_cld05 } from './cld_l05';
 import { note as note_cld06, questions as q_cld06, flashcards as f_cld06 } from './cld_l06';
 import { note as note_cld07, questions as q_cld07, flashcards as f_cld07 } from './cld_l07';
+import { note as note_cld08, questions as q_cld08, flashcards as f_cld08 } from './cld_l08';
 
 export const topics = [
   { id: 'cld-l01', title: "Azure building blocks", level: 'Easy', mins: 8, note: note_cld01 },
@@ -15,7 +16,8 @@ export const topics = [
   { id: 'cld-l05', title: "Cloud cost", level: 'Easy', mins: 8, note: note_cld05 },
   { id: 'cld-l06', title: "Cloud networking basics", level: 'Medium', mins: 8, note: note_cld06 },
   { id: 'cld-l07', title: "Azure Data Factory", level: 'Medium', mins: 8, note: note_cld07 },
+  { id: 'cld-l08', title: "Event-driven pipelines with functions", level: 'Medium', mins: 7, note: note_cld08 },
 ];
 
-export const questions = [...q_cld06, ...q_cld07, ...q_cld01, ...q_cld02, ...q_cld03, ...q_cld04, ...q_cld05];
-export const flashcards = [...f_cld06, ...f_cld07, ...f_cld01, ...f_cld02, ...f_cld03, ...f_cld04, ...f_cld05];
+export const questions = [...q_cld06, ...q_cld07, ...q_cld08, ...q_cld01, ...q_cld02, ...q_cld03, ...q_cld04, ...q_cld05];
+export const flashcards = [...f_cld06, ...f_cld07, ...f_cld08, ...f_cld01, ...f_cld02, ...f_cld03, ...f_cld04, ...f_cld05];
