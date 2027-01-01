@@ -8,6 +8,7 @@ import { note as note08, questions as q08, flashcards as f08 } from './sql_l08';
 import { note as note09, questions as q09, flashcards as f09 } from './sql_l09';
 import { note as note10, questions as q10, flashcards as f10 } from './sql_l10';
 import { note as note11, questions as q11, flashcards as f11 } from './sql_l11';
+import { note as note12, questions as q12, flashcards as f12 } from './sql_l12';
 
 const P1 = 'Phase 1 · Fundamentals';
 const P2 = 'Phase 2 · Core data engineering';
@@ -290,6 +291,7 @@ export const topics = [
   { id: 'sql-l09', title: 'User-defined functions', level: 'Medium', mins: 11, note: note09 },
   { id: 'sql-l10', title: 'Triggers', level: 'Medium', mins: 11, note: note10 },
   { id: 'sql-l11', title: 'Cursors and set-based alternatives', level: 'Medium', mins: 10, note: note11 },
+  { id: 'sql-l12', title: 'Phase 1 review', level: 'Medium', mins: 9, note: note12 },
 ];
 
 export const questions = [
@@ -328,7 +330,7 @@ export const questions = [
     answer: 2,
     exp: 'You cannot point to a customer that does not exist. A blank (NULL) is fine because nothing is being pointed to.',
   },
-  ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11,
+  ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12,
 ];
 
 export const flashcards = [
@@ -336,5 +338,5 @@ export const flashcards = [
   { id: 'sql-f2', topic: 'sql-l01', front: 'Primary key vs unique key?', back: 'Primary is the one official ID: only one per table, never blank. Unique can be used many times in a table, and SQL Server allows one blank.' },
   { id: 'sql-f3', topic: 'sql-l01', front: 'Does a foreign key create an index?', back: 'Not in SQL Server or PostgreSQL. You add it yourself, or joins and parent deletes crawl. MySQL InnoDB does it automatically.' },
   { id: 'sql-f4', topic: 'sql-l01', front: 'Are PK and FK enforced in Snowflake, BigQuery and Databricks?', back: 'No. They are only labels there, so your pipeline must check for duplicates itself.' },
-  ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11,
+  ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11, ...f12,
 ];
