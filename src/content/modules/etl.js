@@ -3,13 +3,15 @@ import { note as note_dbt01, questions as q_dbt01, flashcards as f_dbt01 } from 
 import { note as note_dbt02, questions as q_dbt02, flashcards as f_dbt02 } from './dbt_l02';
 import { note as note_dbt03, questions as q_dbt03, flashcards as f_dbt03 } from './dbt_l03';
 import { note as note_dbt04, questions as q_dbt04, flashcards as f_dbt04 } from './dbt_l04';
+import { note as note_dbt05, questions as q_dbt05, flashcards as f_dbt05 } from './dbt_l05';
 
 export const topics = [
+  { id: 'dbt-l05', title: "Pipeline design patterns", level: 'Medium', mins: 8, note: note_dbt05 },
   { id: 'dbt-l01', title: "dbt models and ref", level: 'Easy', mins: 8, note: note_dbt01 },
   { id: 'dbt-l02', title: "dbt materializations and incremental models", level: 'Medium', mins: 8, note: note_dbt02 },
   { id: 'dbt-l03', title: "dbt tests and documentation", level: 'Easy', mins: 8, note: note_dbt03 },
   { id: 'dbt-l04', title: "dbt sources, seeds and snapshots", level: 'Medium', mins: 8, note: note_dbt04 },
 ];
 
-export const questions = [...q_dbt01, ...q_dbt02, ...q_dbt03, ...q_dbt04];
-export const flashcards = [...f_dbt01, ...f_dbt02, ...f_dbt03, ...f_dbt04];
+export const questions = [...q_dbt05, ...q_dbt01, ...q_dbt02, ...q_dbt03, ...q_dbt04];
+export const flashcards = [...f_dbt05, ...f_dbt01, ...f_dbt02, ...f_dbt03, ...f_dbt04];
