@@ -11,6 +11,7 @@ import { note as note_nsq09, questions as q_nsq09, flashcards as f_nsq09 } from 
 import { note as note_nsq10, questions as q_nsq10, flashcards as f_nsq10 } from './nsq_l10';
 import { note as note_nsq11, questions as q_nsq11, flashcards as f_nsq11 } from './nsq_l11';
 import { note as note_nsq12, questions as q_nsq12, flashcards as f_nsq12 } from './nsq_l12';
+import { note as note_nsq13, questions as q_nsq13, flashcards as f_nsq13 } from './nsq_l13';
 
 export const topics = [
   { id: 'nsq-l01', title: "CAP theorem and consistency", level: 'Medium', mins: 8, note: note_nsq01 },
@@ -25,7 +26,8 @@ export const topics = [
   { id: 'nsq-l10', title: "DynamoDB keys and indexes", level: 'Hard', mins: 8, note: note_nsq10 },
   { id: 'nsq-l11', title: "Sharding and consistent hashing", level: 'Hard', mins: 7, note: note_nsq11 },
   { id: 'nsq-l12', title: "Replication and consensus", level: 'Hard', mins: 7, note: note_nsq12 },
+  { id: 'nsq-l13', title: "Search and vector databases", level: 'Medium', mins: 8, note: note_nsq13 },
 ];
 
-export const questions = [...q_nsq06, ...q_nsq07, ...q_nsq08, ...q_nsq09, ...q_nsq10, ...q_nsq11, ...q_nsq12, ...q_nsq01, ...q_nsq02, ...q_nsq03, ...q_nsq04, ...q_nsq05];
-export const flashcards = [...f_nsq06, ...f_nsq07, ...f_nsq08, ...f_nsq09, ...f_nsq10, ...f_nsq11, ...f_nsq12, ...f_nsq01, ...f_nsq02, ...f_nsq03, ...f_nsq04, ...f_nsq05];
+export const questions = [...q_nsq06, ...q_nsq07, ...q_nsq08, ...q_nsq09, ...q_nsq10, ...q_nsq11, ...q_nsq12, ...q_nsq13, ...q_nsq01, ...q_nsq02, ...q_nsq03, ...q_nsq04, ...q_nsq05];
+export const flashcards = [...f_nsq06, ...f_nsq07, ...f_nsq08, ...f_nsq09, ...f_nsq10, ...f_nsq11, ...f_nsq12, ...f_nsq13, ...f_nsq01, ...f_nsq02, ...f_nsq03, ...f_nsq04, ...f_nsq05];
