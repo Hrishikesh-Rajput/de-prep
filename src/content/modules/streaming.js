@@ -4,6 +4,7 @@ import { note as note_stm02, questions as q_stm02, flashcards as f_stm02 } from 
 import { note as note_stm03, questions as q_stm03, flashcards as f_stm03 } from './stm_l03';
 import { note as note_stm04, questions as q_stm04, flashcards as f_stm04 } from './stm_l04';
 import { note as note_stm05, questions as q_stm05, flashcards as f_stm05 } from './stm_l05';
+import { note as note_stm06, questions as q_stm06, flashcards as f_stm06 } from './stm_l06';
 
 export const topics = [
   { id: 'stm-l01', title: "Kafka topics and partitions", level: 'Easy', mins: 8, note: note_stm01 },
@@ -11,7 +12,8 @@ export const topics = [
   { id: 'stm-l03', title: "Consumer groups and rebalancing", level: 'Medium', mins: 8, note: note_stm03 },
   { id: 'stm-l04', title: "Event time and late data", level: 'Medium', mins: 8, note: note_stm04 },
   { id: 'stm-l05', title: "Watermarks", level: 'Hard', mins: 8, note: note_stm05 },
+  { id: 'stm-l06', title: "Producers in depth", level: 'Medium', mins: 7, note: note_stm06 },
 ];
 
-export const questions = [...q_stm01, ...q_stm02, ...q_stm03, ...q_stm04, ...q_stm05];
-export const flashcards = [...f_stm01, ...f_stm02, ...f_stm03, ...f_stm04, ...f_stm05];
+export const questions = [...q_stm06, ...q_stm01, ...q_stm02, ...q_stm03, ...q_stm04, ...q_stm05];
+export const flashcards = [...f_stm06, ...f_stm01, ...f_stm02, ...f_stm03, ...f_stm04, ...f_stm05];
