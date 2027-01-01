@@ -4,6 +4,7 @@ import { note as note_nsq02, questions as q_nsq02, flashcards as f_nsq02 } from 
 import { note as note_nsq03, questions as q_nsq03, flashcards as f_nsq03 } from './nsq_l03';
 import { note as note_nsq04, questions as q_nsq04, flashcards as f_nsq04 } from './nsq_l04';
 import { note as note_nsq05, questions as q_nsq05, flashcards as f_nsq05 } from './nsq_l05';
+import { note as note_nsq06, questions as q_nsq06, flashcards as f_nsq06 } from './nsq_l06';
 
 export const topics = [
   { id: 'nsq-l01', title: "CAP theorem and consistency", level: 'Medium', mins: 8, note: note_nsq01 },
@@ -11,7 +12,8 @@ export const topics = [
   { id: 'nsq-l03', title: "Document databases", level: 'Easy', mins: 8, note: note_nsq03 },
   { id: 'nsq-l04', title: "Wide-column databases", level: 'Hard', mins: 8, note: note_nsq04 },
   { id: 'nsq-l05', title: "Graph databases", level: 'Medium', mins: 8, note: note_nsq05 },
+  { id: 'nsq-l06', title: "Choosing a database", level: 'Easy', mins: 7, note: note_nsq06 },
 ];
 
-export const questions = [...q_nsq01, ...q_nsq02, ...q_nsq03, ...q_nsq04, ...q_nsq05];
-export const flashcards = [...f_nsq01, ...f_nsq02, ...f_nsq03, ...f_nsq04, ...f_nsq05];
+export const questions = [...q_nsq06, ...q_nsq01, ...q_nsq02, ...q_nsq03, ...q_nsq04, ...q_nsq05];
+export const flashcards = [...f_nsq06, ...f_nsq01, ...f_nsq02, ...f_nsq03, ...f_nsq04, ...f_nsq05];
