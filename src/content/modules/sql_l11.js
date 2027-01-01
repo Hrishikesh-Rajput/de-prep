@@ -5,14 +5,18 @@ export const note = `
 
 **Technically:** a cursor is a database object that walks through a result set one row at a time. SQL is built to work on whole sets, so cursors are usually the slow choice.
 
-All examples use these tables:
+All examples use ChaiKart's tables (amount is the order total):
 
-| order_id | customer_id | amount | status |
+| order_id | cust_id | amount | status |
 |---|---|---|---|
-| 101 | 1 | 200 | open |
+| 101 | 1 | 250 | open |
 | 102 | 2 | 500 | open |
-| 103 | 1 | 300 | open |
-| 104 | 1 | 100 | open |
+| 103 | 1 | 20 | open |
+| 104 | 1 | 200 | open |
+
+## The ChaiKart example
+
+ChaiKart wants to mark every open order as packed. A cursor fetches and updates order 101, then 102, then 103, then 104. One UPDATE does all four together.
 
 ## 1. Anatomy of a cursor
 
@@ -72,20 +76,20 @@ WHERE status = 'open';
 **In simple words:** A window function looks back at earlier rows without looping.
 
 ~~~sql
-SELECT order_id, customer_id, amount,
+SELECT order_id, cust_id, amount,
        SUM(amount) OVER (
-         PARTITION BY customer_id
+         PARTITION BY cust_id
          ORDER BY order_id
          ROWS UNBOUNDED PRECEDING
        ) AS running_total
 FROM dbo.orders;
 ~~~
 
-| order_id | customer_id | amount | running_total |
+| order_id | cust_id | amount | running_total |
 |---|---|---|---|
-| 101 | 1 | 200 | 200 |
-| 103 | 1 | 300 | 500 |
-| 104 | 1 | 100 | 600 |
+| 101 | 1 | 250 | 250 |
+| 103 | 1 | 20 | 270 |
+| 104 | 1 | 200 | 470 |
 | 102 | 2 | 500 | 500 |
 
 ## 6. Other set-based tools
@@ -169,41 +173,41 @@ Tap a view, or use Prev and Next.
 | **Analytics** | Window functions give running totals and rankings. |
 | **Spark and warehouses** | The same idea: transform whole columns, never loop over rows in the driver. |
 
-**Real scenario:** a month-end job looped over 2 million invoices and updated them one by one, taking 5 hours. A single UPDATE joined to a rates table finished in 4 minutes.
+**Real scenario:** ChaiKart's month-end job looped over 2 million orders and updated them one by one, taking 5 hours. A single UPDATE joined to a rates table finished in 4 minutes.
 `;
 
 export const questions = [
   {
     id: 'sql-q51', topic: 'sql-l11',
-    q: 'Why is a set-based UPDATE usually faster than a cursor?',
+    q: 'Marking all ChaiKart orders as packed: why is one UPDATE usually faster than a cursor?',
     options: ['It skips the transaction log', 'It handles all rows in one planned statement instead of one statement per row', 'It does not take locks', 'It only runs in memory'],
     answer: 1,
     exp: 'One statement is optimised and executed once. A cursor pays the overhead again for every row.',
   },
   {
     id: 'sql-q52', topic: 'sql-l11',
-    q: 'Which cursor declaration is the cheapest for reading rows once, in order?',
+    q: 'Which cursor is the cheapest for reading ChaiKart\'s orders once, in order?',
     options: ['GLOBAL DYNAMIC', 'LOCAL FAST_FORWARD', 'KEYSET', 'SCROLL'],
     answer: 1,
     exp: 'FAST_FORWARD is forward only and read only, and LOCAL limits its scope.',
   },
   {
     id: 'sql-q53', topic: 'sql-l11',
-    q: 'What does @@FETCH_STATUS = 0 mean?',
+    q: 'A cursor walks ChaiKart\'s orders. What does @@FETCH_STATUS = 0 mean?',
     options: ['The cursor is closed', 'The last FETCH returned a row', 'There are no rows', 'The fetch failed'],
     answer: 1,
     exp: '0 means success, so the loop continues. It becomes non-zero when no row is returned.',
   },
   {
     id: 'sql-q54', topic: 'sql-l11',
-    q: 'Which is the best way to calculate a running total per customer?',
-    options: ['A cursor with a variable', 'SUM() OVER (PARTITION BY customer_id ORDER BY order_id ROWS UNBOUNDED PRECEDING)', 'GROUP BY customer_id', 'A scalar function per row'],
+    q: 'Which is the best way to calculate each ChaiKart customer\'s running total?',
+    options: ['A cursor with a variable', 'SUM() OVER (PARTITION BY cust_id ORDER BY order_id ROWS UNBOUNDED PRECEDING)', 'GROUP BY cust_id', 'A scalar function per row'],
     answer: 1,
     exp: 'A window function keeps every row and adds the total so far. GROUP BY would collapse the rows.',
   },
   {
     id: 'sql-q55', topic: 'sql-l11',
-    q: 'You must delete 50 million old rows from a busy table. What is a sensible approach?',
+    q: 'ChaiKart must delete 50 million old orders while checkout is running. What is a sensible approach?',
     options: ['One cursor, deleting one row at a time', 'Delete in batches, for example DELETE TOP (5000) in a loop', 'One giant DELETE in business hours', 'Update them to NULL first'],
     answer: 1,
     exp: 'Batches keep each transaction short, so locks and log growth stay under control.',
@@ -211,8 +215,8 @@ export const questions = [
 ];
 
 export const flashcards = [
-  { id: 'sql-f41', topic: 'sql-l11', front: 'The five cursor steps?', back: 'DECLARE, OPEN, FETCH in a loop, CLOSE, DEALLOCATE.' },
-  { id: 'sql-f42', topic: 'sql-l11', front: 'How do you replace a running-total cursor?', back: 'SUM() OVER (PARTITION BY ... ORDER BY ... ROWS UNBOUNDED PRECEDING).' },
-  { id: 'sql-f43', topic: 'sql-l11', front: 'Batching vs cursor?', back: 'Batching loops over chunks of rows with short transactions. A cursor loops over single rows.' },
-  { id: 'sql-f44', topic: 'sql-l11', front: 'When is a cursor acceptable?', back: 'Admin tasks per object, calling a procedure per item, or small rare lists.' },
+  { id: 'sql-f41', topic: 'sql-l11', front: 'The five cursor steps?', back: 'DECLARE, OPEN, FETCH in a loop, CLOSE, DEALLOCATE. (ChaiKart: marking orders as packed.)' },
+  { id: 'sql-f42', topic: 'sql-l11', front: 'How do you replace a running-total cursor?', back: 'SUM() OVER (PARTITION BY ... ORDER BY ... ROWS UNBOUNDED PRECEDING). (ChaiKart: marking orders as packed.)' },
+  { id: 'sql-f43', topic: 'sql-l11', front: 'Batching vs cursor?', back: 'Batching loops over chunks of rows with short transactions. A cursor loops over single rows. (ChaiKart: marking orders as packed.)' },
+  { id: 'sql-f44', topic: 'sql-l11', front: 'When is a cursor acceptable?', back: 'Admin tasks per object, calling a procedure per item, or small rare lists. (ChaiKart: marking orders as packed.)' },
 ];

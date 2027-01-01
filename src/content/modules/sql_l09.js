@@ -5,20 +5,24 @@ export const note = `
 
 **Technically:** a user-defined function (UDF) is a named routine stored in the database that takes parameters and returns either one value or a table. It is called from inside SQL statements.
 
-All examples use these tables:
+All examples use ChaiKart's tables (amount is the order total):
 
-| order_id | customer_id | amount |
+| order_id | cust_id | amount |
 |---|---|---|
-| 101 | 1 | 200 |
+| 101 | 1 | 250 |
 | 102 | 2 | 500 |
-| 103 | 1 | 300 |
-| 104 | 1 | 100 |
+| 103 | 1 | 20 |
+| 104 | 1 | 200 |
 
-| customer_id | name |
+| cust_id | name |
 |---|---|
 | 1 | Asha |
 | 2 | Ravi |
 | 3 | Meera |
+
+## The ChaiKart example
+
+Every invoice needs the price with 18% tax: Pen 10 becomes 11.80, Bag 500 becomes 590, Book 200 becomes 236. A function writes that rule once.
 
 ## 1. The three kinds
 
@@ -77,13 +81,13 @@ WHERE o.type = 'FN';
 **Example**
 
 ~~~sql
-CREATE OR ALTER FUNCTION dbo.fn_CustomerOrders (@customer_id INT)
+CREATE OR ALTER FUNCTION dbo.fn_CustomerOrders (@cust_id INT)
 RETURNS TABLE
 AS
 RETURN (
   SELECT order_id, amount
   FROM dbo.orders
-  WHERE customer_id = @customer_id
+  WHERE cust_id = @cust_id
 );
 GO
 
@@ -100,13 +104,13 @@ SELECT * FROM dbo.fn_CustomerOrders(1);   -- rows 101, 103, 104
 
 ~~~sql
 CREATE OR ALTER FUNCTION dbo.fn_CustomerSummary ()
-RETURNS @out TABLE (customer_id INT, total INT, band VARCHAR(10))
+RETURNS @out TABLE (cust_id INT, total INT, band VARCHAR(10))
 AS
 BEGIN
-  INSERT INTO @out (customer_id, total)
-  SELECT customer_id, SUM(amount) FROM dbo.orders GROUP BY customer_id;
+  INSERT INTO @out (cust_id, total)
+  SELECT cust_id, SUM(amount) FROM dbo.orders GROUP BY cust_id;
 
-  UPDATE @out SET band = CASE WHEN total >= 600 THEN 'gold' ELSE 'silver' END;
+  UPDATE @out SET band = CASE WHEN total >= 450 THEN 'gold' ELSE 'silver' END;
   RETURN;
 END;
 ~~~
@@ -122,11 +126,11 @@ Most of these can be rewritten as a single SELECT, and then as an inline functio
 ~~~sql
 SELECT c.name, o.order_id, o.amount
 FROM dbo.customers c
-CROSS APPLY dbo.fn_CustomerOrders(c.customer_id) o;   -- Meera is missing
+CROSS APPLY dbo.fn_CustomerOrders(c.cust_id) o;   -- Meera is missing
 
 SELECT c.name, o.order_id, o.amount
 FROM dbo.customers c
-OUTER APPLY dbo.fn_CustomerOrders(c.customer_id) o;   -- Meera shows with NULLs
+OUTER APPLY dbo.fn_CustomerOrders(c.cust_id) o;   -- Meera shows with NULLs
 ~~~
 
 ## 7. What a function cannot do
@@ -230,41 +234,41 @@ Tap a view, or use Prev and Next.
 | **Top-N per group** | APPLY with TOP returns the latest 3 orders per customer. |
 | **Cloud warehouses** | Teams write SQL or Python UDFs for parsing and masking. |
 
-**Real scenario:** a nightly report took 40 minutes. It called a scalar function that looked up an exchange rate for each of 20 million rows. Replacing the function with a join to the rate table brought it down to 2 minutes.
+**Real scenario:** ChaiKart's nightly report took 40 minutes because a scalar function looked up an exchange rate for each of 20 million order rows. A join to the rate table made it far faster.
 `;
 
 export const questions = [
   {
     id: 'sql-q41', topic: 'sql-l09',
-    q: 'Which kind of function is expanded into the calling query like a view with parameters?',
+    q: 'ChaiKart wants a reusable \'orders of one customer\' query with a parameter. Which kind of function is expanded into the calling query like a view?',
     options: ['Scalar function', 'Inline table-valued function', 'Multi-statement table-valued function', 'Stored procedure'],
     answer: 1,
     exp: 'An inline table-valued function is a single SELECT, so the optimizer folds it into the query and uses indexes and statistics normally.',
   },
   {
     id: 'sql-q42', topic: 'sql-l09',
-    q: 'What is a function in SQL Server NOT allowed to do?',
+    q: 'What is a ChaiKart function NOT allowed to do?',
     options: ['Return a table', 'Accept parameters', 'Update rows in a permanent table', 'Be used in a SELECT'],
     answer: 2,
     exp: 'Functions may not change database state. Use a stored procedure for INSERT, UPDATE or DELETE on real tables.',
   },
   {
     id: 'sql-q43', topic: 'sql-l09',
-    q: 'Customer Meera has no orders. Which keeps her in the result?',
+    q: 'ChaiKart\'s Meera has no orders. Which keeps her in the result of customers with their orders?',
     options: ['CROSS APPLY', 'OUTER APPLY', 'INNER JOIN', 'None of them can'],
     answer: 1,
     exp: 'OUTER APPLY works like a left join: rows with nothing returned stay, with NULLs.',
   },
   {
     id: 'sql-q44', topic: 'sql-l09',
-    q: 'Which condition can use an index seek on order_date?',
+    q: 'ChaiKart filters orders by order_date. Which condition can use an index seek?',
     options: ['WHERE YEAR(order_date) = 2026', "WHERE order_date >= '2026-01-01' AND order_date < '2027-01-01'", "WHERE CONVERT(VARCHAR(4), order_date, 112) = '2026'", 'WHERE DATEPART(year, order_date) + 0 = 2026'],
     answer: 1,
     exp: 'The column is left bare. Wrapping it in a function or arithmetic generally forces a scan.',
   },
   {
     id: 'sql-q45', topic: 'sql-l09',
-    q: 'What does SQL Server 2019 scalar UDF inlining do?',
+    q: 'What does SQL Server 2019 scalar UDF inlining do for ChaiKart\'s tax function?',
     options: ['Turns every function into a view', 'Folds many scalar functions into the query so they no longer run row by row', 'Caches the results forever', 'Lets functions modify data'],
     answer: 1,
     exp: 'Eligible scalar functions are rewritten into the calling query at compatibility level 150 or higher. Not every function qualifies.',
@@ -272,8 +276,8 @@ export const questions = [
 ];
 
 export const flashcards = [
-  { id: 'sql-f33', topic: 'sql-l09', front: 'The three kinds of UDF?', back: 'Scalar (one value), inline table-valued (one SELECT, fast), multi-statement table-valued (fill a table, optimizer guesses).' },
-  { id: 'sql-f34', topic: 'sql-l09', front: 'Why can a scalar UDF be slow?', back: 'It may run once per row, block parallelism and hide its cost. SQL Server 2019+ can inline many of them.' },
-  { id: 'sql-f35', topic: 'sql-l09', front: 'CROSS APPLY vs OUTER APPLY?', back: 'CROSS drops rows when the function returns nothing. OUTER keeps them with NULLs.' },
-  { id: 'sql-f36', topic: 'sql-l09', front: 'What does SARGable mean?', back: 'The filter can use an index seek. Keep the column bare: no function or maths around it.' },
+  { id: 'sql-f33', topic: 'sql-l09', front: 'The three kinds of UDF?', back: 'Scalar (one value), inline table-valued (one SELECT, fast), multi-statement table-valued (fill a table, optimizer guesses). (ChaiKart: a with_tax function for prices.)' },
+  { id: 'sql-f34', topic: 'sql-l09', front: 'Why can a scalar UDF be slow?', back: 'It may run once per row, block parallelism and hide its cost. SQL Server 2019+ can inline many of them. (ChaiKart: a with_tax function for prices.)' },
+  { id: 'sql-f35', topic: 'sql-l09', front: 'CROSS APPLY vs OUTER APPLY?', back: 'CROSS drops rows when the function returns nothing. OUTER keeps them with NULLs. (ChaiKart: a with_tax function for prices.)' },
+  { id: 'sql-f36', topic: 'sql-l09', front: 'What does SARGable mean?', back: 'The filter can use an index seek. Keep the column bare: no function or maths around it. (ChaiKart: a with_tax function for prices.)' },
 ];

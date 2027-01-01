@@ -1,7 +1,7 @@
 export const note = `
 # Normalization B: BCNF and denormalization
 
-**In simple words:** Lesson 3 gave you the first three rules. This lesson adds one stricter rule (BCNF), then teaches you when to break the rules **on purpose** to make reports fast.
+**In simple words:** Lesson 3 gave you the first three rules. This lesson adds one stricter rule (BCNF), then delivers you when to break the rules **on purpose** to make reports fast.
 
 **Technically:** BCNF tightens 3NF. Denormalization deliberately reintroduces redundancy to speed up reads.
 
@@ -11,23 +11,23 @@ export const note = `
 
 **Technically:** a column set X that functionally determines another column Y (X → Y).
 
-**Example:** this table records which teacher teaches a student a subject.
+**Example:** this ChaiKart table records which delivery agent serves a customer for each product category.
 
-| student | subject | teacher |
+| customer | category | agent |
 |---|---|---|
-| Asha | Maths | Rao |
-| Asha | Physics | Iyer |
-| Ravi | Maths | Rao |
-| Meera | Maths | Khan |
+| Asha | Stationery | Kiran |
+| Asha | Travel | Sana |
+| Ravi | Stationery | Kiran |
+| Meera | Stationery | Dev |
 
-Rules of this school: each teacher teaches **one** subject, and a student has **one** teacher per subject.
+ChaiKart rules: each agent delivers **one** category, and a customer has **one** agent per category.
 
 | Dependency | Meaning |
 |---|---|
-| teacher → subject | Rao always means Maths |
-| (student, subject) → teacher | one teacher per student per subject |
+| agent → category | Kiran always means Stationery |
+| (customer, category) → agent | one agent per customer per category |
 
-Candidate keys: **(student, subject)** and **(student, teacher)**. Both identify every row.
+Candidate keys: **(customer, category)** and **(customer, agent)**. Both identify every row.
 
 ## 2. BCNF (Boyce-Codd normal form)
 
@@ -35,35 +35,35 @@ Candidate keys: **(student, subject)** and **(student, teacher)**. Both identify
 
 **Technically:** for every dependency X → Y, X must be a key (a superkey). There are no exceptions.
 
-**Example:** teacher → subject. Is teacher a key? No. Rao appears twice, so teacher cannot identify a row. The table **breaks BCNF**.
+**Example:** agent → category. Is agent a key? No. Kiran appears twice, so agent cannot identify a row. The table **breaks BCNF**.
 
 The anomalies are real:
 
 | Anomaly | What happens |
 |---|---|
-| Update | Rao switches to Physics. You must change every Rao row. Miss one and Rao teaches two subjects. |
-| Insert | You cannot record "Das teaches Chemistry" until a student is assigned to Das. |
+| Update | Kiran switches to Travel. You must change every Kiran row. Miss one and Kiran delivers two categories. |
+| Insert | You cannot record "Imran delivers Study items" until a customer is assigned to Imran. |
 
 Fix: split so that every determinant is a key.
 
-| teacher_subject (key: teacher) | student_teacher (key: student, teacher) |
+| agent_category (key: agent) | customer_agent (key: customer, agent) |
 |---|---|
-| Rao, Maths | Asha, Rao |
-| Iyer, Physics | Asha, Iyer |
-| Khan, Maths | Ravi, Rao |
-| | Meera, Khan |
+| Kiran, Stationery | Asha, Kiran |
+| Sana, Travel | Asha, Sana |
+| Dev, Stationery | Ravi, Kiran |
+| | Meera, Dev |
 
 Joining the two tables gives back the original rows, so nothing is lost.
 
 ~~~sql
-CREATE TABLE teacher_subject (
-  teacher VARCHAR(50) PRIMARY KEY,
-  subject VARCHAR(50) NOT NULL
+CREATE TABLE agent_category (
+  agent VARCHAR(50) PRIMARY KEY,
+  category VARCHAR(50) NOT NULL
 );
-CREATE TABLE student_teacher (
-  student VARCHAR(50) NOT NULL,
-  teacher VARCHAR(50) NOT NULL REFERENCES teacher_subject(teacher),
-  PRIMARY KEY (student, teacher)
+CREATE TABLE customer_agent (
+  customer VARCHAR(50) NOT NULL,
+  agent VARCHAR(50) NOT NULL REFERENCES agent_category(agent),
+  PRIMARY KEY (customer, agent)
 );
 ~~~
 
@@ -78,15 +78,15 @@ CREATE TABLE student_teacher (
 | 3NF | X is a key, **or** Y is part of some candidate key |
 | BCNF | X is a key. Nothing else. |
 
-**Example:** teacher → subject. teacher is not a key, but subject is part of the key (student, subject). So the table **passes 3NF and fails BCNF**.
+**Example:** agent → category. agent is not a key, but category is part of the key (customer, category). So the table **passes 3NF and fails BCNF**.
 
-They differ only when candidate keys **overlap** (here both keys contain student). With a single key, a 3NF table is already in BCNF.
+They differ only when candidate keys **overlap** (here both keys contain customer). With a single key, a 3NF table is already in BCNF.
 
 ## 4. The cost of BCNF
 
 **In simple words:** Splitting fixes the anomalies, but one rule can get lost.
 
-**Example:** "a student has one teacher per subject" was enforced by the key (student, subject). After the split it is no longer a key rule. A student could be linked to two Maths teachers. You need a trigger or an application check to keep it.
+**Example:** "a customer has one agent per category" was enforced by the key (customer, category). After the split it is no longer a key rule. A customer could be linked to two Stationery agents. You need a trigger or an application check to keep it.
 
 Remember: a split into 3NF can always keep every rule. A split into BCNF is always lossless, but may lose a rule. Most real designs stop at 3NF, and use BCNF where such a table appears.
 
@@ -108,31 +108,31 @@ Remember: a split into 3NF can always keep every rule. A split into BCNF is alwa
 
 ~~~sql
 -- Normalized: 3 joins every time the report runs
-SELECT c.customer_city, SUM(l.qty * p.price) AS revenue
-FROM order_lines l
-JOIN products  p ON p.product_id  = l.product_id
+SELECT c.city, SUM(l.qty * p.price) AS revenue
+FROM order_items l
+JOIN products  p ON p.prod_id  = l.prod_id
 JOIN orders    o ON o.order_id    = l.order_id
-JOIN customers c ON c.customer_id = o.customer_id
-GROUP BY c.customer_city;
+JOIN customers c ON c.cust_id = o.cust_id
+GROUP BY c.city;
 
 -- Denormalized: one wide table, rebuilt every night from the normalized tables
-CREATE TABLE report_sales AS
-SELECT o.order_id, c.customer_name, c.customer_city,
-       p.product_name, l.qty * p.price AS amount
-FROM order_lines l
-JOIN products  p ON p.product_id  = l.product_id
+CREATE TABLE sales_wide AS
+SELECT o.order_id, c.name, c.city,
+       p.item, l.qty * p.price AS amount
+FROM order_items l
+JOIN products  p ON p.prod_id  = l.prod_id
 JOIN orders    o ON o.order_id    = l.order_id
-JOIN customers c ON c.customer_id = o.customer_id;
+JOIN customers c ON c.cust_id = o.cust_id;
 
 -- The report now needs no joins
-SELECT customer_city, SUM(amount) FROM report_sales GROUP BY customer_city;
+SELECT city, SUM(amount) FROM sales_wide GROUP BY city;
 ~~~
 
 **Common techniques**
 
 | Technique | Example |
 |---|---|
-| Pre-joined wide table | report_sales above |
+| Pre-joined wide table | sales_wide above |
 | Derived column | order_total stored on orders |
 | Summary table | daily_sales (one row per day) |
 | Nested columns | an array of items inside the order record |
@@ -147,21 +147,21 @@ SELECT customer_city, SUM(amount) FROM report_sales GROUP BY customer_city;
 **Example**
 
 ~~~sql
-CREATE TABLE order_lines (
+CREATE TABLE order_items (
   order_id   INT NOT NULL,
-  product_id INT NOT NULL,
+  prod_id INT NOT NULL,
   qty        INT NOT NULL,
   unit_price DECIMAL(10,2) NOT NULL,   -- price at the time of sale
-  PRIMARY KEY (order_id, product_id)
+  PRIMARY KEY (order_id, prod_id)
 );
 ~~~
 
-The Pen costs 10 when order 101 is placed. Next month it costs 12.
+A Pen costs 10 when Asha buys 5 of them in order 101. Next month it costs 12.
 
 | Design | Revenue of order 101 later |
 |---|---|
-| Snapshot (unit_price stored) | 2 x 10 = 20. History is correct. |
-| Join to the current price | 2 x 12 = 24. History was rewritten. |
+| Snapshot (unit_price stored) | 5 x 10 = 50. History is correct. |
+| Join to the current price | 5 x 12 = 60. History was rewritten. |
 
 Do the same for tax rate, address at shipping time, and any value that must stay as it was. This is the base idea of SCD Type 2 (Lesson 16).
 
@@ -204,7 +204,7 @@ Tap a view, or use Prev and Next.
 
 | Where | How |
 |---|---|
-| **App databases (OLTP)** | Stay at 3NF. BCNF problems show up in "who is assigned to what" tables, such as teacher and subject or doctor and ward. |
+| **App databases (OLTP)** | Stay at 3NF. BCNF problems show up in "who is assigned to what" tables, such as agent and category or picker and warehouse aisle. |
 | **Warehouses and lakehouse** | The gold layer holds wide, pre-joined tables and star schemas (Lessons 16 and 27). Source and bronze layers keep the normalized shape. |
 | **BI dashboards** | Pre-joined or aggregated tables make dashboards load in seconds instead of minutes. |
 | **Pipelines** | The denormalized table is derived. It is rebuilt or incrementally refreshed from the source, with row-count and key checks (Lesson 19). |
@@ -212,7 +212,7 @@ Tap a view, or use Prev and Next.
 | **Microservices** | Each service keeps a local copy of data it needs from others (a customer name) and refreshes it from events. It is eventually consistent. |
 | **Caches and search** | Redis and Elasticsearch hold denormalized documents for fast reads. |
 
-**Real scenario:** a dashboard took 4 minutes per load by joining 6 tables over 800 million rows. The team built a nightly wide table, report_sales, rebuilt from the source, and the dashboard dropped to 3 seconds. Later someone fixed a city directly in the wide table. The next rebuild overwrote it, and users said the numbers "reverted". The rule since then: fix it in the source, then rebuild.
+**Real scenario:** ChaiKart's sales dashboard took 4 minutes per load by joining 6 tables over 800 million rows. The team built a nightly wide table, sales_wide, rebuilt from the source, and the dashboard dropped to 3 seconds. Later someone fixed a city directly in the wide table. The next rebuild overwrote it, and users said the numbers "reverted". The rule since then: fix it in the source, then rebuild.
 `;
 
 export const questions = [
@@ -225,10 +225,10 @@ export const questions = [
   },
   {
     id: 'sql-q17', topic: 'sql-l04',
-    q: 'Table (student, subject, teacher) has candidate keys {student, subject} and {student, teacher}, and the rule teacher → subject. Which statement is true?',
+    q: 'Table (customer, category, agent) has candidate keys {customer, category} and {customer, agent}, and the rule agent → category. Which statement is true?',
     options: ['It breaks 1NF', 'It breaks 2NF', 'It is in 3NF but breaks BCNF', 'It is in BCNF'],
     answer: 2,
-    exp: 'subject is part of a candidate key, so 3NF lets teacher → subject through. But teacher is not a key, so BCNF fails.',
+    exp: 'category is part of a candidate key, so 3NF lets agent → category through. But agent is not a key, so BCNF fails.',
   },
   {
     id: 'sql-q18', topic: 'sql-l04',
@@ -246,7 +246,7 @@ export const questions = [
   },
   {
     id: 'sql-q20', topic: 'sql-l04',
-    q: 'order_lines stores unit_price copied from products at the time of sale. Why is this good, not bad redundancy?',
+    q: 'order_items stores unit_price copied from products at the time of sale. Why is this good, not bad redundancy?',
     options: ['It saves a join and is never needed', 'It records the price at that moment, so history stays correct when the catalogue price changes', 'It is required by 2NF', 'It makes the table smaller'],
     answer: 1,
     exp: 'The price at sale time is a different fact from today\'s price. Without the copy, a price change would rewrite old revenue.',
@@ -254,8 +254,8 @@ export const questions = [
 ];
 
 export const flashcards = [
-  { id: 'sql-f13', topic: 'sql-l04', front: 'BCNF in one line?', back: 'Whoever decides a fact must be a key: for every X → Y, X must identify the row on its own.' },
-  { id: 'sql-f14', topic: 'sql-l04', front: '3NF vs BCNF?', back: 'BCNF is stricter. They differ only when candidate keys overlap: 3NF lets a non-key column decide part of a key, BCNF does not.' },
-  { id: 'sql-f15', topic: 'sql-l04', front: 'When should you denormalize?', back: 'For read-heavy reporting where joins are costly, from a normalized source, rebuilt by a pipeline. Not for write-heavy OLTP tables.' },
-  { id: 'sql-f16', topic: 'sql-l04', front: 'Redundancy that is really history?', back: 'unit_price on an order line is the price at the time of sale, a different fact from today\'s catalogue price. Keep it.' },
+  { id: 'sql-f13', topic: 'sql-l04', front: 'BCNF in one line?', back: 'Whoever decides a fact must be a key: for every X → Y, X must identify the row on its own. At ChaiKart: each delivery agent handles one category, so agent must be a key.' },
+  { id: 'sql-f14', topic: 'sql-l04', front: '3NF vs BCNF?', back: 'BCNF is stricter. They differ only when candidate keys overlap: 3NF lets a non-key column decide part of a key, BCNF does not. At ChaiKart: agent decides category while (customer, category) is a key.' },
+  { id: 'sql-f15', topic: 'sql-l04', front: 'When should you denormalize?', back: 'For read-heavy reporting where joins are costly, from a normalized source, rebuilt by a pipeline. Not for write-heavy OLTP tables. At ChaiKart: the wide sales table behind the dashboard.' },
+  { id: 'sql-f16', topic: 'sql-l04', front: 'Redundancy that is really history?', back: 'unit_price on an order line is the price at the time of sale, a different fact from today\'s catalogue price. Keep it. At ChaiKart: the pen price Asha paid on order 101.' },
 ];

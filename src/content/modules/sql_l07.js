@@ -5,14 +5,14 @@ export const note = `
 
 **Technically:** temporary storage objects, held in the tempdb database, for intermediate results.
 
-All examples use these tables:
+All examples use ChaiKart's orders. Here each order also carries its total as amount.
 
-| order_id | customer_id | amount |
+| order_id | cust_id | amount |
 |---|---|---|
-| 101 | 1 | 200 |
-| 102 | 2 | 500 |
-| 103 | 3 | 300 |
-| 104 | 1 | 100 |
+| 101 | 1 (Asha) | 250 |
+| 102 | 2 (Ravi) | 500 |
+| 103 | 1 (Asha) | 20 |
+| 104 | 1 (Asha) | 200 |
 
 ## 1. Why temporary storage?
 
@@ -22,10 +22,10 @@ All examples use these tables:
 
 ~~~sql
 -- Step 1: total per customer, saved
-SELECT customer_id, SUM(amount) AS total
+SELECT cust_id, SUM(amount) AS total
 INTO #totals
 FROM orders
-GROUP BY customer_id;
+GROUP BY cust_id;
 
 -- Step 2: use the saved result as many times as you like
 SELECT * FROM #totals WHERE total > 250;
@@ -43,14 +43,14 @@ SELECT COUNT(*) FROM #totals;
 ~~~sql
 CREATE TABLE #orders_big (
   order_id    INT PRIMARY KEY,
-  customer_id INT NOT NULL,
+  cust_id INT NOT NULL,
   amount      INT NOT NULL
 );
 
 INSERT INTO #orders_big
-SELECT order_id, customer_id, amount FROM orders WHERE amount >= 300;
+SELECT order_id, cust_id, amount FROM orders WHERE amount >= 300;
 
-CREATE INDEX IX_big_customer ON #orders_big(customer_id);   -- add indexes later
+CREATE INDEX IX_big_customer ON #orders_big(cust_id);   -- add indexes later
 
 SELECT * FROM #orders_big;
 
@@ -85,13 +85,13 @@ INSERT INTO ##shared_ids VALUES (1), (2), (3);
 
 ~~~sql
 DECLARE @ids TABLE (
-  customer_id INT PRIMARY KEY,
+  cust_id INT PRIMARY KEY,
   total       INT NOT NULL,
   INDEX IX_total (total)          -- inline index (SQL Server 2014+)
 );
 
 INSERT INTO @ids
-SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id;
+SELECT cust_id, SUM(amount) FROM orders GROUP BY cust_id;
 
 SELECT * FROM @ids WHERE total > 250;
 ~~~
@@ -175,19 +175,19 @@ A table variable is useful when you want to **keep** some rows (for example erro
 ~~~sql
 -- CTE: one statement, nothing stored
 WITH big AS (
-  SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id
+  SELECT cust_id, SUM(amount) AS total FROM orders GROUP BY cust_id
 )
 SELECT * FROM big WHERE total > 250;
 
 -- #temp: stored, reusable, indexable
-SELECT customer_id, SUM(amount) AS total INTO #big FROM orders GROUP BY customer_id;
-CREATE CLUSTERED INDEX IX_big ON #big(customer_id);
+SELECT cust_id, SUM(amount) AS total INTO #big FROM orders GROUP BY cust_id;
+CREATE CLUSTERED INDEX IX_big ON #big(cust_id);
 SELECT * FROM #big WHERE total > 250;
 SELECT COUNT(*) FROM #big;
 
 -- Table variable: small sets
-DECLARE @big TABLE (customer_id INT PRIMARY KEY, total INT);
-INSERT @big SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id;
+DECLARE @big TABLE (cust_id INT PRIMARY KEY, total INT);
+INSERT @big SELECT cust_id, SUM(amount) FROM orders GROUP BY cust_id;
 ~~~
 
 | | CTE | #temp | @table variable |
@@ -253,7 +253,7 @@ Tap a view, or use Prev and Next.
 | **Restartability** | A temp table vanishes when the session dies, so restartable pipelines use permanent staging tables with a batch id. |
 | **Cloud and lakehouse** | Snowflake and BigQuery scripts use temporary tables. Databricks uses temporary views and Delta staging tables. |
 
-**Real scenario:** a nightly procedure put 2 million rows into a table variable and joined it to a large table. The optimizer assumed 1 row, picked a nested-loop join, and the job took 40 minutes. Switching to an indexed #temp table gave the optimizer real statistics. It chose a hash join, and the job finished in about 90 seconds.
+**Real scenario:** after a festival sale, ChaiKart's nightly procedure put 2 million order rows into a table variable and joined it to a large table. The optimizer assumed 1 row, picked a nested-loop join, and the job took 40 minutes. Switching to an indexed #temp table gave the optimizer real statistics. It chose a hash join, and the job finished in about 90 seconds.
 `;
 
 export const questions = [
@@ -266,7 +266,7 @@ export const questions = [
   },
   {
     id: 'sql-q32', topic: 'sql-l07',
-    q: 'A #temp table is created inside a stored procedure. When is it dropped?',
+    q: 'ChaiKart\'s daily report procedure creates a #temp table. When is it dropped?',
     options: ['When the procedure finishes (or earlier with DROP)', 'When the server restarts', 'Never', 'At midnight'],
     answer: 0,
     exp: 'A temp table made inside a procedure belongs to that procedure and is dropped when it returns.',
@@ -295,8 +295,8 @@ export const questions = [
 ];
 
 export const flashcards = [
-  { id: 'sql-f25', topic: 'sql-l07', front: '#, ## and @ in one line?', back: '# is private to your session, ## is shared by all sessions, and @ lives inside one batch only.' },
-  { id: 'sql-f26', topic: 'sql-l07', front: 'Temp table vs table variable?', back: 'Temp table: statistics, indexes, ALTER, rolls back, good for big sets. Table variable: no column statistics, does not roll back, good for small sets, functions and parameters.' },
-  { id: 'sql-f27', topic: 'sql-l07', front: 'Are table variables in memory only?', back: 'No. Both temp tables and table variables live in tempdb. Only memory-optimized table variables are in memory.' },
-  { id: 'sql-f28', topic: 'sql-l07', front: 'CTE vs temp table?', back: 'A CTE is a named query for one statement: nothing is stored, and it may run each time it is referenced. A temp table stores data you can reuse and index.' },
+  { id: 'sql-f25', topic: 'sql-l07', front: '#, ## and @ in one line?', back: '# is private to your session, ## is shared by all sessions, and @ lives inside one batch only. At ChaiKart: #today, ##shared_ids, @vip.' },
+  { id: 'sql-f26', topic: 'sql-l07', front: 'Temp table vs table variable?', back: 'Temp table: statistics, indexes, ALTER, rolls back, good for big sets. Table variable: no column statistics, does not roll back, good for small sets, functions and parameters. At ChaiKart: 400,000 festival orders go in #temp; 3 VIP ids fit in @vip.' },
+  { id: 'sql-f27', topic: 'sql-l07', front: 'Are table variables in memory only?', back: 'No. Both temp tables and table variables live in tempdb. Only memory-optimized table variables are in memory. At ChaiKart: @vip sits in tempdb too.' },
+  { id: 'sql-f28', topic: 'sql-l07', front: 'CTE vs temp table?', back: 'A CTE is a named query for one statement: nothing is stored, and it may run each time it is referenced. A temp table stores data you can reuse and index. At ChaiKart: a CTE of big orders is rebuilt on each use.' },
 ];

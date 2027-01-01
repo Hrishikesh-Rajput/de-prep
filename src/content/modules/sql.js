@@ -63,30 +63,40 @@ export const plan = rows.map(([n, date, phase, title]) => ({
 const keysNote = `
 # Keys
 
-All examples in this lesson use this small table:
+This course follows one shop from start to finish: **ChaiKart**, a small online store selling pens, bags and books. Its main tables:
 
-| student_id | email | name | dept_id |
+| Table | Columns | Holds |
+|---|---|---|
+| customers | cust_id, email, name, city | who buys |
+| products | prod_id, item, category, price | what is sold |
+| orders | order_id, cust_id, day, status | each purchase |
+| order_items | order_id, prod_id, qty | what is inside a purchase |
+
+In this lesson, a second customer also called Asha has signed up:
+
+| cust_id | email | name | city |
 |---|---|---|---|
-| 1 | a@x.com | Asha | 1 |
-| 2 | b@x.com | Ravi | 1 |
-| 3 | c@x.com | Asha | NULL |
+| 1 | asha@chai.in | Asha | Pune |
+| 2 | ravi@chai.in | Ravi | Mumbai |
+| 3 | meera@chai.in | Meera | Delhi |
+| 4 | asha.k@chai.in | Asha | NULL |
 
 ## 1. What is a key?
 
-**In simple words:** In a class, two students can share a name, but nobody shares a roll number. A key is the detail that points to exactly one row, with no confusion.
+**In simple words:** ChaiKart has two customers called Asha. The courier cannot deliver to "Asha", but customer number 4 means exactly one person. A key is the detail that points to exactly one row, with no confusion.
 
 **Technically:** a column, or a set of columns, that identifies rows or links tables.
 
 **Example**
 
 ~~~sql
-SELECT * FROM students WHERE name = 'Asha';     -- 2 rows (ids 1 and 3)
-SELECT * FROM students WHERE student_id = 1;    -- exactly 1 row
+SELECT * FROM customers WHERE name = 'Asha';   -- 2 rows (ids 1 and 4)
+SELECT * FROM customers WHERE cust_id = 1;     -- exactly 1 row
 ~~~
 
 ## 2. Super key
 
-**In simple words:** Any combination of details that points to exactly one student, even if it includes useless extras. "Roll number + favourite colour" still finds one student, but the colour adds nothing.
+**In simple words:** Any combination of details that points to exactly one customer, even if it includes useless extras. "Customer number + city" still finds one customer, but the city adds nothing.
 
 **Technically:** any set of columns whose values are unique for every row. It may contain extra columns.
 
@@ -94,22 +104,22 @@ SELECT * FROM students WHERE student_id = 1;    -- exactly 1 row
 
 | Column set | Unique for every row? | Super key? |
 |---|---|---|
-| \`{student_id, name}\` | Yes | Yes |
+| \`{cust_id, name}\` | Yes | Yes |
 | \`{email, name}\` | Yes | Yes |
-| \`{name}\` | No (students 1 and 3 collide) | No |
+| \`{name}\` | No (customers 1 and 4 collide) | No |
 
 ## 3. Candidate key
 
-**In simple words:** The shortest combination that still works. Remove anything and it stops being unique. Roll number alone works. Email alone works.
+**In simple words:** The shortest combination that still works. Remove anything and it stops being unique. Customer number alone works. Email alone works.
 
 **Technically:** a minimal super key. Removing any column breaks uniqueness.
 
 **Example: the drop test**
 
 ~~~text
-{student_id, name}  unique
-  drop name       -> {student_id}  still unique   => name is extra
-  drop student_id -> {name}        NOT unique
+{cust_id, name}  unique
+  drop name    -> {cust_id}  still unique   => name is extra
+  drop cust_id -> {name}     NOT unique
 Result: super key only (not minimal)
 
 {email}  nothing left to drop  => candidate key
@@ -117,102 +127,102 @@ Result: super key only (not minimal)
 
 ## 4. Primary key
 
-**In simple words:** From the shortlist of candidates, the one the school prints on the ID card. It is the official identifier, it can never be blank, and each table has only one.
+**In simple words:** From the shortlist of candidates, the one ChaiKart prints on every invoice. It is the official identifier, it can never be blank, and each table has only one.
 
 **Technically:** the candidate key you choose. It is unique and NOT NULL, one per table. In SQL Server it creates a clustered index by default.
 
 **Example**
 
 ~~~sql
-CREATE TABLE students (
-  student_id INT PRIMARY KEY,
-  email      VARCHAR(100) NOT NULL,
-  name       VARCHAR(100) NOT NULL,
-  dept_id    INT NULL
+CREATE TABLE customers (
+  cust_id INT PRIMARY KEY,
+  email   VARCHAR(100) NOT NULL,
+  name    VARCHAR(100) NOT NULL,
+  city    VARCHAR(50)  NULL
 );
 
-INSERT INTO students (student_id, email, name) VALUES (2, 'z@x.com', 'Zed');
+INSERT INTO customers (cust_id, email, name) VALUES (2, 'z@chai.in', 'Zed');
 -- fails: Violation of PRIMARY KEY constraint (id 2 already exists)
 
-INSERT INTO students (student_id, email, name) VALUES (NULL, 'y@x.com', 'Yan');
--- fails: Cannot insert the value NULL into column 'student_id'
+INSERT INTO customers (cust_id, email, name) VALUES (NULL, 'y@chai.in', 'Yan');
+-- fails: Cannot insert the value NULL into column 'cust_id'
 ~~~
 
 ## 5. Alternate key
 
-**In simple words:** The backup identifiers. They are also unique, but they are not the one on the ID card. Email is a backup way to find a student.
+**In simple words:** The backup identifiers. They are also unique, but they are not the one on the invoice. Email is a backup way to find a customer.
 
 **Technically:** a candidate key that was not chosen as primary. Enforce it with \`UNIQUE\`.
 
 **Example**
 
 ~~~sql
-ALTER TABLE students ADD CONSTRAINT UQ_students_email UNIQUE (email);
+ALTER TABLE customers ADD CONSTRAINT UQ_customers_email UNIQUE (email);
 
-INSERT INTO students (student_id, email, name) VALUES (9, 'a@x.com', 'Dup');
--- fails: Violation of UNIQUE KEY constraint 'UQ_students_email'
+INSERT INTO customers (cust_id, email, name) VALUES (9, 'asha@chai.in', 'Dup');
+-- fails: Violation of UNIQUE KEY constraint 'UQ_customers_email'
 ~~~
 
 ## 6. Composite key
 
-**In simple words:** In a theatre, "row C" is not enough and "seat 5" is not enough, because many rows have a seat 5. "Row C + seat 5" is exactly one seat. Two details together make the identifier.
+**In simple words:** Order 101 holds a pen and a book. "Order 101" alone matches two lines, and "product 10" alone appears in several orders. "Order 101 + product 10" is exactly one line.
 
 **Technically:** a key made of 2 or more columns.
 
 **Example**
 
 ~~~sql
-CREATE TABLE enrollments (
-  student_id  INT NOT NULL,
-  course_id   INT NOT NULL,
-  enrolled_on DATE NOT NULL,
-  PRIMARY KEY (student_id, course_id)
+CREATE TABLE order_items (
+  order_id INT NOT NULL,
+  prod_id  INT NOT NULL,
+  qty      INT NOT NULL,
+  PRIMARY KEY (order_id, prod_id)
 );
 
-INSERT INTO enrollments VALUES (1, 101, '2026-11-01');  -- ok
-INSERT INTO enrollments VALUES (1, 102, '2026-11-01');  -- ok: student 1 appears again
-INSERT INTO enrollments VALUES (1, 101, '2026-11-05');  -- fails: same pair twice
+INSERT INTO order_items VALUES (101, 10, 5);  -- ok
+INSERT INTO order_items VALUES (101, 12, 1);  -- ok: order 101 appears again
+INSERT INTO order_items VALUES (101, 10, 2);  -- fails: same pair twice
 ~~~
 
 ## 7. Foreign key
 
-**In simple words:** A student's form has a "department code" box. The code must exist on the department list, like a library card that must belong to a real member. The foreign key is that box.
+**In simple words:** Every order says which customer placed it. That number must exist in the customers table, like a membership card that must belong to a real member. The foreign key is that rule.
 
 **Technically:** a column that references the primary (or unique) key of another table.
 
-**Referential integrity (what it protects).** No orphans. You cannot enrol a student in a department that does not exist, and you cannot delete a department that still has students. By default (\`NO ACTION\`) the delete is blocked. Options such as \`CASCADE\` come in Lesson 2.
+**Referential integrity (what it protects).** No orphans. You cannot take an order for a customer who does not exist, and you cannot delete a customer who still has orders. By default (\`NO ACTION\`) the delete is blocked. Options such as \`CASCADE\` come in Lesson 2.
 
-**NULL in a foreign key.** A new student who has no department yet. The box is simply blank, and that is allowed. The link is optional.
+**NULL in a foreign key.** A walk-in sale at the ChaiKart counter has no customer account. If the column allows NULL, the box is simply blank. The link is optional.
 
-**Foreign keys need an index.** A phone book is sorted by name. Finding every person in one department with no sorting means reading the whole book. SQL Server and PostgreSQL do not create an index on an FK column for you. MySQL InnoDB does. Without one, joins and parent deletes are slow.
+**Foreign keys need an index.** A phone book is sorted by name. Finding every order of one customer with no sorting means reading the whole table. SQL Server and PostgreSQL do not create an index on an FK column for you. MySQL InnoDB does. Without one, joins and parent deletes are slow.
 
 **Example**
 
 ~~~sql
-CREATE TABLE departments (
-  dept_id   INT PRIMARY KEY,
-  dept_name VARCHAR(50) NOT NULL UNIQUE
+CREATE TABLE orders (
+  order_id INT PRIMARY KEY,
+  cust_id  INT NULL,
+  day      VARCHAR(10) NOT NULL,
+  status   VARCHAR(10) NOT NULL,
+  CONSTRAINT FK_orders_customer
+    FOREIGN KEY (cust_id) REFERENCES customers(cust_id)
 );
 
-ALTER TABLE students
-  ADD CONSTRAINT FK_students_dept
-  FOREIGN KEY (dept_id) REFERENCES departments(dept_id);
-
-CREATE INDEX IX_students_dept ON students(dept_id);   -- add it yourself
+CREATE INDEX IX_orders_customer ON orders(cust_id);   -- add it yourself
 ~~~
 
 | Statement | Result |
 |---|---|
-| Insert a student with dept_id = 2 | OK |
-| Insert a student with dept_id = NULL | OK (optional link) |
-| Insert a student with dept_id = 99 | Fails: the INSERT statement conflicted with the FOREIGN KEY constraint |
-| Delete department 1 (students use it) | Fails: the DELETE statement conflicted with the REFERENCE constraint |
+| Insert an order with cust_id = 2 (Ravi) | OK |
+| Insert an order with cust_id = NULL | OK (walk-in sale) |
+| Insert an order with cust_id = 9 | Fails: the INSERT statement conflicted with the FOREIGN KEY constraint |
+| Delete customer 1 (Asha has orders 101 and 103) | Fails: the DELETE statement conflicted with the REFERENCE constraint |
 
 ## 8. Surrogate vs natural key
 
-**In simple words:** A **natural** key is a real-world detail, like using your phone number as your hospital ID. It breaks when the number changes. A **surrogate** key is a meaningless token number the hospital gives you. It never changes.
+**In simple words:** A **natural** key is a real-world detail, like using your phone number as your ChaiKart account ID. It breaks when the number changes. A **surrogate** key is a meaningless number ChaiKart gives you. It never changes.
 
-**Technically:** natural: a business value (email, PAN, ISBN). Surrogate: a system-generated number (\`IDENTITY\`, sequence, GUID).
+**Technically:** natural: a business value (email, phone, a product barcode). Surrogate: a system-generated number (\`IDENTITY\`, sequence, GUID).
 
 | | Natural key | Surrogate key |
 |---|---|---|
@@ -226,8 +236,8 @@ Common practice: a surrogate primary key, plus a \`UNIQUE\` constraint on the na
 
 | Design | Tables updated | Rows updated | Risk |
 |---|---|---|---|
-| Natural PK (email) | students, orders, payments, logs | about 1,200 | Miss one table and the link breaks |
-| Surrogate PK (id) | students only | 1 | None |
+| Natural PK (email) | customers, orders, payments, logs | about 1,200 | Miss one table and the link breaks |
+| Surrogate PK (cust_id) | customers only | 1 | None |
 
 **Auto-number by database**
 
@@ -276,7 +286,7 @@ Tap a key, or use Prev and Next.
 | **APIs and microservices** | They expose surrogate IDs (/orders/4821), never emails or national IDs. Those change and are private. |
 | **Dashboards** | Duplicate keys in a dimension cause join fan-out, and revenue is double-counted. This is a very common production bug. |
 
-**Real scenario:** a daily load brings 1M customers from the CRM into the warehouse. One day the source bug sends customer C-101 twice. With a uniqueness check on the key, the load stops and alerts you. Without it, the dimension table gets 2 rows for C-101, every order joins twice, and the dashboard shows double revenue until someone notices.
+**Real scenario:** a nightly load copies ChaiKart customers into the warehouse. One day a bug in the app sends Asha (customer 1) twice. With a uniqueness check on the key, the load stops and alerts you. Without it, the dimension table gets 2 rows for Asha, every one of her orders joins twice, and the dashboard shows double revenue until someone notices.
 `;
 
 export const topics = [
@@ -304,17 +314,17 @@ export const questions = [
   },
   {
     id: 'sql-q2', topic: 'sql-l01',
-    q: 'In students(student_id, email, name), student_id is the primary key and email is also unique and NOT NULL. What is email?',
+    q: 'In ChaiKart customers(cust_id, email, name), cust_id is the primary key and email is also unique and NOT NULL. What is email?',
     options: ['Super key only', 'Alternate key', 'Foreign key', 'Composite key'],
     answer: 1,
-    exp: 'email is also unique but is not on the "ID card", so it is the backup (alternate) key.',
+    exp: 'email is also unique but was not chosen as the official identifier, so it is the alternate key.',
   },
   {
     id: 'sql-q3', topic: 'sql-l01',
-    q: 'Column A alone uniquely identifies every row. Is {A, B} a candidate key?',
+    q: 'cust_id alone identifies every ChaiKart customer. Is {cust_id, city} a candidate key?',
     options: ['Yes, it is unique', 'Yes, it has two columns', 'No, it is not minimal (it is only a super key)', 'Only if B is NOT NULL'],
     answer: 2,
-    exp: 'A alone already works, so B is dead weight. That makes {A, B} a super key, not a candidate key.',
+    exp: 'cust_id alone already works, so city is dead weight. That makes {cust_id, city} a super key, not a candidate key.',
   },
   {
     id: 'sql-q4', topic: 'sql-l01',
@@ -325,18 +335,18 @@ export const questions = [
   },
   {
     id: 'sql-q5', topic: 'sql-l01',
-    q: 'orders.customer_id has a foreign key to customers. Which insert fails?',
-    options: ['An order for an existing customer', 'An order with customer_id = NULL (column allows NULL)', 'An order with a customer_id that is not in customers', 'An order for customer 1 on a new date'],
+    q: 'ChaiKart orders.cust_id has a foreign key to customers and allows NULL. Which insert fails?',
+    options: ['An order for an existing customer', 'A walk-in order with cust_id = NULL', 'An order with cust_id = 9, which is not in customers', 'A third order for Asha (cust_id 1)'],
     answer: 2,
     exp: 'You cannot point to a customer that does not exist. A blank (NULL) is fine because nothing is being pointed to.',
   },
-  ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12,
+  ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12,                   
 ];
 
 export const flashcards = [
-  { id: 'sql-f1', topic: 'sql-l01', front: 'Super key vs candidate key?', back: 'Super: any unique combination of columns. Candidate: the shortest one, with nothing extra.' },
-  { id: 'sql-f2', topic: 'sql-l01', front: 'Primary key vs unique key?', back: 'Primary is the one official ID: only one per table, never blank. Unique can be used many times in a table, and SQL Server allows one blank.' },
-  { id: 'sql-f3', topic: 'sql-l01', front: 'Does a foreign key create an index?', back: 'Not in SQL Server or PostgreSQL. You add it yourself, or joins and parent deletes crawl. MySQL InnoDB does it automatically.' },
-  { id: 'sql-f4', topic: 'sql-l01', front: 'Are PK and FK enforced in Snowflake, BigQuery and Databricks?', back: 'No. They are only labels there, so your pipeline must check for duplicates itself.' },
-  ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11, ...f12,
+  { id: 'sql-f1', topic: 'sql-l01', front: 'Super key vs candidate key?', back: 'Super: any unique combination of columns. Candidate: the shortest one, with nothing extra. At ChaiKart: {cust_id, city} is a super key of customers; {cust_id} is the candidate key.' },
+  { id: 'sql-f2', topic: 'sql-l01', front: 'Primary key vs unique key?', back: 'Primary is the one official ID: only one per table, never blank. Unique can be used many times in a table, and SQL Server allows one blank. At ChaiKart: cust_id is the primary key, email is unique.' },
+  { id: 'sql-f3', topic: 'sql-l01', front: 'Does a foreign key create an index?', back: 'Not in SQL Server or PostgreSQL. You add it yourself, or joins and parent deletes crawl. MySQL InnoDB does it automatically. At ChaiKart: index orders.cust_id yourself.' },
+  { id: 'sql-f4', topic: 'sql-l01', front: 'Are PK and FK enforced in Snowflake, BigQuery and Databricks?', back: 'No. They are only labels there, so your pipeline must check for duplicates itself. At ChaiKart: your load job must stop a second Asha row.' },
+  ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11, ...f12,                   
 ];

@@ -5,6 +5,10 @@ export const note = `
 
 Read each table, cover the right column, and test yourself.
 
+## The ChaiKart example
+
+Follow Meera's order through Phase 1: constraints check it, it lands in normalized tables, the procedure \`place_order\` writes it, a trigger logs it, and staff see it through a view.
+
 ## 1. Keys and constraints (Lessons 1 and 2)
 
 | Idea | One line |
@@ -77,7 +81,7 @@ A shop needs: customers, products, orders with several products, prices that mus
 
 | Requirement | Solution |
 |---|---|
-| Many products per order | order_items junction table with key (order_id, product_id) |
+| Many products per order | order_items junction table with key (order_id, prod_id) |
 | Price at time of sale | store unit_price in order_items (deliberate denormalization) |
 | Price above zero | CHECK (price > 0) |
 | Price history | temporal table, or an AFTER UPDATE trigger |
@@ -125,35 +129,35 @@ Answer in three steps: **define** it in one sentence, give a **small example**, 
 export const questions = [
   {
     id: 'sql-q56', topic: 'sql-l12',
-    q: 'A table has key (order_id, product_id) and a column product_name that depends only on product_id. Which form is broken?',
+    q: 'ChaiKart\'s order_items has key (order_id, prod_id) and a column item that depends only on prod_id. Which form is broken?',
     options: ['1NF', '2NF', '3NF only', 'None'],
     answer: 1,
     exp: 'A non-key column depends on part of the key. That is a partial dependency, which breaks 2NF.',
   },
   {
     id: 'sql-q57', topic: 'sql-l12',
-    q: 'How do you model many students taking many courses?',
-    options: ['A list of course ids in the students table', 'A junction table with foreign keys to both', 'One foreign key on courses', 'A view joining the two tables'],
+    q: 'How does ChaiKart model many orders containing many products?',
+    options: ['A list of product ids in the orders table', 'A junction table with foreign keys to both', 'One foreign key on products', 'A view joining the two tables'],
     answer: 1,
-    exp: 'A junction table holds one row per student and course pair.',
+    exp: 'A junction table holds one row per order and product pair.',
   },
   {
     id: 'sql-q58', topic: 'sql-l12',
-    q: 'You need reusable logic that takes a date range and can be used in FROM. What fits best?',
+    q: 'ChaiKart needs reusable logic that takes a date range and can be used in FROM. What fits best?',
     options: ['A trigger', 'An inline table-valued function', 'A cursor', 'A CHECK constraint'],
     answer: 1,
     exp: 'It behaves like a view with parameters and can be joined like a table.',
   },
   {
     id: 'sql-q59', topic: 'sql-l12',
-    q: 'Which is undone by ROLLBACK?',
+    q: 'Inside a ChaiKart transaction, which is undone by ROLLBACK?',
     options: ['Rows inserted into a @table variable', 'Rows inserted into a #temp table', 'Both', 'Neither'],
     answer: 1,
     exp: 'Temp tables take part in the transaction. Table variables keep their rows after a rollback.',
   },
   {
     id: 'sql-q60', topic: 'sql-l12',
-    q: 'Price must always be greater than zero. What is the best tool?',
+    q: 'A ChaiKart product price must always be greater than zero. What is the best tool?',
     options: ['An AFTER trigger', 'A CHECK constraint (with NOT NULL)', 'A nightly cursor job', 'A view that hides bad rows'],
     answer: 1,
     exp: 'A constraint is declarative, cheap and cannot be bypassed by a forgetful application.',
@@ -161,8 +165,8 @@ export const questions = [
 ];
 
 export const flashcards = [
-  { id: 'sql-f45', topic: 'sql-l12', front: '2NF vs 3NF?', back: '2NF: no column depends on part of the key. 3NF: no column depends on another non-key column.' },
-  { id: 'sql-f46', topic: 'sql-l12', front: 'Procedure vs function?', back: 'Procedure: EXEC, can change data and handle errors. Function: used inside a query, cannot change data.' },
-  { id: 'sql-f47', topic: 'sql-l12', front: 'View vs indexed view?', back: 'A view stores only the query. An indexed view stores the result, so reads are faster and writes slower.' },
-  { id: 'sql-f48', topic: 'sql-l12', front: 'The Phase 1 habit to keep?', back: 'Put rules in constraints and work on whole sets, not row by row.' },
+  { id: 'sql-f45', topic: 'sql-l12', front: '2NF vs 3NF?', back: '2NF: no column depends on part of the key. 3NF: no column depends on another non-key column. (ChaiKart: Meera\'s order from checkout to report.)' },
+  { id: 'sql-f46', topic: 'sql-l12', front: 'Procedure vs function?', back: 'Procedure: EXEC, can change data and handle errors. Function: used inside a query, cannot change data. (ChaiKart: Meera\'s order from checkout to report.)' },
+  { id: 'sql-f47', topic: 'sql-l12', front: 'View vs indexed view?', back: 'A view stores only the query. An indexed view stores the result, so reads are faster and writes slower. (ChaiKart: Meera\'s order from checkout to report.)' },
+  { id: 'sql-f48', topic: 'sql-l12', front: 'The Phase 1 habit to keep?', back: 'Put rules in constraints and work on whole sets, not row by row. (ChaiKart: Meera\'s order from checkout to report.)' },
 ];

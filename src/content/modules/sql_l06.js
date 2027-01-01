@@ -5,20 +5,20 @@ export const note = `
 
 **Technically:** a view is a stored SELECT. A standard view stores no data. Materialized and indexed views store the result physically.
 
-All examples use these tables:
+All examples use ChaiKart's customers and orders. Here each order also carries its total as amount.
 
-| customer_id | name | city | email |
+| cust_id | name | city | email |
 |---|---|---|---|
-| 1 | Asha | Pune | asha@x.com |
-| 2 | Ravi | Mumbai | ravi@x.com |
-| 3 | Meera | Pune | meera@x.com |
+| 1 | Asha | Pune | asha@chai.in |
+| 2 | Ravi | Mumbai | ravi@chai.in |
+| 3 | Meera | Delhi | meera@chai.in |
 
-| order_id | customer_id | amount |
+| order_id | cust_id | amount |
 |---|---|---|
-| 101 | 1 | 200 |
-| 102 | 2 | 500 |
-| 103 | 3 | 300 |
-| 104 | 1 | 100 |
+| 101 | 1 (Asha) | 250 |
+| 102 | 2 (Ravi) | 500 |
+| 103 | 1 (Asha) | 20 |
+| 104 | 1 (Asha) | 200 |
 
 ## 1. What is a view?
 
@@ -30,7 +30,7 @@ All examples use these tables:
 
 ~~~sql
 CREATE VIEW vw_pune_customers AS
-SELECT customer_id, name, city
+SELECT cust_id, name, city
 FROM customers
 WHERE city = 'Pune';
 
@@ -54,7 +54,7 @@ SELECT * FROM vw_pune_customers WHERE name = 'Asha';
 
 ~~~sql
 CREATE VIEW vw_customer_public AS
-SELECT customer_id, name, city FROM customers;   -- no email
+SELECT cust_id, name, city FROM customers;   -- no email
 
 REVOKE SELECT ON customers FROM analyst;
 GRANT  SELECT ON vw_customer_public TO analyst;
@@ -82,11 +82,11 @@ The analyst can read names and cities, and cannot open the customers table at al
 
 ~~~sql
 CREATE VIEW vw_pune_customers AS
-SELECT customer_id, name, city FROM customers WHERE city = 'Pune'
+SELECT cust_id, name, city FROM customers WHERE city = 'Pune'
 WITH CHECK OPTION;
 
-UPDATE vw_pune_customers SET name = 'Aisha' WHERE customer_id = 1;  -- ok
-UPDATE vw_pune_customers SET city = 'Delhi' WHERE customer_id = 1;
+UPDATE vw_pune_customers SET name = 'Aisha' WHERE cust_id = 1;  -- ok
+UPDATE vw_pune_customers SET city = 'Delhi' WHERE cust_id = 1;  -- Asha moves
 -- fails: the row would leave the view (WITH CHECK OPTION)
 ~~~
 
@@ -107,7 +107,7 @@ SELECT c.city,
        COUNT_BIG(*)  AS orders_cnt,
        SUM(o.amount) AS revenue          -- amount is NOT NULL
 FROM dbo.orders o
-JOIN dbo.customers c ON c.customer_id = o.customer_id
+JOIN dbo.customers c ON c.cust_id = o.cust_id
 GROUP BY c.city;
 GO
 CREATE UNIQUE CLUSTERED INDEX UCX_sales_by_city
@@ -140,7 +140,7 @@ CREATE UNIQUE CLUSTERED INDEX UCX_sales_by_city
 -- PostgreSQL
 CREATE MATERIALIZED VIEW mv_sales_by_city AS
 SELECT c.city, COUNT(*) AS orders_cnt, SUM(o.amount) AS revenue
-FROM orders o JOIN customers c ON c.customer_id = o.customer_id
+FROM orders o JOIN customers c ON c.cust_id = o.cust_id
 GROUP BY c.city;
 
 CREATE UNIQUE INDEX ON mv_sales_by_city (city);
@@ -149,7 +149,7 @@ REFRESH MATERIALIZED VIEW CONCURRENTLY mv_sales_by_city;   -- needs the unique i
 -- Databricks SQL (Unity Catalog)
 CREATE MATERIALIZED VIEW mv_sales_by_city AS
 SELECT c.city, COUNT(*) AS orders_cnt, SUM(o.amount) AS revenue
-FROM orders o JOIN customers c ON c.customer_id = o.customer_id
+FROM orders o JOIN customers c ON c.cust_id = o.cust_id
 GROUP BY c.city;
 
 REFRESH MATERIALIZED VIEW mv_sales_by_city;                -- or add a schedule
@@ -217,7 +217,7 @@ Tap a view, or use Prev and Next.
 | **dbt** | Each model is materialized as a view, a table, an incremental table or a materialized view, chosen per layer. |
 | **Performance** | Indexed and materialized views make dashboard aggregates fast, and you watch their refresh cost and staleness. |
 
-**Real scenario:** a dashboard joined 6 tables and took 40 seconds. The team built a materialized view refreshed every 15 minutes, and the page dropped to 2 seconds. Weeks later the refresh job failed quietly, and the finance lead saw yesterday's revenue. The fix was a freshness alert and a "last refreshed" label on the dashboard (Lessons 19 and 30).
+**Real scenario:** ChaiKart's sales dashboard joined 6 tables and took 40 seconds. The team built a materialized view refreshed every 15 minutes, and the page dropped to 2 seconds. Weeks later the refresh job failed quietly, and the finance lead saw yesterday's revenue. The fix was a freshness alert and a "last refreshed" label on the dashboard (Lessons 19 and 30).
 `;
 
 export const questions = [
@@ -244,7 +244,7 @@ export const questions = [
   },
   {
     id: 'sql-q29', topic: 'sql-l06',
-    q: 'A view filters city = Pune and has WITH CHECK OPTION. What does the option do?',
+    q: 'ChaiKart view vw_pune_customers filters city = Pune and has WITH CHECK OPTION. What does the option do?',
     options: ['Makes the view faster', 'Stops inserts or updates that would put a row outside the filter', 'Allows updating several tables at once', 'Hides columns'],
     answer: 1,
     exp: 'Without it, you could change a customer to Delhi through the view and the row would vanish. WITH CHECK OPTION rejects that edit.',
@@ -259,8 +259,8 @@ export const questions = [
 ];
 
 export const flashcards = [
-  { id: 'sql-f21', topic: 'sql-l06', front: 'View in one line?', back: 'A saved SELECT with a name. It stores no data and runs against the tables each time.' },
-  { id: 'sql-f22', topic: 'sql-l06', front: 'Indexed view vs materialized view?', back: 'Indexed view (SQL Server): stored and kept current automatically, at a cost on every write. Materialized view (PostgreSQL, Snowflake, BigQuery, Databricks): stored and refreshed on demand or on a schedule, so it can be stale.' },
-  { id: 'sql-f23', topic: 'sql-l06', front: 'When can you update through a view?', back: 'When it is simple and on one table (no GROUP BY, DISTINCT, UNION). Add WITH CHECK OPTION so edits cannot push rows outside the filter.' },
-  { id: 'sql-f24', topic: 'sql-l06', front: 'Does a view make queries faster?', back: 'No. The database pastes it into your query. Speed comes from indexes, indexed views or materialized views.' },
+  { id: 'sql-f21', topic: 'sql-l06', front: 'View in one line?', back: 'A saved SELECT with a name. It stores no data and runs against the tables each time. At ChaiKart: v_marketing shows customers without phone numbers.' },
+  { id: 'sql-f22', topic: 'sql-l06', front: 'Indexed view vs materialized view?', back: 'Indexed view (SQL Server): stored and kept current automatically, at a cost on every write. Materialized view (PostgreSQL, Snowflake, BigQuery, Databricks): stored and refreshed on demand or on a schedule, so it can be stale. At ChaiKart: sales by city, stored.' },
+  { id: 'sql-f23', topic: 'sql-l06', front: 'When can you update through a view?', back: 'When it is simple and on one table (no GROUP BY, DISTINCT, UNION). Add WITH CHECK OPTION so edits cannot push rows outside the filter. At ChaiKart: a Pune view with WITH CHECK OPTION.' },
+  { id: 'sql-f24', topic: 'sql-l06', front: 'Does a view make queries faster?', back: 'No. The database pastes it into your query. Speed comes from indexes, indexed views or materialized views. At ChaiKart: v_pune is no faster than filtering customers yourself.' },
 ];

@@ -1,15 +1,15 @@
 export const note = `
 # Constraints
 
-All examples use these tables:
+ChaiKart's customers table, with a few more columns, and the orders that point to it:
 
-| student_id | email | name | age | status | dept_id |
-|---|---|---|---|---|---|
-| 1 | a@x.com | Asha | 20 | active | 1 |
-| 2 | b@x.com | Ravi | 22 | active | 1 |
-| 3 | c@x.com | Meera | 19 | active | 2 |
+| cust_id | email | name | age | status |
+|---|---|---|---|---|
+| 1 | asha@chai.in | Asha | 29 | active |
+| 2 | ravi@chai.in | Ravi | 34 | active |
+| 3 | meera@chai.in | Meera | 41 | active |
 
-Departments: 1 Data, 2 Engineering, 0 Unassigned.
+Orders: 101 and 103 belong to Asha, 102 to Ravi.
 
 ## 1. What is a constraint?
 
@@ -30,10 +30,10 @@ Departments: 1 Data, 2 Engineering, 0 Unassigned.
 ~~~sql
 name VARCHAR(100) NOT NULL
 
-INSERT INTO students (student_id, email) VALUES (4, 'd@x.com');
+INSERT INTO customers (cust_id, email) VALUES (4, 'kiran@chai.in');
 -- fails: Cannot insert the value NULL into column 'name'
 
-INSERT INTO students (student_id, email, name) VALUES (4, 'd@x.com', '');
+INSERT INTO customers (cust_id, email, name) VALUES (4, 'kiran@chai.in', '');
 -- works in SQL Server: '' is empty text, not NULL
 ~~~
 
@@ -48,32 +48,32 @@ Oracle treats an empty string as NULL. Other databases do not.
 **Example**
 
 ~~~sql
-ALTER TABLE students ADD CONSTRAINT UQ_students_email UNIQUE (email);
+ALTER TABLE customers ADD CONSTRAINT UQ_customers_email UNIQUE (email);
 
-INSERT ... VALUES (5, 'a@x.com', ...);
--- fails: Violation of UNIQUE KEY constraint 'UQ_students_email'
+INSERT ... VALUES (5, 'asha@chai.in', ...);   -- Asha's email
+-- fails: Violation of UNIQUE KEY constraint 'UQ_customers_email'
 ~~~
 
 **NULL trap:** SQL Server allows only **one** NULL in a UNIQUE column. PostgreSQL and MySQL allow many. In SQL Server, to allow many NULLs use a filtered index:
 
 ~~~sql
-CREATE UNIQUE INDEX UX_students_email ON students(email) WHERE email IS NOT NULL;
+CREATE UNIQUE INDEX UX_customers_email ON customers(email) WHERE email IS NOT NULL;
 ~~~
 
 ## 4. CHECK
 
-**In simple words:** A bouncer with a rule: "age must be 16 to 60". If the row breaks the rule, it cannot enter.
+**In simple words:** A bouncer with a rule: "ChaiKart members must be 16 to 100". If the row breaks the rule, it cannot enter.
 
 **Technically:** a true/false condition each row must satisfy. A row passes when the result is TRUE **or UNKNOWN (NULL)**.
 
 **Example**
 
 ~~~sql
-ALTER TABLE students ADD CONSTRAINT CK_students_age CHECK (age BETWEEN 16 AND 60);
-ALTER TABLE students ADD CONSTRAINT CK_students_status
-  CHECK (status IN ('active', 'inactive', 'graduated'));
+ALTER TABLE customers ADD CONSTRAINT CK_customers_age CHECK (age BETWEEN 16 AND 100);
+ALTER TABLE customers ADD CONSTRAINT CK_customers_status
+  CHECK (status IN ('active', 'inactive', 'blocked'));
 
-INSERT ... age = 12;    -- fails: conflicted with the CHECK constraint
+INSERT ... age = -5;    -- fails: conflicted with the CHECK constraint
 INSERT ... age = 25;    -- ok
 INSERT ... age = NULL;  -- ok! UNKNOWN passes a CHECK
 ~~~
@@ -89,10 +89,10 @@ Close the gap with age INT NOT NULL.
 **Example**
 
 ~~~sql
-status     VARCHAR(10) NOT NULL CONSTRAINT DF_students_status DEFAULT 'active',
-created_at DATETIME2   NOT NULL CONSTRAINT DF_students_created DEFAULT SYSUTCDATETIME()
+status     VARCHAR(10) NOT NULL CONSTRAINT DF_customers_status DEFAULT 'active',
+created_at DATETIME2   NOT NULL CONSTRAINT DF_customers_created DEFAULT SYSUTCDATETIME()
 
-INSERT INTO students (student_id, email, name) VALUES (6, 'f@x.com', 'Farah');
+INSERT INTO customers (cust_id, email, name) VALUES (6, 'farah@chai.in', 'Farah');
 -- status = 'active', created_at = now
 
 INSERT ... (status) VALUES (NULL);
@@ -101,41 +101,41 @@ INSERT ... (status) VALUES (NULL);
 
 ## 6. Foreign key actions: what happens to the children?
 
-**In simple words:** When a department is deleted, what should happen to its students? Four choices:
+**In simple words:** Asha closes her account. What should happen to her orders? Four choices:
 
-- **NO ACTION:** "Refused. This department still has students." The safe default.
-- **CASCADE:** "Delete the department and its students too." Like deleting a folder with its files.
-- **SET NULL:** "Keep the students, blank their department." They become "no department yet".
-- **SET DEFAULT:** "Move the students to the default department" (for example 0 = Unassigned).
+- **NO ACTION:** "Refused. This customer still has orders." The safe default.
+- **CASCADE:** "Delete the customer and her orders too." Like deleting a folder with its files.
+- **SET NULL:** "Keep the orders, blank the customer." They look like counter sales.
+- **SET DEFAULT:** "Move the orders to a default customer" (for example 0 = Deleted account).
 
 **Technically:** ON DELETE and ON UPDATE actions on the foreign key.
 
 **Example**
 
 ~~~sql
-ALTER TABLE students
-  ADD CONSTRAINT FK_students_dept FOREIGN KEY (dept_id)
-  REFERENCES departments(dept_id)
+ALTER TABLE orders
+  ADD CONSTRAINT FK_orders_customer FOREIGN KEY (cust_id)
+  REFERENCES customers(cust_id)
   ON DELETE SET NULL
   ON UPDATE CASCADE;
 ~~~
 
-Result of deleting department 1 (students 1 and 2 belong to it):
+Result of deleting Asha (orders 101 and 103 are hers):
 
 | Action | Result |
 |---|---|
 | NO ACTION | Error. Nothing deleted. |
-| CASCADE | Department 1 **and students 1 and 2** are deleted. |
-| SET NULL | Department deleted. Students 1 and 2 now have dept_id = NULL. |
-| SET DEFAULT | Department deleted. Students 1 and 2 now have dept_id = 0. |
+| CASCADE | Asha **and orders 101 and 103** are deleted. |
+| SET NULL | Asha deleted. Orders 101 and 103 now have cust_id = NULL. |
+| SET DEFAULT | Asha deleted. Orders 101 and 103 now have cust_id = 0. |
 
-SET NULL needs a nullable column. SET DEFAULT needs a DEFAULT, and that value must exist in the parent table.
+SET NULL needs a nullable column. SET DEFAULT needs a DEFAULT, and that value must exist in the parent table. For a real shop, orders are money records, so NO ACTION is the right choice here. CASCADE suits order to order_items.
 
 ## 7. Name your constraints
 
-**In simple words:** An unnamed rule gets a random name like FK__students__dept_i__3B75D760. A good name tells you which rule broke.
+**In simple words:** An unnamed rule gets a random name like FK__orders__cust_i__3B75D760. A good name tells you which rule broke.
 
-**Example:** PK_students, UQ_students_email, CK_students_age, DF_students_status, FK_students_dept.
+**Example:** PK_customers, UQ_customers_email, CK_customers_age, DF_customers_status, FK_orders_customer.
 
 ## Dialect differences
 
@@ -163,7 +163,7 @@ Tap a constraint, or use Prev and Next.
 
 ## Interview tip
 
-"When do you use CASCADE, SET NULL and NO ACTION?" Answer: CASCADE for true ownership (order and its order lines). NO ACTION for reference data (customer and orders), so history is never lost. SET NULL for optional links (employee and manager).
+"When do you use CASCADE, SET NULL and NO ACTION?" Answer: CASCADE for true ownership (order and its order lines). NO ACTION for reference data (customer and orders), so history is never lost. SET NULL for optional links (order and the coupon used).
 
 ## Recap in simple words
 
@@ -186,13 +186,13 @@ Tap a constraint, or use Prev and Next.
 | **Migrations** | Adding a constraint to a huge table scans every row. Production teams add it unvalidated, then validate later (Lesson 29). |
 | **APIs** | Named constraints map to friendly errors (409 "email already used") instead of raw database messages. |
 
-**Real scenario:** a nightly import script loads partner data and skips the app's validation. Ages of -5 and 190 and duplicate emails slip in, and the average-age report is wrong for a week. With CHECK and UNIQUE the script fails on row 1 with a clear message, and the team fixes the file in minutes.
+**Real scenario:** a nightly script imports customers from ChaiKart's delivery partner and skips the app's validation. Ages of -5 and 190 and duplicate emails slip in, and the average-age report is wrong for a week. With CHECK and UNIQUE the script fails on row 1 with a clear message, and the team fixes the file in minutes.
 `;
 
 export const questions = [
   {
     id: 'sql-q6', topic: 'sql-l02',
-    q: 'CHECK (age >= 16) exists and a row is inserted with age = NULL. What happens?',
+    q: 'ChaiKart has CHECK (age >= 16) on customers, and a row is inserted with age = NULL. What happens?',
     options: ['Rejected', 'Accepted: NULL gives UNKNOWN, and a CHECK lets UNKNOWN through', 'Age becomes 16', 'Error: invalid value'],
     answer: 1,
     exp: 'A CHECK only rejects rows that are clearly FALSE. NULL gives "unknown", and unknown passes. Add NOT NULL to close the gap.',
@@ -206,7 +206,7 @@ export const questions = [
   },
   {
     id: 'sql-q8', topic: 'sql-l02',
-    q: "status is NOT NULL DEFAULT 'active'. You insert an explicit NULL into status. What happens?",
+    q: "ChaiKart customers.status is NOT NULL DEFAULT 'active'. You insert an explicit NULL into status. What happens?",
     options: ["status = 'active'", "status = ''", 'It fails: the default only applies when the column is left out', 'status = NULL'],
     answer: 2,
     exp: 'A default fills in only when you skip the column. Saying NULL out loud is not skipping, so NOT NULL rejects it.',
@@ -216,20 +216,20 @@ export const questions = [
     q: 'Which foreign key action keeps the child rows but blanks the link?',
     options: ['NO ACTION', 'CASCADE', 'SET NULL', 'DELETE'],
     answer: 2,
-    exp: 'SET NULL leaves the students in place and sets their department to blank ("no department yet").',
+    exp: 'SET NULL leaves the orders in place and blanks their customer.',
   },
   {
     id: 'sql-q10', topic: 'sql-l02',
-    q: 'ON DELETE CASCADE is set on students.dept_id. You delete department 1, which has 2 students. What happens?',
-    options: ['The delete is blocked', 'Students keep dept_id 1', 'Students get dept_id NULL', 'The department and both students are deleted'],
+    q: 'ON DELETE CASCADE is set on orders.cust_id. You delete Asha, who has orders 101 and 103. What happens?',
+    options: ['The delete is blocked', 'The orders keep cust_id 1', 'The orders get cust_id NULL', 'Asha and both orders are deleted'],
     answer: 3,
     exp: 'CASCADE follows the delete down to the children, like deleting a folder with its files inside.',
   },
 ];
 
 export const flashcards = [
-  { id: 'sql-f5', topic: 'sql-l02', front: 'NULL vs empty string?', back: "NULL means unknown or missing. '' is real, empty text. NOT NULL blocks NULL but allows '' (Oracle treats '' as NULL)." },
-  { id: 'sql-f6', topic: 'sql-l02', front: 'Why add NOT NULL next to CHECK?', back: 'A CHECK passes when the answer is UNKNOWN, so NULL slips through. NOT NULL closes the gap.' },
-  { id: 'sql-f7', topic: 'sql-l02', front: 'The four FK actions in one line?', back: 'NO ACTION blocks, CASCADE follows, SET NULL blanks, SET DEFAULT resets to the default.' },
-  { id: 'sql-f8', topic: 'sql-l02', front: 'Which constraints are enforced in the cloud?', back: 'Delta: NOT NULL and CHECK. Snowflake and BigQuery: NOT NULL only. PK, UNIQUE and FK are just labels there, so test uniqueness in the pipeline.' },
+  { id: 'sql-f5', topic: 'sql-l02', front: 'NULL vs empty string?', back: "NULL means unknown or missing. '' is real, empty text. NOT NULL blocks NULL but allows '' (Oracle treats '' as NULL). At ChaiKart: a walk-in order has cust_id NULL, not ''." },
+  { id: 'sql-f6', topic: 'sql-l02', front: 'Why add NOT NULL next to CHECK?', back: 'A CHECK passes when the answer is UNKNOWN, so NULL slips through. NOT NULL closes the gap. At ChaiKart: CHECK (age > 0) plus NOT NULL on customers.' },
+  { id: 'sql-f7', topic: 'sql-l02', front: 'The four FK actions in one line?', back: 'NO ACTION blocks, CASCADE follows, SET NULL blanks, SET DEFAULT resets to the default. At ChaiKart: deleting Asha is blocked, cascades, blanks or resets her orders.' },
+  { id: 'sql-f8', topic: 'sql-l02', front: 'Which constraints are enforced in the cloud?', back: 'Delta: NOT NULL and CHECK. Snowflake and BigQuery: NOT NULL only. PK, UNIQUE and FK are just labels there, so test uniqueness in the pipeline. At ChaiKart: check for duplicate order ids in the pipeline.' },
 ];

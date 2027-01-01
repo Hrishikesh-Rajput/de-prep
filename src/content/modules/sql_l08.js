@@ -5,21 +5,25 @@ export const note = `
 
 **Technically:** a named batch of T-SQL stored in the database. It runs with EXEC, takes parameters, can return rows, a status code and output values, and can change data. SQL Server compiles it on first use and **caches the plan** for later calls.
 
-All examples use these tables:
+All examples use ChaiKart's orders (amount is the order total) and the shop wallets that customers pay from:
 
-| order_id | customer_id | amount |
+| order_id | cust_id | amount |
 |---|---|---|
-| 101 | 1 | 200 |
+| 101 | 1 | 250 |
 | 102 | 2 | 500 |
-| 103 | 1 | 300 |
-| 104 | 1 | 100 |
+| 103 | 1 | 20 |
+| 104 | 1 | 200 |
 
 (orders also has a status column: open, shipped or cancelled.)
 
-| account_id | owner | balance |
+| wallet_id | owner | balance |
 |---|---|---|
 | 1 | Asha | 1000 |
 | 2 | Ravi | 500 |
+
+## The ChaiKart example
+
+Meera buys a bag. ChaiKart must add her order **and** reduce the bag stock, or do neither. A procedure \`place_order\` holds both steps in one transaction. Ask for 20 bags when only 8 are in stock and it rolls back: no order, stock unchanged.
 
 ## 1. Why use stored procedures?
 
@@ -44,17 +48,17 @@ All examples use these tables:
 
 ~~~sql
 CREATE OR ALTER PROCEDURE dbo.usp_GetOrders
-  @customer_id INT
+  @cust_id INT
 AS
 BEGIN
   SET NOCOUNT ON;
   SELECT order_id, amount
   FROM dbo.orders
-  WHERE customer_id = @customer_id;
+  WHERE cust_id = @cust_id;
 END;
 GO
 
-EXEC dbo.usp_GetOrders @customer_id = 1;   -- rows 101, 103, 104
+EXEC dbo.usp_GetOrders @cust_id = 1;   -- rows 101, 103, 104
 ~~~
 
 Always pass parameters **by name**. Position-based calls break when someone adds a parameter.
@@ -69,7 +73,7 @@ Always pass parameters **by name**. Position-based calls break when someone adds
 
 ~~~sql
 CREATE OR ALTER PROCEDURE dbo.usp_GetOrderTotal
-  @customer_id INT,                 -- required
+  @cust_id INT,                 -- required
   @min_amount  INT = 0,             -- optional, default 0
   @total       INT OUTPUT           -- sends a value back
 AS
@@ -77,19 +81,19 @@ BEGIN
   SET NOCOUNT ON;
   SELECT @total = SUM(amount)
   FROM dbo.orders
-  WHERE customer_id = @customer_id AND amount >= @min_amount;
+  WHERE cust_id = @cust_id AND amount >= @min_amount;
 END;
 GO
 
 DECLARE @t INT;
-EXEC dbo.usp_GetOrderTotal @customer_id = 1, @total = @t OUTPUT;
-SELECT @t AS total;                 -- 600
+EXEC dbo.usp_GetOrderTotal @cust_id = 1, @total = @t OUTPUT;
+SELECT @t AS total;                 -- 470
 
-EXEC dbo.usp_GetOrderTotal @customer_id = 1, @min_amount = 250, @total = @t OUTPUT;
-SELECT @t AS total;                 -- 300
+EXEC dbo.usp_GetOrderTotal @cust_id = 1, @min_amount = 100, @total = @t OUTPUT;
+SELECT @t AS total;                 -- 250
 ~~~
 
-Leave out the required @customer_id and you get: *Procedure or function 'usp_GetOrderTotal' expects parameter '@customer_id', which was not supplied.*
+Leave out the required @cust_id and you get: *Procedure or function 'usp_GetOrderTotal' expects parameter '@cust_id', which was not supplied.*
 
 ## 4. Sending things back: result set, OUTPUT, RETURN
 
@@ -199,14 +203,14 @@ END;
 
 ## 8. Transactions in procedures
 
-**In simple words:** All or nothing. In a bank transfer, taking the money out of one account and putting it in another must both happen, or neither.
+**In simple words:** All or nothing. Asha sends money from her ChaiKart wallet to Ravi's. Taking it out of one wallet and putting it in the other must both happen, or neither.
 
 **Technically:** BEGIN TRAN ... COMMIT or ROLLBACK. **SET XACT_ABORT ON** makes any runtime error abort the transaction and roll it back, so no half-finished work is left open.
 
 **Example: the standard pattern**
 
 ~~~sql
-ALTER TABLE dbo.accounts
+ALTER TABLE dbo.wallets
   ADD CONSTRAINT CK_accounts_balance CHECK (balance >= 0);    -- Lesson 2
 
 CREATE OR ALTER PROCEDURE dbo.usp_Transfer
@@ -217,11 +221,11 @@ BEGIN
   SET XACT_ABORT ON;
   BEGIN TRY
     BEGIN TRAN;
-      UPDATE dbo.accounts SET balance = balance - @amount WHERE account_id = @from;
-      IF @@ROWCOUNT = 0 THROW 50001, 'Source account not found', 1;
+      UPDATE dbo.wallets SET balance = balance - @amount WHERE wallet_id = @from;
+      IF @@ROWCOUNT = 0 THROW 50001, 'Source wallet not found', 1;
 
-      UPDATE dbo.accounts SET balance = balance + @amount WHERE account_id = @to;
-      IF @@ROWCOUNT = 0 THROW 50002, 'Target account not found', 1;
+      UPDATE dbo.wallets SET balance = balance + @amount WHERE wallet_id = @to;
+      IF @@ROWCOUNT = 0 THROW 50002, 'Target wallet not found', 1;
     COMMIT;
     RETURN 0;
   END TRY
@@ -268,7 +272,7 @@ EXEC sp_executesql
 
 ~~~sql
 CREATE OR ALTER PROCEDURE dbo.usp_SearchOrders
-  @customer_id INT = NULL,
+  @cust_id INT = NULL,
   @sort_col    SYSNAME = 'order_id'
 AS
 BEGIN
@@ -277,14 +281,14 @@ BEGIN
     THROW 50003, 'Invalid sort column', 1;
 
   DECLARE @sql NVARCHAR(MAX) =
-    N'SELECT order_id, customer_id, amount FROM dbo.orders WHERE 1 = 1';
+    N'SELECT order_id, cust_id, amount FROM dbo.orders WHERE 1 = 1';
 
-  IF @customer_id IS NOT NULL
-    SET @sql += N' AND customer_id = @cid';       -- only add what is needed
+  IF @cust_id IS NOT NULL
+    SET @sql += N' AND cust_id = @cid';       -- only add what is needed
 
   SET @sql += N' ORDER BY ' + QUOTENAME(@sort_col);
 
-  EXEC sp_executesql @sql, N'@cid INT', @cid = @customer_id;
+  EXEC sp_executesql @sql, N'@cid INT', @cid = @cust_id;
 END;
 ~~~
 
@@ -369,41 +373,41 @@ Tap a view, or use Prev and Next.
 | **Cloud** | Azure SQL and Synapse run T-SQL procedures. Snowflake and BigQuery use them for ELT tasks. |
 | **Performance incidents** | "Fast for most customers, slow for one" is usually parameter sniffing. |
 
-**Real scenario:** a nightly load procedure inserted into staging and then the target without a transaction. One night it failed halfway. A rerun then loaded the same rows a second time, and revenue doubled. The fix: one transaction with XACT_ABORT ON, a batch id so a rerun skips already loaded batches, an error log in CATCH, and THROW so the orchestrator showed red instead of green.
+**Real scenario:** ChaiKart's nightly load inserted into staging and then into the target without a transaction. One night it failed halfway, the rerun loaded the same orders again, and revenue looked too high.
 `;
 
 export const questions = [
   {
     id: 'sql-q36', topic: 'sql-l08',
-    q: 'What is RETURN in a stored procedure meant for?',
+    q: 'What is RETURN meant for in ChaiKart\'s place_order procedure?',
     options: ['Sending back a result table', 'An integer status code (0 means success)', 'Sending back text', 'Ending the transaction'],
     answer: 1,
     exp: 'RETURN carries one integer, usually a status code. For data, use OUTPUT parameters or a result set.',
   },
   {
     id: 'sql-q37', topic: 'sql-l08',
-    q: 'What does SET NOCOUNT ON do?',
+    q: 'What does SET NOCOUNT ON do in ChaiKart\'s procedures?',
     options: ['Stops rows from being counted at all', 'Stops the "N rows affected" messages, and @@ROWCOUNT still works', 'Turns off transactions', 'Makes the procedure read-only'],
     answer: 1,
     exp: 'It only silences the row-count messages, which means less network chatter. You can still read @@ROWCOUNT yourself.',
   },
   {
     id: 'sql-q38', topic: 'sql-l08',
-    q: 'In a CATCH block, which statement re-raises the original error with its number, message and line?',
+    q: 'place_order fails inside TRY. In the CATCH block, which statement re-raises the original error with its number, message and line?',
     options: ['RAISERROR', 'THROW with no arguments', 'PRINT', 'RETURN'],
     answer: 1,
     exp: 'THROW on its own re-raises the caught error exactly as it was. RAISERROR cannot do that.',
   },
   {
     id: 'sql-q39', topic: 'sql-l08',
-    q: 'What does SET XACT_ABORT ON do inside a transaction?',
+    q: 'place_order adds an order and updates stock in one transaction. What does SET XACT_ABORT ON do there?',
     options: ['Stops the transaction from starting', 'Makes any runtime error abort and roll back the transaction', 'Commits automatically', 'Disables TRY/CATCH'],
     answer: 1,
     exp: 'With XACT_ABORT ON, a runtime error rolls back the open transaction, so no half-finished work is left behind.',
   },
   {
     id: 'sql-q40', topic: 'sql-l08',
-    q: 'Why use sp_executesql with parameters instead of gluing a value into the SQL string?',
+    q: 'ChaiKart\'s order search takes a customer name typed by a user. Why pass it to sp_executesql as a parameter instead of gluing it into the SQL string?',
     options: ['It is the only way to run dynamic SQL', 'It prevents SQL injection and allows plan reuse', 'It makes the procedure return rows', 'It skips permission checks'],
     answer: 1,
     exp: 'A parameter stays a plain value and is never run as code. The query text stays the same, so the plan can be reused.',
@@ -411,8 +415,8 @@ export const questions = [
 ];
 
 export const flashcards = [
-  { id: 'sql-f29', topic: 'sql-l08', front: 'Result set vs OUTPUT vs RETURN?', back: 'Result set: rows for the client. OUTPUT: single values back through parameters. RETURN: one integer status code (0 = success).' },
-  { id: 'sql-f30', topic: 'sql-l08', front: 'The safe procedure pattern?', back: 'SET NOCOUNT ON; SET XACT_ABORT ON; BEGIN TRY BEGIN TRAN ... COMMIT END TRY BEGIN CATCH IF @@TRANCOUNT > 0 ROLLBACK; log it; THROW; END CATCH.' },
-  { id: 'sql-f31', topic: 'sql-l08', front: 'How do you write safe dynamic SQL?', back: 'sp_executesql with parameters for values. For table or column names, use an allowlist and QUOTENAME. Never glue user text into the string.' },
-  { id: 'sql-f32', topic: 'sql-l08', front: 'Parameter sniffing in one line?', back: 'SQL Server builds the plan from the first parameter values it sees and reuses it. A plan that fits one value can be slow for another.' },
+  { id: 'sql-f29', topic: 'sql-l08', front: 'Result set vs OUTPUT vs RETURN?', back: 'Result set: rows for the client. OUTPUT: single values back through parameters. RETURN: one integer status code (0 = success). (ChaiKart: place_order(cust, prod, qty).)' },
+  { id: 'sql-f30', topic: 'sql-l08', front: 'The safe procedure pattern?', back: 'SET NOCOUNT ON; SET XACT_ABORT ON; BEGIN TRY BEGIN TRAN ... COMMIT END TRY BEGIN CATCH IF @@TRANCOUNT > 0 ROLLBACK; log it; THROW; END CATCH. (ChaiKart: place_order(cust, prod, qty).)' },
+  { id: 'sql-f31', topic: 'sql-l08', front: 'How do you write safe dynamic SQL?', back: 'sp_executesql with parameters for values. For table or column names, use an allowlist and QUOTENAME. Never glue user text into the string. (ChaiKart: place_order(cust, prod, qty).)' },
+  { id: 'sql-f32', topic: 'sql-l08', front: 'Parameter sniffing in one line?', back: 'SQL Server builds the plan from the first parameter values it sees and reuses it. A plan that fits one value can be slow for another. (ChaiKart: place_order(cust, prod, qty).)' },
 ];

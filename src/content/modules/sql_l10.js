@@ -5,15 +5,19 @@ export const note = `
 
 **Technically:** a special stored routine that runs automatically in response to an event: a data change (DML), a schema change (DDL) or a logon.
 
-All examples use these tables:
+All examples use ChaiKart's products:
 
-| product_id | name | price |
+| prod_id | item | price |
 |---|---|---|
-| 1 | Pen | 10 |
-| 2 | Book | 200 |
-| 3 | Bag | 500 |
+| 10 | Pen | 10 |
+| 11 | Bag | 500 |
+| 12 | Book | 200 |
 
-price_audit starts empty: (product_id, old_price, new_price, changed_by, changed_at).
+price_audit starts empty: (prod_id, old_price, new_price, changed_by, changed_at).
+
+## The ChaiKart example
+
+Someone keeps changing the pen price. A trigger on ChaiKart's products table writes the old price, the new price and who changed it into \`price_audit\`, without anyone calling it.
 
 ## 1. Kinds of triggers
 
@@ -48,10 +52,10 @@ AS
 BEGIN
   SET NOCOUNT ON;
 
-  INSERT INTO dbo.price_audit (product_id, old_price, new_price, changed_by, changed_at)
-  SELECT d.product_id, d.price, i.price, SUSER_SNAME(), SYSUTCDATETIME()
+  INSERT INTO dbo.price_audit (prod_id, old_price, new_price, changed_by, changed_at)
+  SELECT d.prod_id, d.price, i.price, SUSER_SNAME(), SYSUTCDATETIME()
   FROM deleted d
-  JOIN inserted i ON i.product_id = d.product_id
+  JOIN inserted i ON i.prod_id = d.prod_id
   WHERE d.price <> i.price;
 END;
 GO
@@ -68,12 +72,12 @@ UPDATE dbo.products SET price = price + 5;   -- 3 audit rows
 ~~~sql
 -- WRONG: captures only one product, silently
 DECLARE @id INT, @price INT;
-SELECT @id = product_id, @price = price FROM inserted;
-INSERT INTO dbo.price_audit (product_id, new_price) VALUES (@id, @price);
+SELECT @id = prod_id, @price = price FROM inserted;
+INSERT INTO dbo.price_audit (prod_id, new_price) VALUES (@id, @price);
 
 -- RIGHT: work on the whole set
-INSERT INTO dbo.price_audit (product_id, new_price)
-SELECT product_id, price FROM inserted;
+INSERT INTO dbo.price_audit (prod_id, new_price)
+SELECT prod_id, price FROM inserted;
 ~~~
 
 ## 5. Triggers live inside the transaction
@@ -91,7 +95,7 @@ BEGIN
   SET NOCOUNT ON;
   IF EXISTS (
     SELECT 1 FROM inserted i
-    JOIN deleted d ON d.product_id = i.product_id
+    JOIN deleted d ON d.prod_id = i.prod_id
     WHERE i.price > d.price * 2
   )
     THROW 50010, 'Price cannot more than double in one change', 1;
@@ -115,7 +119,7 @@ BEGIN
   SET NOCOUNT ON;
   UPDATE p SET p.is_active = 0
   FROM dbo.products p
-  JOIN deleted d ON d.product_id = p.product_id;
+  JOIN deleted d ON d.prod_id = p.prod_id;
 END;
 ~~~
 
@@ -202,41 +206,41 @@ Tap a view, or use Prev and Next.
 | **Data pipelines** | Teams often find old triggers feeding a change table, then replace them with CDC. |
 | **Performance incidents** | "Why is a simple update slow?" is often a forgotten trigger. |
 
-**Real scenario:** an audit trigger stored values from inserted into variables. A yearly price update changed 5,000 products and only 1 was audited. The fix was a set-based INSERT ... SELECT from inserted joined to deleted.
+**Real scenario:** ChaiKart's audit trigger read one value from inserted into a variable. A yearly price update changed 5,000 products and only 1 was audited. A set-based INSERT ... SELECT fixed it.
 `;
 
 export const questions = [
   {
     id: 'sql-q46', topic: 'sql-l10',
-    q: 'One UPDATE changes 500 rows. How many times does a SQL Server AFTER UPDATE trigger fire?',
+    q: 'ChaiKart raises 500 product prices in one UPDATE. How many times does an AFTER UPDATE trigger fire?',
     options: ['500 times', 'Once', 'Twice (before and after)', 'Only if the trigger has a WHILE loop'],
     answer: 1,
     exp: 'SQL Server triggers fire once per statement. inserted and deleted each hold 500 rows.',
   },
   {
     id: 'sql-q47', topic: 'sql-l10',
-    q: 'During an UPDATE, what does the deleted table contain?',
+    q: 'The pen price changes from 10 to 12. During the UPDATE, what does the deleted table contain?',
     options: ['Nothing', 'Rows removed from the database', 'The old versions of the updated rows', 'The new versions of the updated rows'],
     answer: 2,
     exp: 'For an UPDATE, deleted holds the before picture and inserted holds the after picture.',
   },
   {
     id: 'sql-q48', topic: 'sql-l10',
-    q: 'A trigger runs THROW after an UPDATE. What happens to the update?',
+    q: 'ChaiKart\'s price trigger runs THROW after an UPDATE. What happens to the new price?',
     options: ['It stays', 'It is rolled back', 'Only half stays', 'It is queued for later'],
     answer: 1,
     exp: 'The trigger is part of the same transaction, so an error in it undoes the original statement.',
   },
   {
     id: 'sql-q49', topic: 'sql-l10',
-    q: 'Which trigger runs in place of the DELETE statement?',
+    q: 'ChaiKart must not really delete products. Which trigger runs in place of the DELETE statement?',
     options: ['AFTER DELETE', 'INSTEAD OF DELETE', 'BEFORE DELETE', 'FOR DELETE'],
     answer: 1,
     exp: 'INSTEAD OF replaces the action. SQL Server has no BEFORE triggers, and FOR means AFTER.',
   },
   {
     id: 'sql-q50', topic: 'sql-l10',
-    q: 'Which statement removes all rows without firing DELETE triggers?',
+    q: 'Which statement empties ChaiKart\'s staging table without firing DELETE triggers?',
     options: ['DELETE FROM t', 'TRUNCATE TABLE t', 'DELETE TOP (100) FROM t', 'MERGE with DELETE'],
     answer: 1,
     exp: 'TRUNCATE deallocates pages instead of deleting row by row, so DELETE triggers do not fire.',
@@ -244,8 +248,8 @@ export const questions = [
 ];
 
 export const flashcards = [
-  { id: 'sql-f37', topic: 'sql-l10', front: 'inserted vs deleted?', back: 'inserted: new rows or new versions. deleted: removed rows or old versions.' },
-  { id: 'sql-f38', topic: 'sql-l10', front: 'How often does a SQL Server trigger fire?', back: 'Once per statement, even for many rows or zero rows. Always write set-based logic.' },
-  { id: 'sql-f39', topic: 'sql-l10', front: 'AFTER vs INSTEAD OF?', back: 'AFTER runs after the change. INSTEAD OF replaces the change.' },
-  { id: 'sql-f40', topic: 'sql-l10', front: 'Alternatives to audit triggers?', back: 'Temporal tables for history, CDC or change tracking for pipelines.' },
+  { id: 'sql-f37', topic: 'sql-l10', front: 'inserted vs deleted?', back: 'inserted: new rows or new versions. deleted: removed rows or old versions. (ChaiKart: the price_audit table.)' },
+  { id: 'sql-f38', topic: 'sql-l10', front: 'How often does a SQL Server trigger fire?', back: 'Once per statement, even for many rows or zero rows. Always write set-based logic. (ChaiKart: the price_audit table.)' },
+  { id: 'sql-f39', topic: 'sql-l10', front: 'AFTER vs INSTEAD OF?', back: 'AFTER runs after the change. INSTEAD OF replaces the change. (ChaiKart: the price_audit table.)' },
+  { id: 'sql-f40', topic: 'sql-l10', front: 'Alternatives to audit triggers?', back: 'Temporal tables for history, CDC or change tracking for pipelines. (ChaiKart: the price_audit table.)' },
 ];
