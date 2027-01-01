@@ -19,7 +19,6 @@ const registry = {
     questions: sql.questions,
     flashcards: sql.flashcards,
     plan: sql.plan,
-    complete: false,
   },
   6: {
     topics: pyTopics.map((t) => ({ ...t, level: PY_LEVEL[t.id] || 'Medium', mins: 5 })),
