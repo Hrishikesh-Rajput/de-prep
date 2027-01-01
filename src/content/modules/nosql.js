@@ -7,6 +7,7 @@ import { note as note_nsq05, questions as q_nsq05, flashcards as f_nsq05 } from 
 import { note as note_nsq06, questions as q_nsq06, flashcards as f_nsq06 } from './nsq_l06';
 import { note as note_nsq07, questions as q_nsq07, flashcards as f_nsq07 } from './nsq_l07';
 import { note as note_nsq08, questions as q_nsq08, flashcards as f_nsq08 } from './nsq_l08';
+import { note as note_nsq09, questions as q_nsq09, flashcards as f_nsq09 } from './nsq_l09';
 
 export const topics = [
   { id: 'nsq-l01', title: "CAP theorem and consistency", level: 'Medium', mins: 8, note: note_nsq01 },
@@ -17,7 +18,8 @@ export const topics = [
   { id: 'nsq-l06', title: "Choosing a database", level: 'Easy', mins: 7, note: note_nsq06 },
   { id: 'nsq-l07', title: "MongoDB queries and aggregation", level: 'Medium', mins: 7, note: note_nsq07 },
   { id: 'nsq-l08', title: "Redis data structures", level: 'Medium', mins: 7, note: note_nsq08 },
+  { id: 'nsq-l09', title: "Cassandra data modeling", level: 'Hard', mins: 7, note: note_nsq09 },
 ];
 
-export const questions = [...q_nsq06, ...q_nsq07, ...q_nsq08, ...q_nsq01, ...q_nsq02, ...q_nsq03, ...q_nsq04, ...q_nsq05];
-export const flashcards = [...f_nsq06, ...f_nsq07, ...f_nsq08, ...f_nsq01, ...f_nsq02, ...f_nsq03, ...f_nsq04, ...f_nsq05];
+export const questions = [...q_nsq06, ...q_nsq07, ...q_nsq08, ...q_nsq09, ...q_nsq01, ...q_nsq02, ...q_nsq03, ...q_nsq04, ...q_nsq05];
+export const flashcards = [...f_nsq06, ...f_nsq07, ...f_nsq08, ...f_nsq09, ...f_nsq01, ...f_nsq02, ...f_nsq03, ...f_nsq04, ...f_nsq05];
