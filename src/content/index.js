@@ -8,6 +8,7 @@ import * as python from './modules/python';
 import * as spark from './modules/spark';
 import * as databricks from './modules/databricks';
 import * as etl from './modules/etl';
+import * as orchestration from './modules/orchestration';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -65,6 +66,11 @@ const registry = {
     topics: etl.topics,
     questions: etl.questions,
     flashcards: etl.flashcards,
+  },
+  9: {
+    topics: orchestration.topics,
+    questions: orchestration.questions,
+    flashcards: orchestration.flashcards,
   },
 };
 
