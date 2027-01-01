@@ -5,8 +5,10 @@ import { note as note_tbl03, questions as q_tbl03, flashcards as f_tbl03 } from 
 import { note as note_tbl04, questions as q_tbl04, flashcards as f_tbl04 } from './tbl_l04';
 import { note as note_tbl05, questions as q_tbl05, flashcards as f_tbl05 } from './tbl_l05';
 import { note as note_tbl06, questions as q_tbl06, flashcards as f_tbl06 } from './tbl_l06';
+import { note as note_tbl07, questions as q_tbl07, flashcards as f_tbl07 } from './tbl_l07';
 
 export const topics = [
+  { id: 'tbl-l07', title: "Databricks workspace and architecture", level: 'Easy', mins: 9, note: note_tbl07 },
   { id: 'tbl-l01', title: "Table formats and the Delta log", level: 'Medium', mins: 15, note: note_tbl01 },
   { id: 'tbl-l02', title: "Apache Iceberg", level: 'Medium', mins: 15, note: note_tbl02 },
   { id: 'tbl-l03', title: "Time travel", level: 'Easy', mins: 13, note: note_tbl03 },
@@ -15,5 +17,5 @@ export const topics = [
   { id: 'tbl-l06', title: "Vacuum and retention", level: 'Medium', mins: 13, note: note_tbl06 },
 ];
 
-export const questions = [...q_tbl01, ...q_tbl02, ...q_tbl03, ...q_tbl04, ...q_tbl05, ...q_tbl06];
-export const flashcards = [...f_tbl01, ...f_tbl02, ...f_tbl03, ...f_tbl04, ...f_tbl05, ...f_tbl06];
+export const questions = [...q_tbl07, ...q_tbl01, ...q_tbl02, ...q_tbl03, ...q_tbl04, ...q_tbl05, ...q_tbl06];
+export const flashcards = [...f_tbl07, ...f_tbl01, ...f_tbl02, ...f_tbl03, ...f_tbl04, ...f_tbl05, ...f_tbl06];
