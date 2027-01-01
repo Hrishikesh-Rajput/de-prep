@@ -6,6 +6,7 @@ import * as dbms from './modules/dbms';
 import * as modeling from './modules/modeling';
 import * as python from './modules/python';
 import * as spark from './modules/spark';
+import * as databricks from './modules/databricks';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -53,6 +54,11 @@ const registry = {
     ],
     questions: [...spark.questions, ...pyQuestions],
     flashcards: [...spark.flashcards, ...pyCards],
+  },
+  7: {
+    topics: databricks.topics,
+    questions: databricks.questions,
+    flashcards: databricks.flashcards,
   },
 };
 
