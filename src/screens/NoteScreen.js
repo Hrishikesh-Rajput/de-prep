@@ -13,6 +13,7 @@ import ErExplorer from '../components/diagrams/ErExplorer';
 import ViewExplorer from '../components/diagrams/ViewExplorer';
 import TempExplorer from '../components/diagrams/TempExplorer';
 import ProcExplorer from '../components/diagrams/ProcExplorer';
+import UdfExplorer from '../components/diagrams/UdfExplorer';
 
 // Inline diagrams, placed where the note has a {{diagram:id}} marker
 const inline = {
@@ -24,6 +25,7 @@ const inline = {
   'view-explorer': ViewExplorer,
   'temp-explorer': TempExplorer,
   'proc-explorer': ProcExplorer,
+  'udf-explorer': UdfExplorer,
 };
 
 export default function NoteScreen({ route, navigation }) {
