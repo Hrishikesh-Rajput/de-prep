@@ -10,6 +10,7 @@ import * as databricks from './modules/databricks';
 import * as etl from './modules/etl';
 import * as orchestration from './modules/orchestration';
 import * as streaming from './modules/streaming';
+import * as cloud from './modules/cloud';
 
 const PY_LEVEL = {
   'transformations-actions': 'Easy',
@@ -77,6 +78,11 @@ const registry = {
     topics: streaming.topics,
     questions: streaming.questions,
     flashcards: streaming.flashcards,
+  },
+  11: {
+    topics: cloud.topics,
+    questions: cloud.questions,
+    flashcards: cloud.flashcards,
   },
 };
 
