@@ -9,6 +9,7 @@ import { note as note_whs07, questions as q_whs07, flashcards as f_whs07 } from 
 import { note as note_whs08, questions as q_whs08, flashcards as f_whs08 } from './whs_l08';
 import { note as note_whs09, questions as q_whs09, flashcards as f_whs09 } from './whs_l09';
 import { note as note_whs10, questions as q_whs10, flashcards as f_whs10 } from './whs_l10';
+import { note as note_whs11, questions as q_whs11, flashcards as f_whs11 } from './whs_l11';
 
 export const topics = [
   { id: 'whs-l01', title: "How a cloud warehouse works", level: 'Easy', mins: 6, note: note_whs01 },
@@ -21,7 +22,8 @@ export const topics = [
   { id: 'whs-l08', title: "Semi-structured data in a warehouse", level: 'Medium', mins: 6, note: note_whs08 },
   { id: 'whs-l09', title: "External tables and the data lake", level: 'Medium', mins: 6, note: note_whs09 },
   { id: 'whs-l10', title: "Transforming inside the warehouse", level: 'Medium', mins: 6, note: note_whs10 },
+  { id: 'whs-l11', title: "Updates, deletes and merge", level: 'Hard', mins: 6, note: note_whs11 },
 ];
 
-export const questions = [...q_whs01, ...q_whs02, ...q_whs03, ...q_whs04, ...q_whs05, ...q_whs06, ...q_whs07, ...q_whs08, ...q_whs09, ...q_whs10];
-export const flashcards = [...f_whs01, ...f_whs02, ...f_whs03, ...f_whs04, ...f_whs05, ...f_whs06, ...f_whs07, ...f_whs08, ...f_whs09, ...f_whs10];
+export const questions = [...q_whs01, ...q_whs02, ...q_whs03, ...q_whs04, ...q_whs05, ...q_whs06, ...q_whs07, ...q_whs08, ...q_whs09, ...q_whs10, ...q_whs11];
+export const flashcards = [...f_whs01, ...f_whs02, ...f_whs03, ...f_whs04, ...f_whs05, ...f_whs06, ...f_whs07, ...f_whs08, ...f_whs09, ...f_whs10, ...f_whs11];
