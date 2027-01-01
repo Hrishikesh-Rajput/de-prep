@@ -49,7 +49,7 @@ export function Table({ name, cols, rows, mark, hide = [], hot = [], onRow, tilt
               <Arrive key={i + ':' + cells.join('|')} sig={tone} delay={i * 60}>
                 <Row onPress={onRow ? () => onRow(r, i) : undefined} style={[s.tr, s.line, ROW[tone] && { backgroundColor: ROW[tone] }, tone === 'dim' && { opacity: 0.28 }]}>
                   {cells.map((v, n) => (
-                    <Text key={cols[n]} style={[s.td, hot.includes(cols[n]) && s.hotCell, tone === 'gone' && s.gone]} numberOfLines={1}>{v}</Text>
+                    <Text key={cols[n]} style={[s.td, hot.includes(cols[n]) && s.hotCell, tone === 'gone' && s.gone]} numberOfLines={2}>{v}</Text>
                   ))}
                 </Row>
               </Arrive>
