@@ -10,6 +10,7 @@ import { note as note08, questions as q08, flashcards as f08 } from './dm_l08';
 import { note as note09, questions as q09, flashcards as f09 } from './dm_l09';
 import { note as note10, questions as q10, flashcards as f10 } from './dm_l10';
 import { note as note11, questions as q11, flashcards as f11 } from './dm_l11';
+import { note as note12, questions as q12, flashcards as f12 } from './dm_l12';
 
 export const topics = [
   { id: 'dm-l01', title: "Conceptual, logical and physical models", level: 'Easy', mins: 11, note: note01 },
@@ -23,7 +24,8 @@ export const topics = [
   { id: 'dm-l09', title: "Many-to-many and hierarchies", level: 'Hard', mins: 12, note: note09 },
   { id: 'dm-l10', title: "Kimball, Inmon and the bus matrix", level: 'Medium', mins: 11, note: note10 },
   { id: 'dm-l11', title: "Data Vault", level: 'Hard', mins: 12, note: note11 },
+  { id: 'dm-l12', title: "Wide tables, nested data and choosing", level: 'Medium', mins: 12, note: note12 },
 ];
 
-export const questions = [...q01, ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11];
-export const flashcards = [...f01, ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11];
+export const questions = [...q01, ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12];
+export const flashcards = [...f01, ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11, ...f12];
