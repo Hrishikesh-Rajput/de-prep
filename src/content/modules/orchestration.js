@@ -1,9 +1,11 @@
 // Module 9. All lessons use the ChaiKart shop.
 import { note as note_air01, questions as q_air01, flashcards as f_air01 } from './air_l01';
+import { note as note_air02, questions as q_air02, flashcards as f_air02 } from './air_l02';
 
 export const topics = [
   { id: 'air-l01', title: "Airflow DAGs and tasks", level: 'Easy', mins: 8, note: note_air01 },
+  { id: 'air-l02', title: "Scheduling and backfills", level: 'Medium', mins: 8, note: note_air02 },
 ];
 
-export const questions = [...q_air01];
-export const flashcards = [...f_air01];
+export const questions = [...q_air01, ...q_air02];
+export const flashcards = [...f_air01, ...f_air02];
