@@ -11,6 +11,7 @@ import { note as note_cld09, questions as q_cld09, flashcards as f_cld09 } from 
 import { note as note_cld10, questions as q_cld10, flashcards as f_cld10 } from './cld_l10';
 import { note as note_cld11, questions as q_cld11, flashcards as f_cld11 } from './cld_l11';
 import { note as note_cld12, questions as q_cld12, flashcards as f_cld12 } from './cld_l12';
+import { note as note_cld13, questions as q_cld13, flashcards as f_cld13 } from './cld_l13';
 
 export const topics = [
   { id: 'cld-l01', title: "Azure building blocks", level: 'Easy', mins: 8, note: note_cld01 },
@@ -25,7 +26,8 @@ export const topics = [
   { id: 'cld-l10', title: "Infrastructure as code with Terraform", level: 'Medium', mins: 7, note: note_cld10 },
   { id: 'cld-l11', title: "Azure Monitor", level: 'Medium', mins: 7, note: note_cld11 },
   { id: 'cld-l12', title: "AWS and GCP equivalents", level: 'Easy', mins: 7, note: note_cld12 },
+  { id: 'cld-l13', title: "Reliability and disaster recovery in the cloud", level: 'Hard', mins: 7, note: note_cld13 },
 ];
 
-export const questions = [...q_cld06, ...q_cld07, ...q_cld08, ...q_cld09, ...q_cld10, ...q_cld11, ...q_cld12, ...q_cld01, ...q_cld02, ...q_cld03, ...q_cld04, ...q_cld05];
-export const flashcards = [...f_cld06, ...f_cld07, ...f_cld08, ...f_cld09, ...f_cld10, ...f_cld11, ...f_cld12, ...f_cld01, ...f_cld02, ...f_cld03, ...f_cld04, ...f_cld05];
+export const questions = [...q_cld06, ...q_cld07, ...q_cld08, ...q_cld09, ...q_cld10, ...q_cld11, ...q_cld12, ...q_cld13, ...q_cld01, ...q_cld02, ...q_cld03, ...q_cld04, ...q_cld05];
+export const flashcards = [...f_cld06, ...f_cld07, ...f_cld08, ...f_cld09, ...f_cld10, ...f_cld11, ...f_cld12, ...f_cld13, ...f_cld01, ...f_cld02, ...f_cld03, ...f_cld04, ...f_cld05];
