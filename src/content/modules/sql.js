@@ -16,6 +16,7 @@ import { note as note16, questions as q16, flashcards as f16 } from './sql_l16';
 import { note as note17, questions as q17, flashcards as f17 } from './sql_l17';
 import { note as note18, questions as q18, flashcards as f18 } from './sql_l18';
 import { note as note19, questions as q19, flashcards as f19 } from './sql_l19';
+import { note as note20, questions as q20, flashcards as f20 } from './sql_l20';
 
 const P1 = 'Phase 1 · Fundamentals';
 const P2 = 'Phase 2 · Core data engineering';
@@ -316,6 +317,7 @@ export const topics = [
   { id: 'sql-l17', title: 'MERGE and incremental loads', level: 'Hard', mins: 11, note: note17 },
   { id: 'sql-l18', title: 'Partitioning and Delta/Databricks mapping', level: 'Hard', mins: 11, note: note18 },
   { id: 'sql-l19', title: 'Data quality', level: 'Hard', mins: 10, note: note19 },
+  { id: 'sql-l20', title: 'Advanced SQL: windows, recursive CTEs, APPLY, PIVOT, JSON', level: 'Hard', mins: 11, note: note20 },
 ];
 
 export const questions = [
@@ -354,7 +356,7 @@ export const questions = [
     answer: 2,
     exp: 'You cannot point to a customer that does not exist. A blank (NULL) is fine because nothing is being pointed to.',
   },
-  ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12, ...q13, ...q14, ...q15, ...q16, ...q17, ...q18, ...q19,            
+  ...q02, ...q03, ...q04, ...q05, ...q06, ...q07, ...q08, ...q09, ...q10, ...q11, ...q12, ...q13, ...q14, ...q15, ...q16, ...q17, ...q18, ...q19, ...q20,           
 ];
 
 export const flashcards = [
@@ -362,5 +364,5 @@ export const flashcards = [
   { id: 'sql-f2', topic: 'sql-l01', front: 'Primary key vs unique key?', back: 'Primary is the one official ID: only one per table, never blank. Unique can be used many times in a table, and SQL Server allows one blank. At ChaiKart: cust_id is the primary key, email is unique.' },
   { id: 'sql-f3', topic: 'sql-l01', front: 'Does a foreign key create an index?', back: 'Not in SQL Server or PostgreSQL. You add it yourself, or joins and parent deletes crawl. MySQL InnoDB does it automatically. At ChaiKart: index orders.cust_id yourself.' },
   { id: 'sql-f4', topic: 'sql-l01', front: 'Are PK and FK enforced in Snowflake, BigQuery and Databricks?', back: 'No. They are only labels there, so your pipeline must check for duplicates itself. At ChaiKart: your load job must stop a second Asha row.' },
-  ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11, ...f12, ...f13, ...f14, ...f15, ...f16, ...f17, ...f18, ...f19,            
+  ...f02, ...f03, ...f04, ...f05, ...f06, ...f07, ...f08, ...f09, ...f10, ...f11, ...f12, ...f13, ...f14, ...f15, ...f16, ...f17, ...f18, ...f19, ...f20,           
 ];
