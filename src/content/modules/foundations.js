@@ -2,12 +2,14 @@
 import { note as note01, questions as q01, flashcards as f01 } from './fnd_l01';
 import { note as note02, questions as q02, flashcards as f02 } from './fnd_l02';
 import { note as note03, questions as q03, flashcards as f03 } from './fnd_l03';
+import { note as note04, questions as q04, flashcards as f04 } from './fnd_l04';
 
 export const topics = [
   { id: 'fnd-l01', title: "What is data engineering?", level: 'Easy', mins: 7, note: note01 },
   { id: 'fnd-l02', title: "The data lifecycle", level: 'Easy', mins: 7, note: note02 },
   { id: 'fnd-l03', title: "Structured, semi-structured and unstructured data", level: 'Easy', mins: 8, note: note03 },
+  { id: 'fnd-l04', title: "File formats: CSV, JSON, Parquet, Avro", level: 'Medium', mins: 9, note: note04 },
 ];
 
-export const questions = [...q01, ...q02, ...q03,         ];
-export const flashcards = [...f01, ...f02, ...f03,         ];
+export const questions = [...q01, ...q02, ...q03, ...q04,        ];
+export const flashcards = [...f01, ...f02, ...f03, ...f04,        ];
